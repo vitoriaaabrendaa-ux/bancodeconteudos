@@ -156,6 +156,11 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .acv h4{margin:0;font-family:Poppins,Montserrat,sans-serif;font-weight:800;color:#fff3a8;letter-spacing:-.03em;line-height:.92;text-shadow:0 2px 12px rgba(0,0,0,.28)}
 .acv .lbl{display:inline-block;background:#e07a2e;color:#fff;font:600 5cqw/1.3 Poppins,sans-serif;padding:1.2cqw 3.5cqw;margin-top:3cqw;outline:1px dashed rgba(255,255,255,.75);outline-offset:-1.5cqw}
 .acv .ok{position:absolute;left:5cqw;bottom:5cqw;background:#fff;color:#1a1a1a;font:700 5.5cqw/1 Poppins,sans-serif;border-radius:99px;padding:3cqw 5cqw}
+.acv .ttl.box h4{color:#1a1a1a;text-shadow:none;font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.45}
+.acv .ttl.box h4 span{background:#fff;padding:.5cqw 2cqw;border-radius:1.5cqw;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.acv .ttl.bot{bottom:17cqw}.acv h4.wh{color:#fff}
+.acv .dim.lo{background:linear-gradient(0deg,rgba(20,10,5,.88),rgba(20,10,5,.1) 65%)}
+.acv .kick{display:inline-block;background:#e2702a;color:#fff;font:700 4.6cqw/1.2 Inter,sans-serif;padding:1.4cqw 3cqw;border-radius:99px;margin-bottom:3cqw}
 .acv .st{position:absolute;font-size:8.5cqw;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .card h3{font-size:17px}
@@ -699,14 +704,22 @@ const MYB=[{"n": "Carrossel", "slug": "carrossel", "p": [["137008013661510547", 
 let lim=48,flt=[];
 const STK=[['🌸','⭐','💗'],['✨','🌸','⭐'],['💗','✨','🍓'],['⭐','🌸','☕'],['🌷','✨','💗']];
 const SPOS=[['top:6%;right:8%','top:44%;left:6%','bottom:20%;right:10%'],['top:10%;left:8%','top:30%;right:7%','bottom:24%;right:14%'],['top:5%;left:40%','top:52%;right:6%','bottom:18%;left:50%']];
-function cover(title,label,pill,seed,cls){
+function cover(title,label,pill,seed,cls,idx){
  const h=[...String(seed)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),st=STK[h%5],ps=SPOS[h%3];
- const lw=Math.max(...title.split(/\s+/).map(w=>w.length));const fs=Math.min(title.length>22?10.5:title.length>14?13:16,84/(lw*0.62)).toFixed(1);const top=['top:14%','top:34%','top:50%'][h%3];
- return `<div class="acv ${cls||''}" aria-hidden="true">${IL[h%6]}<img class="ph" alt="" loading="lazy" referrerpolicy="no-referrer" src="${PHOTOS[h%PHOTOS.length]}" onerror="this.remove()"><div class="dim"></div><div class="ttl" style="${top}"><h4 style="font-size:${fs}cqw">${esc(title)}</h4>${label?`<span class="lbl">${esc(label)}</span>`:''}</div>${st.map((e,i)=>`<span class="st" style="${ps[i]}">${e}</span>`).join('')}<span class="ok">${esc(pill)} ✓</span></div>`}
+ const u=idx==null?h:idx,ph=PHOTOS[(idx==null?h:u*7)%PHOTOS.length],vr=idx==null?h%3:idx%4;
+ const L=title.length,lw=Math.max(...title.split(/\s+/).map(w=>w.length));
+ const fs=Math.min(L>70?7:L>48?8:L>30?9.5:L>18?11.5:15,84/(lw*0.62)).toFixed(1);
+ const tt=esc(title),lb=label?`<span class="lbl">${esc(label)}</span>`:'';
+ let body;
+ if(vr===1)body=`<div class="dim"></div><div class="ttl box" style="top:${[18,30,42][h%3]}%"><h4 style="font-size:${(fs*.78).toFixed(1)}cqw"><span>${tt}</span></h4>${lb}</div>`;
+ else if(vr===2)body=`<div class="dim lo"></div><div class="ttl bot"><h4 class="wh" style="font-size:${fs}cqw">${tt}</h4>${lb}</div>`;
+ else if(vr===3)body=`<div class="dim"></div><div class="ttl" style="top:12%"><span class="kick">${esc(label||'')}</span><h4 class="wh" style="font-size:${fs}cqw">${tt}</h4></div>`;
+ else body=`<div class="dim"></div><div class="ttl" style="${['top:12%','top:30%','top:44%'][h%3]}"><h4 style="font-size:${fs}cqw">${tt}</h4>${lb}</div>`;
+ return `<div class="acv ${cls||''}" aria-hidden="true">${IL[h%6]}<img class="ph" alt="" loading="lazy" referrerpolicy="no-referrer" src="${ph}" onerror="this.remove()">${body}${vr===0?`<span class="st" style="top:4%;right:6%">${st[0]}</span>`:''}<span class="ok">${esc(pill)} ✓</span></div>`}
 function renderIdeas(reset){if(reset)lim=48;const q=$('q').value.toLowerCase().trim(),n=$('fn').value,o=$('fo').value,f=$('ff').value,es=$('fe').value;
  flt=ALL.filter(x=>(!n||x.n===n)&&(!o||x.o===o)&&(!f||x.f===f)&&(!es||x.e===es)&&(!q||(x.t+' '+x.tema+' '+x.h).toLowerCase().includes(q)));
  $('cnt').textContent=`Mostrando ${fmtN(Math.min(lim,flt.length))} de ${fmtN(flt.length)} ideias`;
- $('ideas').innerHTML=flt.length?flt.slice(0,lim).map((x,j)=>`<article class="icard"><button class="acvb" data-i="${x.i}" aria-label="Adicionar ${esc(x.t)} ao calendário">${cover(x.tema,x.k,FMT[x.f],x.i,x.f==='reels'?'v':(j%5===2?'s':''))}</button><b>${esc(x.t)}</b><small>${esc(x.h)}</small><div class="tags"><span class="tag">${x.e==="nativo"?"Nativo":"Design"}</span><span class="tag">${esc(NICHO[x.n])}</span><span class="tag">${esc(OBJ[x.o])}</span></div><button class="btn pri" data-i="${x.i}">+ Calendário</button></article>`).join(''):'<p class="sec-p">Nenhuma ideia com esses filtros. Tente limpar a busca.</p>';
+ $('ideas').innerHTML=flt.length?flt.slice(0,lim).map((x,j)=>`<article class="icard"><button class="acvb" data-i="${x.i}" aria-label="Adicionar ${esc(x.t)} ao calendário">${cover(x.t,x.k,FMT[x.f],x.i,x.f==='reels'?'v':(j%5===2?'s':''),j)}</button><b>${esc(x.tema)}</b><small>${esc(x.h)}</small><div class="tags"><span class="tag">${x.e==="nativo"?"Nativo":"Design"}</span><span class="tag">${esc(NICHO[x.n])}</span><span class="tag">${esc(OBJ[x.o])}</span></div><button class="btn pri" data-i="${x.i}">+ Calendário</button></article>`).join(''):'<p class="sec-p">Nenhuma ideia com esses filtros. Tente limpar a busca.</p>';
  $('more').style.display=flt.length>lim?'':'none'}
 ['q','fn','fo','ff','fe'].forEach(id=>$(id).addEventListener('input',()=>renderIdeas(true)));
 $('more').onclick=()=>{lim+=48;renderIdeas()};
@@ -715,7 +728,8 @@ $('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(
 
 /* ---------- banco de conteúdos ---------- */
 let ck='ganchos';
-function renderCont(){$('ctabs').innerHTML=Object.entries(CONT).map(([k,v],j)=>`<button data-k="${k}" aria-pressed="${k===ck}" aria-label="${esc(v.t)}">${cover(v.t,v.l.length+' modelos','Copiar',k+'x'+j,'')}</button>`).join('');
+const CAPT={ganchos:'Ganchos que param a rolagem',carrossel:'Carrossel que ninguém pula',reels:'Roteiros de reels prontos pra gravar',cta:'CTAs que fazem comentar',stories:'Stories que vendem sem parecer venda',legendas:'Legendas pra copiar e colar'};
+function renderCont(){$('ctabs').innerHTML=Object.entries(CONT).map(([k,v],j)=>`<button data-k="${k}" aria-pressed="${k===ck}" aria-label="${esc(v.t)}">${cover(CAPT[k]||v.t,v.l.length+' modelos','Copiar',k+'x'+j,'',j*5+1)}</button>`).join('');
  const c=CONT[ck];$('rlist').innerHTML=`<p class="sec-p" style="margin:0 0 6px">${esc(c.d)}</p>`+c.l.map((t,i)=>`<div class="res"><p>${esc(t)}</p><button class="btn copy" data-c="${i}">Copiar</button></div>`).join('')}
 $('ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ck=b.dataset.k;renderCont()}});
 $('rlist').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;try{await navigator.clipboard.writeText(CONT[ck].l[+b.dataset.c]);b.textContent='Copiado'}catch(err){b.textContent='Selecione e copie'}setTimeout(()=>b.textContent='Copiar',1500)});
