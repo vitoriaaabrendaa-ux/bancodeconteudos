@@ -919,8 +919,11 @@ function renderNat(){
  renderNatRef();
 }
 $('natg').addEventListener('click',e=>{const b=e.target.closest('[data-nu]');if(!b)return;const m=NAT.find(x=>x.id===b.dataset.nu);openPost(null,null,{post:'',fmt:m.ar==='v'?'reels':'carrossel',est:'nativo',tema:'Modelo nativo: '+m.n,copy:'Modelo: '+m.n+' (fonte '+m.font+')\n'+m.how.map((h,i)=>(i+1)+'. '+h).join('\n')+'\n\n',d:iso(today)})});
-const WHO=['Vitória','Sabrina','Bruna','Outra'];
+const WHO=['Vitória','Sabrina','Bruna','Gabi','Outra'];
+const NRDEF=[{u:'https://www.instagram.com/p/DdkFoMfiYae/',w:'Gabi'},{u:'https://www.instagram.com/p/DdpQ-dqCX9W/',w:'Gabi'},{u:'https://www.instagram.com/p/DKkEdrPOoz2/',w:'Gabi'},{u:'https://www.instagram.com/p/DgqWD4nEcne/',w:'Gabi'},{u:'https://www.instagram.com/p/DgoG4GHn9js/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgio0sHGIXd/',w:'Gabi'},{u:'https://www.instagram.com/reel/DggC737hOOF/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgdf2Idn3gL/',w:'Gabi'},{u:'https://www.instagram.com/reel/Dga5OaxJ4aM/',w:'Gabi'},{u:'https://www.instagram.com/reel/DgOFS0fJU-b/',w:'Gabi'},{u:'https://www.instagram.com/p/DgLdI0zn63z/',w:'Gabi'},{u:'https://www.instagram.com/p/DgI3xL8kXqq/',w:'Gabi'}];
+const natRm=load('sx_natrm')||[];
 let natRef=load('sx_natref')||[],natW='Todas';
+NRDEF.forEach(x=>{if(!natRef.some(y=>y.u===x.u)&&!natRm.includes(x.u))natRef.push(x)});
 async function renderNatRef(){
  $('nrw').innerHTML=WHO.map(w=>`<option>${w}</option>`).join('');
  $('nrf').innerHTML=['Todas',...WHO].map(w=>`<button data-nw="${w}" aria-pressed="${w===natW}">${w}${w==='Todas'?'':' · '+natRef.filter(x=>x.w===w).length}</button>`).join('');
@@ -928,8 +931,8 @@ async function renderNatRef(){
  $('nre').innerHTML=l.length?l.map(x=>`<div class="emb"><button class="rm" data-rn="${x.i}">Remover</button><p class="lab">${esc(x.w)} · ${esc(x.u.replace(/^https?:\/\/(www\.)?instagram\.com\//,''))}</p><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.u)}" data-instgrm-version="14" style="margin:0;min-width:0;width:100%;border:0;border-radius:14px;background:var(--card)"><a href="${esc(x.u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>`).join(''):'<p class="sec-p">Cole acima o link de um post, reels ou carrossel nativo que sirva de referência. Ele aparece aqui para a pessoa ver a capa, a fonte e o jeito de montar.</p>';
  if(l.length&&location.protocol.startsWith('http')){await loadScript('https://www.instagram.com/embed.js','igjs');try{window.instgrm&&window.instgrm.Embeds.process()}catch(e){}}
 }
-$('nrAdd').addEventListener('submit',e=>{e.preventDefault();let u=$('nrUrl').value.trim().split('?')[0];if(!/instagram\.com\/(p|reel|tv)\//.test(u)){toast('Cole o link de um post ou reels do Instagram');return}if(!u.endsWith('/'))u+='/';natRef.unshift({u,w:$('nrw').value});save('sx_natref',natRef);$('nrUrl').value='';renderNatRef()});
-$('nre').addEventListener('click',e=>{const b=e.target.closest('[data-rn]');if(!b)return;natRef.splice(+b.dataset.rn,1);save('sx_natref',natRef);renderNatRef()});
+$('nrAdd').addEventListener('submit',e=>{e.preventDefault();let u=$('nrUrl').value.trim().split('?')[0];if(!/instagram\.com\/(.+\/)?(p|reel|tv)\/[\w-]+/.test(u)){toast('Cole o link de um post ou reels do Instagram');return}u=u.replace(/instagram\.com\/[^/]+\/(p|reel|tv)\//,'instagram.com/$1/');if(!u.endsWith('/'))u+='/';natRef.unshift({u,w:$('nrw').value});save('sx_natref',natRef);$('nrUrl').value='';renderNatRef()});
+$('nre').addEventListener('click',e=>{const b=e.target.closest('[data-rn]');if(!b)return;const rm=natRef.splice(+b.dataset.rn,1)[0];if(rm&&NRDEF.some(x=>x.u===rm.u)){natRm.push(rm.u);save('sx_natrm',natRm)}save('sx_natref',natRef);renderNatRef()});
 $('nrf').addEventListener('click',e=>{const b=e.target.closest('[data-nw]');if(b){natW=b.dataset.nw;renderNatRef()}});
 
 /* ---------- plano do mês ---------- */
