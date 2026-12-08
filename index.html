@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#3b2314">
 <title>Estúdio de Conteúdo Sēnsium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Yellowtail&family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <script>try{const t=JSON.parse(localStorage.getItem('sx_theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: acolhedora, clara e profissional, como uma mentora organizando a agenda da nutri
@@ -59,9 +59,11 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 </header>
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-v="cal" aria-selected="true">Meu calendário</button>
+  <button role="tab" data-v="plano" aria-selected="false">Plano do mês</button>
   <button role="tab" data-v="ideias" aria-selected="false">Banco de ideias</button>
   <button role="tab" data-v="cont" aria-selected="false">Banco de conteúdos</button>
   <button role="tab" data-v="capas" aria-selected="false">Capas que funcionam</button>
+  <button role="tab" data-v="nativos" aria-selected="false">Modelos nativos</button>
   <button role="tab" data-v="insta" aria-selected="false">Em alta no Insta</button>
   <button role="tab" data-v="adapt" aria-selected="false">Adaptar ao meu negócio</button>
 </nav>
@@ -92,6 +94,13 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .pc.done{opacity:.5;text-decoration:line-through}.pc.lift,.ii.lift{opacity:.3}
 .add{margin-top:auto;font-size:12px;color:var(--mute);opacity:0}.day:hover .add{opacity:1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.mhist{margin-top:26px}.mhh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}.mhh h3{font-size:22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:5px;font-size:13.5px}.mcard.on{border:2px solid var(--ocre)}
+.mcard b{font-size:17px}.mcard span{color:var(--ink)}.mcard .mt{color:var(--mute)}.mcard small{color:var(--mute)}.mcard .btn{padding:8px 14px;min-height:38px;font-size:13px}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;max-height:44vh;overflow:auto;padding:2px}
+.tchip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-size:14px;min-height:40px}.tchip b{font-weight:600}
+.tchip[aria-pressed=true]{background:var(--ocre);border-color:var(--ocre);color:#fff}
 .stat{background:var(--soft);border-radius:18px;padding:14px 16px}.stat b{font-size:26px;display:block}.stat span{font-size:13px;color:var(--mute)}
 aside.drawer{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;gap:10px}
 @media(max-width:1100px){aside.drawer{position:static;max-height:520px}}
@@ -116,12 +125,13 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
       <button class="btn arrow" id="prev" aria-label="Mês anterior">‹</button>
       <button class="btn" id="hoje">Hoje</button>
       <button class="btn arrow" id="next" aria-label="Próximo mês">›</button>
+      <button class="btn" id="anam">Anamnese do mês</button>
       <button class="btn oc" id="sug">Gerar sugestão do mês</button>
     </div>
   </div>
   <div class="legend"><span style="--c:var(--reels)">Reels</span><span style="--c:var(--carrossel)">Carrossel</span><span style="--c:var(--estatico)">Estático</span><span style="--c:var(--stories)">Stories</span></div>
   <div class="calwrap">
-    <div><div class="grid" id="grid"></div><div class="stats" id="stats"></div></div>
+    <div><div class="grid" id="grid"></div><div class="stats" id="stats"></div><div class="mhist"><div class="mhh"><h3>Meus meses</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bkOut">Baixar backup</button><label class="btn" style="display:inline-flex;align-items:center">Restaurar backup<input type="file" id="bkIn" accept=".json" hidden></label></div></div><p class="sec-p" style="margin:0 0 12px">Cada mês tem a sua anamnese: objetivos, nichos e temas novos. Tudo fica salvo neste navegador.</p><div class="mgrid" id="mgrid"></div></div></div>
     <aside class="drawer">
       <h3>Ideias para você</h3>
       <p>Arraste uma ideia até o dia ou toque no + para escolher a data.</p>
@@ -163,12 +173,57 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .card .btn{margin-top:auto;align-self:flex-start}
 .sec-h{font-size:clamp(26px,3.4vw,38px)}.sec-p{color:var(--mute);margin:6px 0 0;max-width:70ch}
 </style>
+<style>
+.ig-classic{font-family:Montserrat,system-ui,sans-serif}
+.ig-modern{font-family:Montserrat,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.2em}
+.ig-neon{font-family:Yellowtail,cursive;color:#fff;text-shadow:0 0 .12em #fff,0 0 .3em #ff9a3c,0 0 .6em #ff7a1a}
+.ig-type{font-family:"Courier Prime",Courier,monospace}
+.ig-strong{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.ig-elegant{font-family:"Libre Caslon Text",Georgia,serif}
+.hl{background:var(--hb);color:var(--hf);padding:.12em .4em;border-radius:.3em;line-height:1.75;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.stq{border-radius:4cqw;overflow:hidden;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);text-align:center;font-family:Montserrat,sans-serif}
+.stqh{color:#fff;font-weight:700;font-size:5cqw;padding:3.5cqw}.stqb{background:#fff;color:#1a1a1a;font-size:5.4cqw;padding:4cqw;font-weight:600}
+.stpoll{background:#fff;border-radius:4cqw;padding:4cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);font-family:Montserrat,sans-serif;color:#1a1a1a}
+.stpoll b{display:block;font-size:5.4cqw;margin-bottom:3cqw;text-align:center}.stpoll div{display:grid;gap:2cqw}.stpoll span{display:block;border:1px solid #e3e3e3;border-radius:3cqw;padding:2.6cqw;font-size:4.6cqw;font-weight:600}.stpoll span.ok{background:#e8f6e8;border-color:#5fb35f}
+.stnote{background:#fffdf6;border-radius:4cqw;padding:5cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);font-family:Montserrat,sans-serif;color:#1a1a1a;display:grid;gap:1.6cqw;font-size:5cqw}.stnote span{color:#d9a400;font-weight:700;font-size:4.4cqw}.stnote b{font-size:6.6cqw}.stnote i{font-style:normal}
+.bub{display:block;border-radius:4cqw;padding:3.6cqw;font-family:Montserrat,sans-serif;line-height:1.3;max-width:80%}.bub.l{background:#fff;color:#1a1a1a}.bub.r{background:#e8873a;color:#fff;justify-self:end}
+.stcom{background:#fff;border-radius:4cqw;padding:4cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.25);font-family:Montserrat,sans-serif;color:#1a1a1a;display:grid;gap:1.5cqw}.stcom small{font-size:3.6cqw;color:#777}.stcom b{font-size:6cqw}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:4px}.fcard small{color:var(--mute);font-size:13px}
+.fprev{container-type:inline-size;background:#2b1a0f;border-radius:14px;height:86px;display:grid;place-items:center;color:#fff;font-size:15cqw;overflow:hidden}
+.fprev .ig-type,.fprev .ig-elegant,.fprev .ig-classic{font-size:12cqw}.fprev .ig-modern{font-size:8cqw}
+.natg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;align-items:start}
+.natc{display:grid;gap:10px;border-radius:22px;transition:box-shadow .3s}.natc.flash{box-shadow:0 0 0 4px var(--ocre)}
+.natc .mk{max-width:none}.natc>div:last-child{display:grid;gap:6px;justify-items:start}.natc small{color:var(--mute);font-size:13px}
+.natc details{font-size:14px}.natc summary{cursor:pointer;font-weight:600;min-height:28px}.natc ol{margin:6px 0 0;padding-left:20px;color:var(--mute)}
+.nrsel{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:11px 16px;font-size:16px}
+.psum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin:6px 0 4px}
+.psum div{display:grid;gap:2px;font-size:14px}.psum b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ocre)}
+.plist{display:grid;gap:12px}
+.pitem{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.pitem.done{opacity:.6}.pchk{display:grid;justify-items:center;gap:6px;font-weight:700;font-size:15px}.pchk input{width:24px;height:24px;accent-color:var(--ocre)}
+.pbody{display:grid;gap:8px}.pbody h4{margin:0;font-size:17px;line-height:1.3}.phook{margin:0;color:var(--mute);font-size:14px}
+.pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;font-size:14px}.pcols ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}.pcols p{margin:4px 0;color:var(--mute)}
+.pcols a{color:var(--ocre);font-weight:600}.lnk{border:0;background:none;padding:0;color:var(--ocre);font-weight:700;text-decoration:underline}
+.pbody>.btn{justify-self:start;padding:8px 16px;min-height:40px;font-size:14px}
+.how{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}.how ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
+@media(max-width:560px){.pitem{grid-template-columns:minmax(0,1fr)}.pchk{justify-items:start;grid-auto-flow:column;justify-content:start}}
+@media print{.top,nav.tabs,#toast,.pnav .mnav,.pbody>.btn,.ov{display:none!important}.view{display:none!important}#v-plano{display:block!important}.pitem{break-inside:avoid}}
+</style>
+<section class="view band" id="v-plano"><div class="wrap">
+  <div class="calhead pnav"><div><h2 class="sec-h" id="ptitle">Plano do mês</h2><p class="sec-p">Tudo o que você precisa produzir neste mês: o que gravar, as imagens necessárias, o modelo para montar e as referências.</p></div>
+  <div class="mnav"><button class="btn arrow" id="pprev" aria-label="Mês anterior">‹</button><button class="btn arrow" id="pnext" aria-label="Próximo mês">›</button><button class="btn" id="panam">Anamnese do mês</button><button class="btn" id="pcopy">Copiar plano</button><button class="btn oc" id="pprint">Imprimir</button></div></div>
+  <div class="psum" id="psum"></div>
+  <div class="stats" id="pcount"></div>
+  <h3 class="subh">Para gravar</h3><div class="plist" id="prec"></div>
+  <h3 class="subh">Para criar (carrosséis e estáticos)</h3><div class="plist" id="pcri"></div>
+</div></section>
 <section class="view band" id="v-ideias"><div class="wrap">
   <h2 class="sec-h" id="bankTitle">Banco de ideias</h2>
   <p class="sec-p">Pautas para nutricionistas montadas a partir dos formatos que mais performam no Instagram de saúde: mito ou verdade, POV, react, red flags, isso não aquilo, caixinhas, quizzes e casos do consultório. Cada ideia vem com gancho e roteiro-base.</p>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar por tema, ex.: intestino, creatina, compulsão">
-    <select id="fn"></select><select id="fo"></select><select id="ff"></select>
+    <select id="fn"></select><select id="fo"></select><select id="ff"></select><select id="fe"><option value="">Nativo e design</option><option value="nativo">Só nativos</option><option value="design">Só design (Canva)</option></select>
   </div>
   <div class="count"><span id="cnt"></span><button class="btn oc" id="rand">Sortear uma ideia</button></div>
   <div class="cards" id="ideas"></div>
@@ -284,6 +339,19 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .step p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .out{white-space:pre-line;background:var(--soft);border-radius:18px;padding:16px;margin-top:14px;font-size:15px}
 </style>
+<section class="view band" id="v-nativos"><div class="wrap">
+  <h2 class="sec-h">Modelos nativos</h2>
+  <p class="sec-p">Posts que parecem feitos no próprio Instagram, com as fontes do app. Eles conversam mais e parecem menos propaganda. Monte no editor de stories, salve a imagem sem publicar e use no feed ou no carrossel.</p>
+  <h3 class="subh">Referências reais</h3>
+  <p class="sec-p">Posts nativos de referência para ver capa, fonte e jeito de montar.</p>
+  <form class="addrow" id="nrAdd"><input id="nrUrl" placeholder="https://www.instagram.com/p/... ou /reel/..."><select id="nrw" class="nrsel"></select><button class="btn pri">Adicionar</button></form>
+  <div class="cvf" id="nrf"></div>
+  <div class="embeds" id="nre"></div>
+  <h3 class="subh" style="margin-top:40px">As fontes do Instagram</h3>
+  <div class="fgrid" id="natf"></div>
+  <h3 class="subh" style="margin-top:40px">Modelos para copiar</h3>
+  <div class="natg" id="natg"></div>
+</div></section>
 <section class="view band" id="v-insta"><div class="wrap">
   <h2 class="sec-h">Em alta no Insta</h2>
   <p class="sec-p">Perfis de referência e posts que estão bombando, embutidos aqui. Cole o link de um perfil ou de um post, reels ou carrossel do Instagram.</p>
@@ -349,6 +417,8 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <p class="lead" id="pDate"></p>
   <label class="fld" for="pPost">Post</label><input id="pPost" placeholder="ex.: 3 sinais de que seu intestino pede ajuda">
   <label class="fld" for="pFmt">Formato</label><select id="pFmt"></select>
+  <label class="fld" for="pEst">Estilo</label><select id="pEst"><option value="nativo">Nativo (fontes do Instagram)</option><option value="design">Design (Canva)</option></select>
+  <div class="how" id="pHow"></div>
   <label class="fld" for="pTema">Tema</label><input id="pTema" placeholder="ex.: Saúde intestinal">
   <label class="fld" for="pCopy">Copy</label><textarea id="pCopy" placeholder="Escreva a legenda ou o roteiro"></textarea>
   <label class="fld" for="pDia">Data</label><input id="pDia" type="date">
@@ -360,7 +430,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 <script>
 {
 const FMT={reels:'Reels',carrossel:'Carrossel',estatico:'Estático',stories:'Stories'};
-const NICHO={emag:'Emagrecimento',mulher:'Saúde da mulher',esport:'Nutrição esportiva',comport:'Comportamento alimentar',intestino:'Saúde intestinal',materno:'Materno-infantil',clinica:'Nutrição clínica',veg:'Vegetariana e vegana',bem:'Sono, estresse e longevidade',geral:'Para todo nicho'};
+const NICHO={emag:'Emagrecimento',canetas:'Canetinhas (GLP-1)',mulher:'Saúde da mulher',hormonal:'Hormônios e tireoide',lipedema:'Lipedema',sibo:'SIBO',intestino:'Intestino',intoler:'Intolerâncias e alergias',materno:'Materno-infantil',exames:'Exames de sangue',anemia:'Anemias e ferro',diabetes:'Diabetes e glicemia',has:'Pressão alta e coração',esport:'Nutrição esportiva',comport:'Comportamento alimentar',veg:'Vegetariana e vegana',bem:'Sono, estresse e longevidade',geral:'Para todo nicho'};
 const OBJ={atrair:'Atrair pacientes',autoridade:'Construir autoridade',vender:'Vender consultas ou produtos',engajar:'Crescer e engajar'};
 const FREQ=[[2,'2 por semana','Para quem está começando do zero'],[3,'3 por semana','O ritmo mais sustentável'],[5,'5 por semana','Um por dia útil'],[7,'Todos os dias','Presença diária no feed']];
 const DAYS={2:[2,4],3:[1,3,5],5:[1,2,3,4,5],7:[0,1,2,3,4,5,6]};
@@ -392,16 +462,24 @@ const CUR=[
 ];
 // temas por nicho, cruzados com os formatos que mais performam
 const TOP={
-emag:['déficit calórico','fome à noite','platô de emagrecimento','canetinhas e GLP-1','jantar leve','beliscos ao longo do dia','retenção de líquido','lanches práticos','comer fora de casa','fim de semana sem exagero','refrigerante zero','metabolismo lento','efeito sanfona','contagem de calorias'],
-mulher:['TPM','SOP','menopausa','fertilidade','endometriose','ciclo menstrual','cólica menstrual','libido e alimentação','anticoncepcional e nutrientes','queda de cabelo','inchaço pré-menstrual','ferro e cansaço','reposição hormonal','miomas'],
+emag:['déficit calórico','fome à noite','platô de emagrecimento','efeito sanfona','beliscos ao longo do dia','retenção de líquido','metabolismo lento','jantar leve','fim de semana sem exagero','comer fora de casa','contagem de calorias','saciedade','fibras e saciedade','proteína no emagrecimento','perda de massa muscular','vontade de doce','refrigerante zero','emagrecer depois dos 40','gordura abdominal','chás para emagrecer','jejum intermitente','dieta low carb','emagrecer sem academia','balança e fita métrica','bioimpedância','reeducação alimentar','marmita da semana','lanches para emagrecer','álcool e emagrecimento','sono e emagrecimento','manutenção do peso','dieta da moda'],
+canetas:['Mounjaro','tirzepatida','Ozempic','semaglutida','Wegovy','canetas manipuladas','efeitos colaterais das canetas','náusea com a caneta','perda de massa muscular com a caneta','proteína durante a caneta','o que comer usando a caneta','intestino preso com a caneta','queda de cabelo com a caneta','reganho de peso ao parar a caneta','desmame da caneta','pancreatite e canetas','caneta sem acompanhamento nutricional','treino de força durante a caneta','hidratação durante a caneta','fome emocional durante a caneta','caneta e anticoncepcional','caneta e SOP','rosto de Ozempic','suplementação durante a caneta','pouca fome com a caneta','caneta e bebida alcoólica','caneta e refluxo'],
+mulher:['TPM','ciclo menstrual','cólica menstrual','endometriose','miomas','fertilidade','libido','queda de cabelo','inchaço pré-menstrual','candidíase de repetição','infecção urinária de repetição','saúde óssea','osteoporose','anticoncepcional e nutrientes','alimentação em cada fase do ciclo','vontade de doce na TPM','acne hormonal','celulite','saúde da pele','cansaço feminino','enxaqueca menstrual','alimentação depois dos 30','alimentação depois dos 40','fluxo menstrual intenso'],
+hormonal:['SOP','resistência à insulina na SOP','menopausa','perimenopausa','climatério','ondas de calor','reposição hormonal','hipotireoidismo','Hashimoto','hipertireoidismo','cortisol','estrogênio','progesterona','testosterona feminina','prolactina','insulina','fome e hormônios','iodo e tireoide','selênio e tireoide','ganho de peso na menopausa','sono na menopausa','fadiga adrenal','hormônios e humor','massa muscular na menopausa'],
+lipedema:['lipedema','lipedema e celulite','lipedema e obesidade','dor nas pernas','alimentação anti-inflamatória no lipedema','lipedema e hormônios','lipedema na gestação','lipedema na menopausa','drenagem linfática','meia de compressão','exercício no lipedema','lipedema e intestino','lipedema e canetas','cirurgia de lipedema','diagnóstico de lipedema','roxos que aparecem fácil','lipedema e autoestima','dieta cetogênica no lipedema','lipedema e inchaço','lipedema e linfedema','sono e dor no lipedema'],
+sibo:['SIBO','sintomas de SIBO','teste respiratório','SIBO e intestino irritável','dieta low FODMAP','SIBO com metano','SIBO com hidrogênio','SIBO que volta','antibiótico na SIBO','fitoterápicos na SIBO','probióticos na SIBO','gases e SIBO','barriga distendida','SIBO e refluxo','SIBO e hipotireoidismo','SIBO e omeprazol','complexo motor migratório','SIBO e ansiedade','reintrodução alimentar após SIBO','fibras na SIBO','SIBO e intestino preso'],
+intestino:['intestino preso','estufamento','gases','diarreia frequente','síndrome do intestino irritável','microbiota','disbiose','probióticos','prebióticos','kefir','kombucha','fibras','água e intestino','eixo intestino-cérebro','permeabilidade intestinal','refluxo','gastrite','H. pylori','hemorroidas','fezes e escala de Bristol','intestino e imunidade','intestino e pele','alimentos fermentados','intestino na viagem','laxantes'],
+intoler:['intolerância à lactose','alergia à proteína do leite','doença celíaca','sensibilidade ao glúten','intolerância à frutose','intolerância à histamina','testes de intolerância alimentar','dieta sem glúten','leite sem lactose','alergia alimentar na infância','rótulos e alérgenos','contaminação cruzada','alergia a ovo','intolerância ou alergia','FODMAPs','lactase em cápsula','bebidas vegetais','sorbitol e adoçantes'],
+materno:['tentante','gestação','enjoo na gestação','ganho de peso na gestação','diabetes gestacional','ácido fólico','ferro na gestação','ômega 3 na gestação','amamentação','alimentação na amamentação','pós-parto','introdução alimentar','BLW','seletividade alimentar','lancheira escolar','açúcar antes dos 2 anos','papinha','criança que não come verdura','ferro na infância','intestino preso na infância','festinha infantil','telas e alimentação','obesidade infantil','suplementação infantil','cólica do bebê'],
+exames:['hemograma','ferritina','vitamina D','vitamina B12','glicemia de jejum','hemoglobina glicada','insulina em jejum','HOMA-IR','colesterol total','LDL','HDL','triglicerídeos','TSH','T4 livre','ácido úrico','TGO e TGP','PCR','homocisteína','zinco','magnésio','creatinina','exames de rotina','check-up anual','exames hormonais femininos','exame de fezes'],
+anemia:['anemia ferropriva','ferritina baixa','deficiência de ferro sem anemia','anemia por falta de B12','ácido fólico e anemia','cansaço e anemia','queda de cabelo e ferro','ferro vegetal','vitamina C e ferro','café e ferro','suplemento de ferro','ferro na veia','menstruação intensa e anemia','anemia na gestação','anemia infantil','anemia em vegetarianos','ferro e treino','cálcio e ferro','sinais de anemia','alimentos ricos em ferro'],
+diabetes:['diabetes tipo 2','pré-diabetes','resistência à insulina','glicemia alta','hipoglicemia','picos de glicose','índice glicêmico','carga glicêmica','contagem de carboidratos','fruta e diabetes','doce e diabetes','adoçantes','canela e glicose','diabetes tipo 1','sensor de glicose','ordem dos alimentos no prato','caminhada depois da refeição','café da manhã e glicemia','lanches e glicemia','diabetes e álcool','remissão do diabetes tipo 2','manchas escuras no pescoço'],
+has:['pressão alta','sal','sódio escondido','dieta DASH','potássio','alimentos e pressão arterial','café e pressão','álcool e pressão','colesterol alto','triglicerídeos altos','gordura no fígado','azeite','ômega 3','ovo e colesterol','embutidos','temperos naturais','sal rosa','pressão e estresse','fibras e coração','ultraprocessados e coração'],
 esport:['pré-treino','pós-treino','proteína','creatina','whey protein','hipertrofia','treino em jejum','hidratação na corrida','câimbra','carboidrato no treino','cafeína','recuperação muscular','definição muscular','suplementação esportiva'],
 comport:['comer emocional','compulsão alimentar','culpa depois de comer','restrição e exagero','fome física e emocional','doce depois do almoço','comer rápido demais','relação com a balança','comer escondido','ansiedade e comida','comer com atenção plena','pensamento tudo ou nada','dieta da segunda-feira','beliscar no tédio'],
-intestino:['intestino preso','estufamento','intolerância à lactose','SIBO','gases','fibras','probióticos','glúten','refluxo','síndrome do intestino irritável','água e intestino','saúde da microbiota','diarreia frequente','FODMAPs'],
-materno:['introdução alimentar','seletividade alimentar','lancheira escolar','alimentação na gestação','amamentação','açúcar na infância','papinha','criança que não come verdura','ferro na infância','alimentação no pós-parto','enjoo na gestação','BLW','ganho de peso na gestação','festinha infantil'],
-clinica:['diabetes','pré-diabetes','resistência à insulina','colesterol alto','pressão alta','gordura no fígado','tireoide','ácido úrico','triglicerídeos','exames de sangue','vitamina D','anemia','gastrite','enxaqueca e alimentação'],
 veg:['proteína vegetal','vitamina B12','ferro vegetal','transição vegetariana','leguminosas','tofu','ômega 3 vegetal','marmita vegana','cálcio sem leite','vegetariano que treina'],
-bem:['sono','estresse','cortisol','longevidade','inflamação','energia ao longo do dia','magnésio','cafeína e sono','envelhecimento saudável','imunidade','saúde da pele','foco e memória'],
-geral:['café da manhã','marmita da semana','lista de mercado','rótulos dos alimentos','sal','açúcar escondido','ultraprocessados','frutas','ovo','pão','arroz e feijão','azeite','suplementos','dietas da moda','jejum intermitente','chás','adoçantes','comida de festa','viagem e alimentação','refeições rápidas','água','lanche da tarde','comida congelada','alimentação no trabalho']
+bem:['sono','estresse','cortisol alto','longevidade','inflamação','energia ao longo do dia','magnésio','cafeína e sono','envelhecimento saudável','imunidade','saúde da pele','foco e memória'],
+geral:['café da manhã','marmita da semana','lista de mercado','rótulos dos alimentos','sal','açúcar escondido','ultraprocessados','frutas','ovo','pão','arroz e feijão','azeite','suplementos','dietas da moda','jejum intermitente','chás','adoçantes','comida de festa','viagem e alimentação','refeições rápidas','água','lanche da tarde','comida congelada','alimentação no trabalho','ômega 3','vitamina D','fibras','proteína no café da manhã']
 };
 const TPL=[
 ['reels','autoridade','Mito ou verdade: {t}','Você ainda acredita nisso sobre {t}?','Bater em:\n- O mito mais comum sobre {t}\n- O que a ciência mostra de verdade\n- Como isso aparece no consultório\n- CTA: comenta aqui a palavrinha {W} que eu te mando o link do material'],
@@ -418,13 +496,35 @@ const TPL=[
 ['estatico','engajar','Frase para refletir sobre {t}','Uma frase que eu repito muito no consultório sobre {t}.','Frase curta e forte sobre {t}, na arte da marca\nLegenda: a reflexão por trás da frase + pergunta para a audiência'],
 ['reels','autoridade','Reagindo a dicas virais sobre {t}','Vi essa dica sobre {t} viralizando e preciso comentar.','Bater em:\n- A dica viral sobre {t}, sem expor o autor\n- O que está certo e o que está errado\n- O que você recomenda no lugar\n- CTA: me segue para mais'],
 ['reels','engajar','Minha opinião sincera sobre {t}','Vou te dar minha opinião sincera sobre {t}.','Bater em:\n- O que você pensa de verdade sobre {t}\n- Uma experiência do consultório\n- O que você gostaria que todo mundo soubesse\n- Pergunta: concorda?'],
-['carrossel','autoridade','O que a ciência diz sobre {t}','O que os estudos realmente mostram sobre {t}.','Slide 1: a pergunta central\nSlides 2 a 4: o que os estudos mostram, em linguagem simples\nSlide 5: como aplicar na prática\nSlide final: salva e manda para alguém']
+['carrossel','autoridade','O que a ciência diz sobre {t}','O que os estudos realmente mostram sobre {t}.','Slide 1: a pergunta central\nSlides 2 a 4: o que os estudos mostram, em linguagem simples\nSlide 5: como aplicar na prática\nSlide final: salva e manda para alguém'],
+['reels','atrair','Como cuidar de {t} sem dieta radical','Dá para cuidar de {t} sem cortar tudo o que você gosta.','Bater em:\n- A crença de que precisa sofrer para cuidar de {t}\n- O que realmente faz diferença\n- 2 ajustes simples para começar hoje\n- CTA: comenta {W} que eu te mando como eu conduzo'],
+['carrossel','autoridade','{T}: a verdade que ninguém te conta','A verdade sobre {t} que quase ninguém fala no Instagram.','Slide 1: gancho\nSlide 2: o que todo mundo fala\nSlides 3 e 4: o que a ciência mostra\nSlide 5: como isso aparece no consultório\nSlide final: salva e manda para quem precisa'],
+['reels','atrair','Não cometa esse erro com {t}','Se você está lidando com {t}, não cometa esse erro.','Bater em:\n- O erro mais comum com {t}\n- Por que ele atrapalha\n- O que fazer no lugar\n- CTA: me segue para não errar mais'],
+['carrossel','atrair','5 sinais de alerta sobre {t}','5 sinais de que você precisa olhar para {t} com mais atenção.','Slide 1: gancho\nSlides 2 a 6: um sinal por slide, com explicação curta\nSlide 7: quando procurar ajuda\nLegenda: qual desses você já sentiu?'],
+['reels','autoridade','{T}: o que acontece no seu corpo','O que acontece no seu corpo quando o assunto é {t}.','Bater em:\n- O processo explicado em linguagem simples\n- Uma comparação fácil de lembrar\n- O que você pode fazer na prática\n- CTA: salva para mostrar para alguém'],
+['carrossel','autoridade','Pense duas vezes antes de seguir dicas sobre {t}','Pense duas vezes antes de seguir qualquer dica de {t} da internet.','Slide 1: gancho\nSlides 2 a 4: dicas populares e o risco de cada uma\nSlide 5: o caminho seguro\nSlide final: comenta {W} que eu te mando o material'],
+['reels','engajar','{T} não é como você pensa','{T} não é como você pensa que é.','Bater em:\n- O que a maioria imagina sobre {t}\n- Como é na vida real\n- Um caso do consultório, sem identificar ninguém\n- Pergunta: você também pensava assim?'],
+['carrossel','atrair','O guia completo de {t} para iniciantes','Começando a entender {t}? Esse é o guia completo.','Slide 1: título + "salva para consultar"\nSlides 2 a 6: o que é, por que importa, o que fazer, o que evitar, quando procurar ajuda\nSlide final: comenta {W}'],
+['carrossel','autoridade','5 coisas sobre {t} que você não sabia','5 coisas sobre {t} que quase ninguém sabe.','Slide 1: gancho\nSlides 2 a 6: uma curiosidade por slide, com fonte confiável\nSlide final: qual você não sabia?'],
+['reels','atrair','{T}: o que fazer agora','Descobriu algo sobre {t}? Isso é o que você faz agora.','Bater em:\n- O primeiro passo\n- O que não fazer por conta própria\n- Quando procurar uma nutri\n- CTA: comenta {W} que eu te ajudo'],
+['carrossel','atrair','Hábitos que sabotam seus resultados com {t}','3 hábitos do dia a dia que sabotam seus resultados com {t}.','Slide 1: gancho\nSlides 2 a 4: um hábito por slide e a troca melhor\nSlide final: salva e testa essa semana'],
+['reels','engajar','Eu estava errada sobre {t}','Vou admitir: eu estava errada sobre {t}.','Bater em:\n- O que você acreditava antes\n- O que mudou sua visão (estudo, prática, paciente)\n- Como você orienta hoje\n- Pergunta: você também acreditava?'],
+['carrossel','atrair','Guia de {t} para quem tem rotina corrida','Rotina corrida não é desculpa para ignorar {t}.','Slide 1: gancho\nSlides 2 a 5: soluções práticas de 5 minutos\nSlide final: comenta {W} que eu te mando mais ideias'],
+['stories','engajar','Perguntas frequentes sobre {t}','As 5 perguntas que eu mais recebo sobre {t}.','Tela 1: "as perguntas que mais chegam sobre {t}"\nTelas 2 a 6: pergunta em caixinha + resposta curta\nÚltima tela: enquete ou link para o acompanhamento'],
+['reels','autoridade','O real segredo sobre {t}','O real segredo sobre {t} não está no que você corta.','Bater em:\n- O que todo mundo foca\n- O que realmente muda o resultado\n- Como aplicar de forma simples\n- CTA: me segue para mais'],
+['estatico','engajar','Se você tem dúvidas sobre {t}, precisa ver isso','Se você tem dúvidas sobre {t}, você precisa ver isso.','Arte ou foto sua com a frase-gancho\nLegenda: as 3 respostas mais importantes sobre {t} + convite para perguntar nos comentários'],
+['carrossel','vender','O que muda quando você entende {t}','O que muda quando você finalmente entende {t}.','Slide 1: gancho\nSlide 2: a situação antes (dúvida, medo, tentativa e erro)\nSlide 3: a virada\nSlides 4 e 5: o que muda na rotina\nSlide final: comenta {W} para conhecer o acompanhamento'],
+['carrossel','autoridade','{T}: as diferenças que confundem todo mundo','As principais diferenças que confundem todo mundo quando o assunto é {t}.','Slide 1: gancho\nSlides 2 a 5: uma diferença por slide, lado a lado\nSlide final: salva para não confundir mais'],
+['reels','atrair','Quem tem bons resultados com {t} faz isso','Quem tem bons resultados com {t} faz isso, e quase ninguém percebe.','Bater em:\n- O hábito que faz diferença\n- Por que funciona\n- Como começar\n- CTA: comenta {W}'],
+['carrossel','atrair','Ideias fáceis para o dia a dia com {t}','Ideias fáceis para colocar em prática hoje com {t}.','Slide 1: gancho\nSlides 2 a 6: uma ideia por slide, com foto real\nSlide final: qual você vai testar primeiro?']
 ];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const word=t=>{const w=t.split(/\s+/);return (w.find(x=>x.length>3)||w[0]).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase()};
-const KIND=['mito ou verdade','3 erros comuns','ninguém te conta','guia rápido','caixinha','no consultório','POV','red flags','isso, não aquilo','caso real','quiz','frase do dia','react','opinião sincera','a ciência diz'];
+const KIND=['mito ou verdade','3 erros comuns','ninguém te conta','guia rápido','caixinha','no consultório','POV','red flags','isso, não aquilo','caso real','quiz','frase do dia','react','opinião sincera','a ciência diz','como fazer sem','a verdade','não cometa esse erro','sinais','o que acontece','pense duas vezes','não é como você pensa','guia completo','você não sabia','o que fazer','hábitos que sabotam','eu estava errada','rotina corrida','perguntas frequentes','o real segredo','precisa ver isso','antes e depois','diferenças','quem tem resultado','ideias fáceis'];
 const ALL=CUR.map(x=>({t:x[0],f:x[1],n:x[2],o:x[3],tema:x[4],h:x[5],c:x[6],cur:1,k:'destaque'}));
-for(const n in TOP)for(const tp of TOP[n])for(const [pi,p] of TPL.entries()){const W=word(tp),r=s=>s.replaceAll('{t}',tp).replaceAll('{T}',cap(tp)).replaceAll('{W}',W);ALL.push({t:r(p[2]),f:p[0],n,o:p[1],tema:cap(tp),h:r(p[3]),c:r(p[4]),k:KIND[pi]})}
+const sty=(f,x)=>f==='reels'||f==='stories'?'nativo':f==='estatico'?'design':(x%2?'nativo':'design');
+ALL.forEach((x,j)=>x.e=sty(x.f,j));
+for(const n in TOP)TOP[n].forEach((tp,ti)=>{for(const [pi,p] of TPL.entries()){const W=word(tp),r=s=>s.replaceAll('{t}',tp).replaceAll('{T}',cap(tp)).replaceAll('{W}',W);ALL.push({t:r(p[2]),f:p[0],n,o:p[1],tema:cap(tp),h:r(p[3]),c:r(p[4]),k:KIND[pi],e:sty(p[0],pi+ti)})}});
 ALL.forEach((x,i)=>x.i=i);
 const CONT={
 ganchos:{t:'Ganchos',d:'Primeira frase do reels ou primeiro slide',l:['Pare de fazer isso se você quer [resultado].','Ninguém te contou isso sobre [tema].','Eu atendo [público] há [anos] e esse é o erro mais comum.','Se você [situação], esse vídeo é para você.','3 sinais de que [problema] está acontecendo com você.','O que eu faria se estivesse começando a [objetivo] hoje.','Você não precisa [sacrifício] para [resultado].','A pergunta que mais ouço no consultório:','POV: você descobriu que [crença] não é verdade.','Isso aqui é red flag em [tema].']},
@@ -444,9 +544,17 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmtN=n=>n.toLocaleString('pt-BR');
-let prof=load('sx_prof');if(prof){if(!Array.isArray(prof.obj))prof.obj=[prof.obj];if(!Array.isArray(prof.nicho))prof.nicho=[prof.nicho]}
+
 let posts=load('sx_posts')||[];let biz=load('sx_biz')||{};
 const today=new Date();let cur=new Date(today.getFullYear(),today.getMonth(),1);
+const ym=d=>d.getFullYear()+'-'+pad(d.getMonth()+1);
+const fixP=p=>{if(!p)return p;if(!Array.isArray(p.obj))p.obj=[p.obj];if(!Array.isArray(p.nicho))p.nicho=[p.nicho];p.nicho=p.nicho.filter(n=>NICHO[n]&&n!=='geral');if(!p.nicho.length)p.nicho=['emag'];if(!Array.isArray(p.fmts)||!p.fmts.length)p.fmts=['reels','carrossel'];p.temas=Array.isArray(p.temas)?p.temas:[];p.extra=p.extra||'';return p};
+let months=load('sx_months')||{};
+{const old=load('sx_prof');if(old&&!Object.keys(months).length){const d=new Date();months[d.getFullYear()+'-'+pad(d.getMonth()+1)]=old}}
+Object.values(months).forEach(fixP);save('sx_months',months);
+const profFor=k=>{if(months[k])return months[k];const ks=Object.keys(months).sort();const b=ks.filter(x=>x<=k).pop()||ks[0];return b?months[b]:null};
+let prof=null;
+const syncProf=()=>{prof=profFor(ym(cur))};
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
 $('bankTitle').textContent='Banco de ideias: '+fmtN(ALL.length)+' pautas';
 
@@ -455,37 +563,48 @@ const isDark=()=>(document.documentElement.dataset.theme||(matchMedia('(prefers-
 const thLabel=()=>$('theme').textContent=isDark()?'Modo claro':'Modo escuro';
 $('theme').onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;save('sx_theme',t);thLabel()};thLabel();
 
-/* ---------- pré-anamnese ---------- */
-let st=0,ans={freq:3,obj:['atrair'],nicho:['emag'],fmts:['reels','carrossel']};
+/* ---------- anamnese do mês ---------- */
+let st=0,onKey=ym(today),ans={freq:3,obj:['atrair'],nicho:['emag'],temas:[],extra:'',fmts:['reels','carrossel']};
 const STEPS=[
- {k:'freq',q:'Quantos conteúdos você consegue postar?',l:'Seja realista: constância vale mais que quantidade.',o:FREQ.map(f=>[f[0],f[1],f[2]])},
- {k:'obj',q:'Quais são seus objetivos agora?',l:'Isso define o equilíbrio entre conteúdos que educam, conectam e vendem.',o:Object.entries(OBJ).map(([k,v])=>[k,v,'']),multi:1},
- {k:'nicho',q:'Quais são seus nichos?',l:'Vamos priorizar ideias desses nichos e completar com pautas que servem a toda nutri.',o:Object.entries(NICHO).filter(([k])=>k!=='geral').map(([k,v])=>[k,v,'']),two:1,multi:1},
- {k:'fmts',q:'Com quais formatos você mais se identifica?',l:'O calendário vai usar só esses formatos.',o:[['reels','Reels','Vídeos curtos, falando ou mostrando'],['carrossel','Carrossel','Conteúdo em slides, ótimo para salvar'],['estatico','Estático','Uma arte única, frase ou dica'],['stories','Stories','Bastidores e conversa do dia a dia']],multi:1}
+ {k:'freq',q:'Quantos conteúdos você consegue postar neste mês?',l:'Seja realista: constância vale mais que quantidade.',o:()=>FREQ.map(f=>[f[0],f[1],f[2]])},
+ {k:'obj',q:'Quais são seus objetivos neste mês?',l:'Isso define o equilíbrio entre conteúdos que educam, conectam e vendem.',o:()=>Object.entries(OBJ).map(([k,v])=>[k,v,'']),multi:1},
+ {k:'nicho',q:'Quais nichos você quer trabalhar neste mês?',l:'Vamos priorizar ideias desses nichos e completar com pautas que servem a toda nutri.',o:()=>Object.entries(NICHO).filter(([k])=>k!=='geral').map(([k,v])=>[k,v,'']),two:1,multi:1},
+ {k:'temas',q:'Quais temas você quer abordar neste mês?',l:'Marque os assuntos que fazem sentido agora. Se não marcar nenhum, a gente mistura os temas dos seus nichos.',o:()=>[...new Set(ans.nicho.flatMap(n=>TOP[n]||[]))].map(t=>[t,cap(t),'']),chips:1,multi:1,opt:1},
+ {k:'fmts',q:'Com quais formatos você quer trabalhar neste mês?',l:'O calendário vai usar só esses formatos.',o:()=>[['reels','Reels','Vídeos curtos, falando ou mostrando'],['carrossel','Carrossel','Nativo ou de design, ótimo para salvar'],['estatico','Estático','Uma arte única, frase ou dica'],['stories','Stories','Bastidores e conversa do dia a dia']],multi:1}
 ];
+const mLabel=k=>{const [y,m]=k.split('-');return MES[+m-1]+' '+y};
 function renderOn(){
- const b=$('onBox');
- if(st===4){b.innerHTML=`<div class="loading"><div class="spin"></div><h2 id="onTitle">Montando seu calendário</h2><p class="lead">Cruzando seus nichos, objetivos e formatos com ${fmtN(ALL.length)} ideias.</p></div>`;
-  setTimeout(()=>{prof=JSON.parse(JSON.stringify(ans));save('sx_prof',prof);cur=new Date(today.getFullYear(),today.getMonth(),1);gerar(true);$('ovOn').classList.remove('on');renderAll()},1300);return}
- const s=STEPS[st];const sel=v=>s.multi?ans[s.k].includes(v):ans[s.k]===v;
+ const b=$('onBox'),N=STEPS.length;
+ if(st===N){b.innerHTML=`<div class="loading"><div class="spin"></div><h2 id="onTitle">Montando ${esc(mLabel(onKey))}</h2><p class="lead">Cruzando seus nichos, temas, objetivos e formatos com ${fmtN(ALL.length)} ideias.</p></div>`;
+  setTimeout(()=>{months[onKey]=fixP(JSON.parse(JSON.stringify(ans)));save('sx_months',months);const [y,m]=onKey.split('-');cur=new Date(+y,+m-1,1);syncProf();gerar(true);$('ovOn').classList.remove('on');renderAll();show('cal');toast('Plano de '+mLabel(onKey)+' pronto')},1300);return}
+ const s=STEPS[st],opts=s.o();const sel=v=>s.multi?ans[s.k].includes(v):ans[s.k]===v;
  b.innerHTML=`<div class="prog">${STEPS.map((_,i)=>`<span class="${i<=st?'on':''}"></span>`).join('')}</div>
- <h2 id="onTitle">${esc(s.q)}</h2><p class="lead">${esc(s.l)}</p><span class="hint">${s.multi?'Pode marcar mais de um':'Escolha uma opção'}</span>
- <div class="opts ${s.two?'two':''}">${s.o.map(o=>`<button class="opt ${s.multi?'':'radio'}" data-v="${esc(o[0])}" aria-pressed="${sel(o[0])}"><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('')}</div>
- <div class="mfoot"><button class="btn" id="obk" ${st?'':'style="visibility:hidden"'}>Voltar</button><button class="btn pri" id="onx">${st===3?'Gerar meu calendário':'Continuar'}</button></div>`;
- b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{let v=x.dataset.v;if(s.k==='freq')v=+v;
-  if(s.multi){const a=ans[s.k];ans[s.k]=a.includes(v)?a.filter(f=>f!==v):[...a,v];if(!ans[s.k].length)ans[s.k]=[v]}else ans[s.k]=v;renderOn()});
- $('obk').onclick=()=>{st--;renderOn()};$('onx').onclick=()=>{st++;renderOn()};
+ <span class="hint">Anamnese de ${esc(mLabel(onKey))}</span>
+ <h2 id="onTitle">${esc(s.q)}</h2><p class="lead">${esc(s.l)}</p><span class="hint">${s.multi?'Pode marcar mais de um':'Escolha uma opção'}${s.chips?' · '+ans.temas.length+' marcados':''}</span>
+ <div class="${s.chips?'tchips':'opts '+(s.two?'two':'')}">${opts.map(o=>`<button class="${s.chips?'tchip':'opt '+(s.multi?'':'radio')}" data-v="${esc(o[0])}" aria-pressed="${sel(o[0])}"><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('')}</div>
+ ${s.chips?`<label class="fld" for="onExtra">Algo específico neste mês? (opcional)</label><input id="onExtra" placeholder="ex.: lançar meu e-book, abrir agenda, Outubro Rosa" value="${esc(ans.extra||'')}">`:''}
+ <div class="mfoot"><button class="btn" id="obk" ${st?'':'style="visibility:hidden"'}>Voltar</button><div style="display:flex;gap:8px">${months[onKey]||Object.keys(months).length?'<button class="btn ghost" id="ocl">Fechar</button>':''}<button class="btn pri" id="onx">${st===N-1?'Gerar meu mês':'Continuar'}</button></div></div>`;
+ b.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{let v=x.dataset.v;if(s.k==='freq')v=+v;
+  if(s.multi){const a=ans[s.k];ans[s.k]=a.includes(v)?a.filter(f=>f!==v):[...a,v];if(!ans[s.k].length&&!s.opt)ans[s.k]=[v]}else ans[s.k]=v;
+  if(s.k==='nicho'){const ok=new Set(ans.nicho.flatMap(n=>TOP[n]||[]));ans.temas=ans.temas.filter(t=>ok.has(t))}
+  const sc=b.querySelector('.tchips')?.scrollTop;renderOn();if(sc)b.querySelector('.tchips').scrollTop=sc});
+ const ex=$('onExtra');if(ex)ex.oninput=()=>ans.extra=ex.value;
+ $('obk').onclick=()=>{st--;renderOn()};$('onx').onclick=()=>{st++;renderOn()};const oc=$('ocl');if(oc)oc.onclick=()=>$('ovOn').classList.remove('on');
 }
-function openOn(){st=0;if(prof)ans=JSON.parse(JSON.stringify(prof));$('ovOn').classList.add('on');renderOn()}
+function openOn(k){onKey=k||ym(cur);st=0;const base=months[onKey]||profFor(onKey);if(base)ans=JSON.parse(JSON.stringify(base));if(!months[onKey])ans.temas=[],ans.extra='';fixP(ans);$('ovOn').classList.add('on');renderOn()}
 
 /* ---------- sugestões ---------- */
 function poolFor(p,skipUsed){
  const used=new Set(skipUsed?posts.map(x=>x.post):[]);const ns=[...p.nicho,'geral'];
  let l=ALL.filter(i=>ns.includes(i.n)&&p.fmts.includes(i.f)&&!used.has(i.t));if(!l.length)l=ALL.filter(i=>ns.includes(i.n));
- const B={};ns.forEach(n=>{const x=l.filter(i=>i.n===n);B[n]=[...shuffle(x.filter(i=>p.obj.includes(i.o))),...shuffle(x.filter(i=>!p.obj.includes(i.o)))]});
+ const pref=x=>[...shuffle(x.filter(i=>p.obj.includes(i.o))),...shuffle(x.filter(i=>!p.obj.includes(i.o)))];
+ const T=new Set((p.temas||[]).map(cap)),first=[];
+ if(T.size){const G=[...T].map(t=>pref(l.filter(i=>i.tema===t)));let a=1;while(a){a=0;G.forEach(g=>{if(g.length){first.push(g.shift());a=1}})}}
+ const fs=new Set(first);l=l.filter(i=>!fs.has(i));
+ const B={};ns.forEach(n=>{B[n]=pref(l.filter(i=>i.n===n))});
  const order=[...p.nicho,...p.nicho,'geral'],out=[];let k=0;
  while(out.length<l.length&&k<l.length*4){const b=B[order[k%order.length]];if(b&&b.length)out.push(b.shift());k++}
- return out;
+ return first.concat(out);
 }
 function gerar(fromToday){
  const y=cur.getFullYear(),m=cur.getMonth(),last=new Date(y,m+1,0).getDate(),pref=y+'-'+pad(m+1);
@@ -496,11 +615,12 @@ function gerar(fromToday){
   const it=mix[k%mix.length];k++;posts.push(toPost(it,iso(dt),1))}
  save('sx_posts',posts);
 }
-const toPost=(it,d,auto)=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),d,post:it.t,fmt:it.f,tema:it.tema,copy:it.h+'\n\n'+it.c,auto:auto?1:0,done:0});
+const toPost=(it,d,auto)=>({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),d,post:it.t,fmt:it.f,tema:it.tema,copy:it.h+'\n\n'+it.c,h:it.h,k:it.k,n:it.n,est:it.e||(it.f==='estatico'?'design':'nativo'),auto:auto?1:0,done:0});
 
 /* ---------- calendário ---------- */
 function renderCal(){
- const y=cur.getFullYear(),m=cur.getMonth();$('mtitle').textContent=MES[m]+' '+y;
+ syncProf();renderProf();
+ const y=cur.getFullYear(),m=cur.getMonth();$('mtitle').textContent=MES[m]+' '+y;$('anam').textContent=(months[ym(cur)]?'Refazer anamnese de ':'Fazer anamnese de ')+MES[m];renderMonths();
  const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
  let h=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].map(d=>`<div class="dow">${d}</div>`).join('');
  for(let i=0;i<first;i++)h+='<div class="day out"></div>';
@@ -515,10 +635,16 @@ function renderCal(){
 $('grid').addEventListener('click',e=>{const pc=e.target.closest('.pc');if(pc){openPost(posts.find(p=>p.id===pc.dataset.id));return}
  const d=e.target.closest('.day[data-d]');if(d)openPost(null,d.dataset.d)});
 $('grid').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.day[data-d]'))openPost(null,e.target.dataset.d)});
-$('prev').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderCal()};
-$('next').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderCal()};
-$('hoje').onclick=()=>{cur=new Date(today.getFullYear(),today.getMonth(),1);renderCal()};
-$('sug').onclick=()=>{gerar(true);renderCal();toast('Sugestão gerada. Seus posts manuais foram mantidos.')};
+$('prev').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()-1,1);renderCal();fillDrawer()};
+$('next').onclick=()=>{cur=new Date(cur.getFullYear(),cur.getMonth()+1,1);renderCal();fillDrawer()};
+$('hoje').onclick=()=>{cur=new Date(today.getFullYear(),today.getMonth(),1);renderCal();fillDrawer()};
+$('sug').onclick=()=>{if(!months[ym(cur)]){openOn(ym(cur));return}gerar(true);renderCal();fillDrawer();toast('Sugestão gerada. Seus posts manuais foram mantidos.')};
+$('anam').onclick=()=>openOn(ym(cur));
+function renderMonths(){const ks=Object.keys(months).sort().reverse();
+ $('mgrid').innerHTML=ks.length?ks.map(k=>{const p=months[k],mp=posts.filter(x=>x.d.startsWith(k));return `<div class="mcard ${k===ym(cur)?'on':''}"><b>${esc(mLabel(k))}</b><span>${p.obj.map(o=>esc(OBJ[o])).join(' · ')}</span><span>${p.nicho.map(n=>esc(NICHO[n])).join(', ')}</span>${p.temas.length?`<span class="mt">Temas: ${p.temas.slice(0,6).map(esc).join(', ')}${p.temas.length>6?' e mais '+(p.temas.length-6):''}</span>`:''}${p.extra?`<span class="mt">Foco: ${esc(p.extra)}</span>`:''}<small>${mp.length} conteúdos · ${mp.filter(x=>x.done).length} postados</small><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-mo="${k}">Abrir</button><button class="btn" data-mp="${k}">Ver plano</button></div></div>`}).join(''):'<p class="sec-p">Nenhum mês ainda.</p>'}
+$('mgrid').addEventListener('click',e=>{const a=e.target.closest('[data-mo],[data-mp]');if(!a)return;const k=a.dataset.mo||a.dataset.mp,[y,m]=k.split('-');cur=new Date(+y,+m-1,1);renderCal();fillDrawer();if(a.dataset.mp){show('plano');renderPlan()}else scrollTo({top:0,behavior:'smooth'})});
+$('bkOut').onclick=()=>{const data={v:2,months,posts,biz,insta:load('sx_insta'),pins:load('sx_pins'),natref:load('sx_natref')};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='sensium-backup-'+iso(today)+'.json';a.click()};
+$('bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.months||!d.posts)throw 0;months=d.months;Object.values(months).forEach(fixP);posts=d.posts;biz=d.biz||{};save('sx_months',months);save('sx_posts',posts);save('sx_biz',biz);if(d.insta)save('sx_insta',d.insta);if(d.pins)save('sx_pins',d.pins);if(d.natref)save('sx_natref',d.natref);renderAll();toast('Backup restaurado')}catch(err){toast('Arquivo de backup inválido')}e.target.value=''};
 
 /* ---------- gaveta de ideias ---------- */
 let drawer=[];
@@ -556,13 +682,16 @@ $('pFmt').innerHTML=Object.entries(FMT).map(([k,v])=>`<option value="${k}">${v}<
 const setDateLabel=()=>{const v=$('pDia').value;$('pDate').textContent=v?new Date(v+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):''};
 function openPost(p,d,pre){editing=p||null;const v=p||pre||{};
  $('pTitle').textContent=p?'Editar conteúdo':'Novo conteúdo';
- $('pPost').value=v.post||'';$('pFmt').value=v.fmt||(prof?prof.fmts[0]:'reels');$('pTema').value=v.tema||'';$('pCopy').value=v.copy||'';
+ $('pPost').value=v.post||'';$('pFmt').value=v.fmt||(prof?prof.fmts[0]:'reels');$('pEst').value=estOf(v.fmt?v:{fmt:$('pFmt').value});editK=v.k;editN=v.n;editH=v.h;renderHow();$('pTema').value=v.tema||'';$('pCopy').value=v.copy||'';
  $('pDia').value=p?p.d:(d||(pre&&pre.d)||iso(today));$('pDone').checked=!!(p&&p.done);$('pDel').style.visibility=p?'visible':'hidden';setDateLabel();
  $('ovPost').classList.add('on');setTimeout(()=>$('pPost').focus(),50)}
 $('pDia').addEventListener('input',setDateLabel);
+let editK,editN,editH;
+function renderHow(){const q={fmt:$('pFmt').value,est:$('pEst').value,k:editK,n:editN,tema:$('pTema').value};const m=natFor(q),e=estOf(q),f=q.fmt;$('pHow').innerHTML=`<b>Como produzir</b><ul>${needs(q).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:6px 0 0;color:var(--mute)">${e==='nativo'||f==='reels'||f==='stories'?'Modelo nativo sugerido: '+esc(m.n)+' (fonte '+esc(m.font)+')':'Estilo de design: '+esc(boardFor(q).n)+' no Canva'}</p>`}
+['pFmt','pEst','pTema'].forEach(id=>$(id).addEventListener('input',renderHow));
 const closePost=()=>$('ovPost').classList.remove('on');
 $('pCancel').onclick=closePost;
-$('pSave').onclick=()=>{const o={post:$('pPost').value.trim()||'Sem título',fmt:$('pFmt').value,tema:$('pTema').value.trim(),copy:$('pCopy').value,d:$('pDia').value||iso(today),done:$('pDone').checked?1:0,auto:0};
+$('pSave').onclick=()=>{const o={post:$('pPost').value.trim()||'Sem título',fmt:$('pFmt').value,est:$('pEst').value,k:editK,n:editN,h:editH,tema:$('pTema').value.trim(),copy:$('pCopy').value,d:$('pDia').value||iso(today),done:$('pDone').checked?1:0,auto:0};
  if(editing)Object.assign(editing,o);else posts.push({id:'p'+Date.now().toString(36),...o});
  save('sx_posts',posts);closePost();const dd=new Date(o.d+'T12:00');cur=new Date(dd.getFullYear(),dd.getMonth(),1);show('cal');renderCal();renderDrawer();toast('Salvo em '+br(o.d))};
 $('pDel').onclick=()=>{posts=posts.filter(p=>p!==editing);save('sx_posts',posts);closePost();renderCal()};
@@ -581,12 +710,12 @@ function cover(title,label,pill,seed,cls){
  const h=[...String(seed)].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7),st=STK[h%5],ps=SPOS[h%3];
  const lw=Math.max(...title.split(/\s+/).map(w=>w.length));const fs=Math.min(title.length>22?10.5:title.length>14?13:16,84/(lw*0.62)).toFixed(1);const top=['top:14%','top:34%','top:50%'][h%3];
  return `<div class="acv ${cls||''}" aria-hidden="true">${IL[h%6]}<img class="ph" alt="" loading="lazy" referrerpolicy="no-referrer" src="${PHOTOS[h%PHOTOS.length]}" onerror="this.remove()"><div class="dim"></div><div class="ttl" style="${top}"><h4 style="font-size:${fs}cqw">${esc(title)}</h4>${label?`<span class="lbl">${esc(label)}</span>`:''}</div>${st.map((e,i)=>`<span class="st" style="${ps[i]}">${e}</span>`).join('')}<span class="ok">${esc(pill)} ✓</span></div>`}
-function renderIdeas(reset){if(reset)lim=48;const q=$('q').value.toLowerCase().trim(),n=$('fn').value,o=$('fo').value,f=$('ff').value;
- flt=ALL.filter(x=>(!n||x.n===n)&&(!o||x.o===o)&&(!f||x.f===f)&&(!q||(x.t+' '+x.tema+' '+x.h).toLowerCase().includes(q)));
+function renderIdeas(reset){if(reset)lim=48;const q=$('q').value.toLowerCase().trim(),n=$('fn').value,o=$('fo').value,f=$('ff').value,es=$('fe').value;
+ flt=ALL.filter(x=>(!n||x.n===n)&&(!o||x.o===o)&&(!f||x.f===f)&&(!es||x.e===es)&&(!q||(x.t+' '+x.tema+' '+x.h).toLowerCase().includes(q)));
  $('cnt').textContent=`Mostrando ${fmtN(Math.min(lim,flt.length))} de ${fmtN(flt.length)} ideias`;
- $('ideas').innerHTML=flt.length?flt.slice(0,lim).map((x,j)=>`<article class="icard"><button class="acvb" data-i="${x.i}" aria-label="Adicionar ${esc(x.t)} ao calendário">${cover(x.tema,x.k,FMT[x.f],x.i,x.f==='reels'?'v':(j%5===2?'s':''))}</button><b>${esc(x.t)}</b><small>${esc(x.h)}</small><div class="tags"><span class="tag">${esc(NICHO[x.n])}</span><span class="tag">${esc(OBJ[x.o])}</span></div><button class="btn pri" data-i="${x.i}">+ Calendário</button></article>`).join(''):'<p class="sec-p">Nenhuma ideia com esses filtros. Tente limpar a busca.</p>';
+ $('ideas').innerHTML=flt.length?flt.slice(0,lim).map((x,j)=>`<article class="icard"><button class="acvb" data-i="${x.i}" aria-label="Adicionar ${esc(x.t)} ao calendário">${cover(x.tema,x.k,FMT[x.f],x.i,x.f==='reels'?'v':(j%5===2?'s':''))}</button><b>${esc(x.t)}</b><small>${esc(x.h)}</small><div class="tags"><span class="tag">${x.e==="nativo"?"Nativo":"Design"}</span><span class="tag">${esc(NICHO[x.n])}</span><span class="tag">${esc(OBJ[x.o])}</span></div><button class="btn pri" data-i="${x.i}">+ Calendário</button></article>`).join(''):'<p class="sec-p">Nenhuma ideia com esses filtros. Tente limpar a busca.</p>';
  $('more').style.display=flt.length>lim?'':'none'}
-['q','fn','fo','ff'].forEach(id=>$(id).addEventListener('input',()=>renderIdeas(true)));
+['q','fn','fo','ff','fe'].forEach(id=>$(id).addEventListener('input',()=>renderIdeas(true)));
 $('more').onclick=()=>{lim+=48;renderIdeas()};
 $('rand').onclick=()=>{if(!flt.length)return;const it=flt[Math.floor(Math.random()*flt.length)];openPost(null,null,toPost(it,iso(today)))};
 $('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;openPost(null,null,toPost(ALL[+b.dataset.i],iso(today)))});
@@ -714,6 +843,124 @@ $('iEmb').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(
 $('ifl').addEventListener('click',e=>{const b=e.target.closest('[data-if]');if(b){iF=b.dataset.if;renderInsta()}});
 
 
+/* ---------- modelos nativos (fontes do Instagram) ---------- */
+const HL=(t,bg,fg)=>`<span class="hl" style="--hb:${bg};--hf:${fg}">${t}</span>`;
+const STQ=(head,body,col)=>`<div class="stq"><div class="stqh" style="background:${col||'linear-gradient(135deg,#e8873a,#c8601c)'}">${head}</div><div class="stqb">${body}</div></div>`;
+const NAT=[
+{id:'fundo-branco',n:'Texto com fundo branco',font:'Classic',use:'Capa de carrossel nativo, dica rápida, frase-gancho',ar:'',how:['Abra o editor de Stories e escolha uma foto sua ou do prato','Toque em Aa e escolha a fonte Classic','Ative o fundo do texto (botão do "A" com quadradinho) até ficar branco com letra preta','Quebre a frase em 2 ou 3 linhas curtas','Salve a imagem e use como capa do carrossel'],
+ r:k=>PH(k)+A('left:7cqw;right:7cqw;top:34%;text-align:center;font-size:7.4cqw;font-weight:600',`<div class="ig-classic">${HL('3 sinais de que','#fff','#1a1a1a')}<br>${HL('seu intestino','#fff','#1a1a1a')}<br>${HL('pede ajuda','#fff','#1a1a1a')}</div>`)},
+{id:'fundo-preto',n:'Texto com fundo preto',font:'Classic',use:'Opinião forte, alerta, frase de impacto',ar:'',how:['Foto clara de fundo (prato, mesa, consultório)','Fonte Classic com fundo ativado','Toque de novo no botão de fundo até ficar preto com letra branca','Deixe a frase mais forte em uma linha só'],
+ r:k=>PH(k+3)+A('left:7cqw;right:7cqw;bottom:22%;font-size:7.2cqw;font-weight:600',`<div class="ig-classic">${HL('Ninguém emagrece','#111','#fff')}<br>${HL('cortando o jantar.','#111','#fff')}</div>`)},
+{id:'maquina',n:'Máquina de escrever',font:'Typewriter',use:'Relato, bastidor, diário da nutri',ar:'',how:['Foto com luz natural e tons claros','Fonte Typewriter, sem fundo','Texto em letra minúscula, como um diário','Use cor preta ou marrom escuro'],
+ r:k=>PH(k+5)+A('inset:0;background:rgba(255,250,240,.35)','')+A('left:8cqw;right:8cqw;top:16%;font-size:6.2cqw;line-height:1.35;color:#2a1a0f',`<div class="ig-type">nota do dia:<br>hoje uma paciente me disse que nunca tinha comido sem culpa.<br><br>a gente começou pelo café da manhã.</div>`)},
+{id:'neon',n:'Neon',font:'Neon',use:'Bastidor à noite, frase curta, chamada para live',ar:'v',how:['Foto ou vídeo mais escuro','Fonte Neon (a cursiva que brilha)','Escolha a cor do brilho na paleta','Use no máximo 4 palavras'],
+ r:k=>PH(k+8)+A('inset:0;background:rgba(20,10,5,.55)','')+A('left:6cqw;right:6cqw;top:40%;text-align:center;font-size:15cqw;line-height:1',`<div class="ig-neon">jantar leve</div>`)+A('left:6cqw;right:6cqw;top:58%;text-align:center;font-size:5.5cqw;color:#fff',`<div class="ig-classic">em 10 minutos</div>`)},
+{id:'strong',n:'Caixa alta gigante',font:'Strong',use:'Título de reels, capa que para a rolagem',ar:'v',how:['Fonte Strong (a mais grossa e condensada)','Escreva em caixa alta, 2 ou 3 palavras','Aumente bem o tamanho, ocupando a largura','Deixe o rosto aparecendo embaixo'],
+ r:k=>PH(k+2)+'<div class="shade"></div>'+A('left:6cqw;right:6cqw;top:16%;font-size:17cqw;line-height:.92;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)',`<div class="ig-strong">PAREI DE CONTAR CALORIAS</div>`)},
+{id:'modern',n:'Minimalista espaçado',font:'Modern',use:'Post de autoridade, perfil mais clean',ar:'',how:['Foto com bastante espaço vazio','Fonte Modern, em letras maiúsculas','Texto pequeno e centralizado','Uma linha só, como um título de revista'],
+ r:k=>PH(k+11)+A('left:6cqw;right:6cqw;top:46%;text-align:center;font-size:5cqw;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)',`<div class="ig-modern">o que eu como num dia</div>`)},
+{id:'elegante',n:'Serifa elegante',font:'Elegant / serifada',use:'Reflexão, frase do consultório, saúde da mulher',ar:'',how:['Foto suave, tons neutros','Escolha a fonte serifada (a mais clássica)','Combine com uma palavra em Classic menor embaixo','Centralize'],
+ r:k=>PH(k+14)+A('inset:0;background:rgba(251,240,228,.45)','')+A('left:8cqw;right:8cqw;top:34%;text-align:center;color:#2a1a0f',`<div class="ig-elegant" style="font-size:11cqw;line-height:1">comer bem<br>é comer possível</div><div class="ig-classic" style="font-size:4.4cqw;margin-top:3cqw">não perfeito</div>`)},
+{id:'caixinha',n:'Caixinha de perguntas respondida',font:'Classic + figurinha',use:'Dúvidas reais, prova de que você responde, stories e carrossel',ar:'v',how:['Abra a caixinha de perguntas nos stories','Escolha a pergunta e toque em "Compartilhar resposta"','Responda com texto Classic com fundo ou gravando um vídeo','Junte as melhores em um carrossel'],
+ r:k=>PH(k+4)+A('left:12cqw;right:12cqw;top:18%',STQ('Me pergunte algo','Nutri, pode comer pão à noite?'))+A('left:9cqw;right:9cqw;top:52%;font-size:6.4cqw;font-weight:600;text-align:center',`<div class="ig-classic">${HL('Pode! O problema','#fff','#111')}<br>${HL('não é o pão...','#fff','#111')}</div>`)},
+{id:'enquete',n:'Enquete: isso ou aquilo',font:'Classic + figurinha',use:'Trocas alimentares, engajamento rápido',ar:'v',how:['Figurinha de enquete nos stories','Pergunta curta em cima','Duas opções com emoji','No dia seguinte poste o resultado explicando'],
+ r:k=>PH(k+6)+A('left:12cqw;right:12cqw;top:30%',`<div class="stpoll"><b>Qual lanche te sacia mais?</b><div><span>🍎 Fruta sozinha</span><span>🍎 Fruta + iogurte</span></div></div>`)},
+{id:'quiz',n:'Quiz',font:'Classic + figurinha',use:'Testar conhecimento, mito ou verdade nos stories',ar:'v',how:['Figurinha de quiz','Pergunta com 3 alternativas','Marque a certa','Na tela seguinte explique a resposta'],
+ r:k=>PH(k+9)+A('left:12cqw;right:12cqw;top:26%',`<div class="stpoll"><b>Qual tem mais ferro?</b><div><span>A · Espinafre</span><span class="ok">B · Feijão</span><span>C · Alface</span></div></div>`)},
+{id:'notas',n:'Notas do celular',font:'Print das Notas',use:'Lista de mercado, checklist, rotina',ar:'',how:['Escreva a lista no app Notas','Tire print e recorte','Cole sobre uma foto sua nos stories ou no carrossel','Destaque um item com a caneta'],
+ r:k=>PH(k+12)+A('left:10cqw;right:10cqw;top:14%',`<div class="stnote"><span>‹ Notas</span><b>Lista da nutri</b><i>☐ ovos</i><i>☐ aveia</i><i>☐ feijão</i><i>☐ frutas da estação</i><i>☐ iogurte natural</i></div>`)},
+{id:'print',n:'Print de conversa',font:'Balões de mensagem',use:'Caso do consultório, dúvida de paciente (sem expor)',ar:'',how:['Reescreva a conversa sem nome nem foto','Use balões brancos e coloridos','Coloque sobre foto desfocada','Adicione uma frase sua embaixo'],
+ r:k=>PH(k+15)+A('inset:0;background:rgba(28,15,7,.35)','')+A('left:8cqw;right:8cqw;top:20%;display:grid;gap:3cqw;font-size:5.6cqw',`<span class="bub l">Exagerei no fim de semana, e agora?</span><span class="bub r">Agora você volta na próxima refeição. Sem compensar.</span>`)},
+{id:'legenda',n:'Legenda de vídeo',font:'Classic com fundo',use:'Reels falado, talking head',ar:'v',how:['Grave falando para a câmera','Use as legendas automáticas do Instagram ou do Edits','Escolha o estilo com fundo','Destaque a palavra-chave em outra cor'],
+ r:k=>PH(k+1)+A('left:8cqw;right:8cqw;bottom:20%;text-align:center;font-size:6.6cqw;font-weight:700',`<div class="ig-classic">${HL('o seu intestino','#111','#fff')}<br>${HL('<span style="color:#f2b27a">não é preguiçoso</span>','#111','#fff')}</div>`)},
+{id:'pov',n:'POV no topo',font:'Classic com fundo',use:'Reels de humor e identificação',ar:'v',how:['Vídeo de reação ou situação do dia a dia','Texto no topo começando com "POV:"','Fonte Classic com fundo branco','Música em alta'],
+ r:k=>PH(k+7)+A('left:7cqw;right:7cqw;top:12%;text-align:center;font-size:6.2cqw;font-weight:600',`<div class="ig-classic">${HL('POV: a nutri pediu','#fff','#111')}<br>${HL('foto de tudo que você come','#fff','#111')}</div>`)},
+{id:'lista-maquina',n:'Lista numerada no papel',font:'Typewriter',use:'Erros comuns, curiosidades, passo a passo',ar:'',how:['Fundo claro ou foto de papel','Fonte Typewriter','Numere os itens','Último slide: CTA'],
+ r:k=>A('inset:0;background:#f6efe4','')+A('left:9cqw;right:9cqw;top:12%;color:#2a1a0f',`<div class="ig-type" style="font-size:7.6cqw;font-weight:700;margin-bottom:4cqw">3 erros com a ferritina</div><div class="ig-type" style="font-size:5.4cqw;line-height:1.5">1. tomar ferro com café<br>2. suplementar por conta própria<br>3. olhar só a hemoglobina</div>`)+A('left:9cqw;bottom:6cqw;font-size:4.4cqw;color:#86705d','<div class="ig-type">arrasta →</div>')},
+{id:'dump',n:'Dump de fotos',font:'Classic pequeno',use:'Rotina, ideias fáceis, bastidores',ar:'',how:['Escolha 4 fotos reais do dia','Monte a colagem com o layout dos stories','Texto curto em Classic em cima de uma delas','Poste como carrossel de fotos'],
+ r:k=>A('inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1cqw;background:#fff',[0,1,2,3].map(i=>`<div style="position:relative;overflow:hidden">${PH(k+i*5)}</div>`).join(''))+A('left:6cqw;top:42%;font-size:6cqw;font-weight:600',`<div class="ig-classic">${HL('marmitas da semana','#fff','#111')}</div>`)},
+{id:'checklist',n:'Checklist com emoji',font:'Classic',use:'Sinais de alerta, red flags, hábitos',ar:'',how:['Foto de fundo neutra','Uma linha por item, com ✅ ou 🚩','Fonte Classic sem fundo, letra branca com sombra','Título em cima com fundo'],
+ r:k=>PH(k+10)+A('inset:0;background:rgba(28,15,7,.5)','')+A('left:8cqw;right:8cqw;top:14%;color:#fff',`<div class="ig-classic" style="font-size:7cqw;font-weight:700;margin-bottom:4cqw">red flags de dieta</div><div class="ig-classic" style="font-size:5.6cqw;line-height:1.7">🚩 cardápio igual pra todo mundo<br>🚩 proíbe arroz e feijão<br>🚩 promete 10 kg em 1 mês<br>✅ ajusta à sua rotina</div>`)},
+{id:'mitoverdade',n:'Mito ou verdade nativo',font:'Strong + Classic',use:'Quebra de crença no feed',ar:'',how:['Capa: foto sua com "MITO OU VERDADE?" em Strong','Slides: afirmação + ❌ ou ✅','Explicação curta em Classic','Último slide: pergunta'],
+ r:k=>PH(k+13)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;top:14%;color:#fff;font-size:12cqw;line-height:.95',`<div class="ig-strong">MITO OU VERDADE?</div>`)+A('left:7cqw;right:7cqw;bottom:14%;font-size:6.4cqw;font-weight:600',`<div class="ig-classic">${HL('❌ fruta à noite engorda','#fff','#111')}</div>`)},
+{id:'rotina',n:'Rotina com horários',font:'Classic',use:'Um dia comigo, rotina corrida',ar:'v',how:['Foto ou vídeo de cada momento','Horário + o que comeu','Fonte Classic pequena no canto','Junte em um reels ou carrossel'],
+ r:k=>PH(k+16)+A('left:7cqw;top:10%;font-size:5.6cqw;line-height:2;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)',`<div class="ig-classic">07h ☕ café + ovos<br>12h 🍛 marmita<br>16h 🍎 lanche<br>20h 🥗 jantar leve</div>`)},
+{id:'antesdepois',n:'Antes x depois de prato',font:'Classic',use:'Trocas, diferenças, comportamento (sem foto de corpo)',ar:'',how:['Duas fotos lado a lado (layout dos stories)','"antes" e "depois" em Classic com fundo','Explique a troca na legenda','Nunca use foto de corpo de paciente sem autorização'],
+ r:k=>A('inset:0;display:grid;grid-template-columns:1fr 1fr;gap:1cqw;background:#fff',`<div style="position:relative;overflow:hidden">${PH(k)}</div><div style="position:relative;overflow:hidden">${PH(k+9)}</div>`)+A('left:4cqw;top:6cqw;font-size:5cqw;font-weight:600',`<div class="ig-classic">${HL('antes','#fff','#111')}</div>`)+A('left:54cqw;top:6cqw;font-size:5cqw;font-weight:600',`<div class="ig-classic">${HL('depois','#111','#fff')}</div>`)},
+{id:'agenda',n:'Abri agenda',font:'Strong + figurinha de contagem',use:'Venda direta, vagas do mês',ar:'v',how:['Foto sua no consultório ou atendendo online','Título em Strong','Figurinha de contagem regressiva para o fim das vagas','Link ou caixinha na última tela'],
+ r:k=>PH(k+18)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;top:14%;color:#fff;font-size:15cqw;line-height:.92',`<div class="ig-strong">ABRI AGENDA</div>`)+A('left:16cqw;right:16cqw;bottom:16%',`<div class="stpoll" style="text-align:center"><b>vagas de dezembro</b><div style="font-size:9cqw;font-weight:800">05 : 12 : 40</div></div>`)},
+{id:'riscada',n:'Frase riscada',font:'Classic',use:'Quebra de crença, "eu estava errada"',ar:'',how:['Escreva a crença antiga','Use o recurso de riscado (ou desenhe uma linha com a caneta)','Embaixo, a frase nova com fundo','Foto sua neutra'],
+ r:k=>PH(k+20)+A('left:8cqw;right:8cqw;top:34%;font-size:7cqw;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)',`<div class="ig-classic"><s style="text-decoration-thickness:.8cqw;text-decoration-color:#e8873a">preciso cortar o doce</s></div><div class="ig-classic" style="margin-top:3cqw">${HL('preciso de um plano','#fff','#111')}</div>`)},
+{id:'comentario',n:'Responder comentário',font:'Figurinha de comentário',use:'React, dúvidas, polêmicas',ar:'v',how:['Em um comentário do seu post, toque em responder com reels','A figurinha do comentário aparece sozinha','Grave a resposta olhando para a câmera','Legenda com a palavra-chave'],
+ r:k=>PH(k+21)+A('left:10cqw;right:22cqw;top:18%',`<div class="stcom"><small>Responder ao comentário de maria</small><b>whey engorda?</b></div>`)},
+{id:'seta',n:'Título + "arrasta"',font:'Classic + Strong',use:'Capa de carrossel que pede o deslize',ar:'',how:['Foto sua','Título em Strong ou Classic com fundo','Seta e "arrasta" no canto direito','Primeiro slide com promessa clara'],
+ r:k=>PH(k+22)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;bottom:20%;color:#fff;font-size:11cqw;line-height:.95',`<div class="ig-strong">O QUE A CANETA NÃO TE CONTA</div>`)+A('right:6cqw;bottom:7cqw;font-size:4.6cqw;font-weight:700',`<div class="ig-classic">${HL('arrasta →','#fff','#111')}</div>`)},
+{id:'emoji',n:'Emoji grande + frase',font:'Classic',use:'Frase do dia, estático leve',ar:'s',how:['Fundo de cor sólida ou foto desfocada','Um emoji grande no centro','Frase curta embaixo em Classic','Ótimo para estático e stories'],
+ r:k=>A('inset:0;background:#f6eadc','')+A('left:0;right:0;top:20%;text-align:center;font-size:30cqw','🥑')+A('left:10cqw;right:10cqw;top:62%;text-align:center;font-size:6.6cqw;font-weight:600;color:#2a1a0f',`<div class="ig-classic">gordura boa também é comida de verdade</div>`)}
+];
+const NMAP={'caixinha':'caixinha','perguntas frequentes':'caixinha','quiz':'quiz','isso, não aquilo':'enquete','POV':'pov','mito ou verdade':'mitoverdade','red flags':'checklist','sinais':'checklist','frase do dia':'emoji','precisa ver isso':'fundo-preto','react':'comentario','opinião sincera':'legenda','eu estava errada':'riscada','3 erros comuns':'lista-maquina','você não sabia':'lista-maquina','hábitos que sabotam':'checklist','ideias fáceis':'dump','rotina corrida':'rotina','antes e depois':'antesdepois','diferenças':'antesdepois','no consultório':'print','caso real':'print','guia rápido':'notas','guia completo':'notas','ninguém te conta':'strong','a verdade':'seta','o real segredo':'strong','não cometa esse erro':'fundo-preto','pense duas vezes':'checklist','o que acontece':'legenda','a ciência diz':'maquina','destaque':'fundo-branco'};
+const BMAP={'mito ou verdade':4,'isso, não aquilo':5,'3 erros comuns':3,'sinais':3,'você não sabia':3,'hábitos que sabotam':3,'red flags':9,'pense duas vezes':9,'frase do dia':6,'precisa ver isso':6,'caso real':10,'antes e depois':10,'no consultório':7,'a ciência diz':2,'não é como você pensa':2,'diferenças':5,'guia rápido':8,'guia completo':8};
+const estOf=p=>p.est||p.e||(p.fmt==='estatico'||p.f==='estatico'?'design':'nativo');
+const fmtOf=p=>p.fmt||p.f;
+const natFor=p=>{const id=NMAP[p.k]||{reels:'legenda',stories:'caixinha',carrossel:'fundo-branco',estatico:'emoji'}[fmtOf(p)];return NAT.find(m=>m.id===id)||NAT[0]};
+const boardFor=p=>BOARDS[BMAP[p.k]??(fmtOf(p)==='reels'?12:0)];
+function needs(p){const f=fmtOf(p),e=estOf(p),m=natFor(p);
+ if(f==='reels')return ['Vídeo vertical seu falando para a câmera (luz de janela, celular na altura dos olhos)','3 a 5 takes de apoio ligados ao tema: prato, mercado, consultório ou rotina','Capa: um frame do vídeo com o título na fonte '+m.font];
+ if(f==='stories')return ['Selfie ou vídeo curto de abertura','Figurinhas: caixinha, enquete ou quiz','Foto ou print para a tela final com o convite'];
+ if(f==='estatico')return e==='nativo'?['1 foto sua com a frase na fonte '+m.font]:['Arte única no Canva com as cores da sua marca','1 foto sua ou de alimento ligada ao tema'];
+ return e==='nativo'?['1 foto sua para a capa (vertical 4:5)','3 a 6 fotos reais do dia a dia ligadas ao tema para os slides','Textos escritos com a fonte '+m.font+' do próprio Instagram']:['Template de carrossel no Canva (1080 x 1350)','1 foto sua para a capa','Ícones ou fotos de alimentos ligados ao tema'];}
+const TAGS={emag:'emagrecimento',canetas:'mounjaro',mulher:'saudedamulher',hormonal:'menopausa',lipedema:'lipedema',sibo:'sibo',intestino:'saudeintestinal',intoler:'intolerancialactose',materno:'introducaoalimentar',exames:'examesdesangue',anemia:'anemia',diabetes:'diabetes',has:'hipertensao',esport:'nutricaoesportiva',comport:'comportamentoalimentar',veg:'vegetariano',bem:'longevidade',geral:'nutricionista'};
+function refs(p){const f=fmtOf(p),e=estOf(p),b=boardFor(p),q=(p.tema||'')+' nutricionista';const r=[];
+ if(e==='design'&&f!=='reels'&&f!=='stories')r.push(['Modelos no Canva','https://www.canva.com/templates/?query='+encodeURIComponent((f==='estatico'?'post instagram ':'carrossel instagram ')+'nutricionista')],['Estilo de capa: '+b.n,PIN(b.q+' nutricionista')]);
+ else r.push(['Ideias no Pinterest',PIN((f==='reels'?'capa reels ':f==='stories'?'stories ':'carrossel nativo ')+q)]);
+ r.push(['Posts no Instagram (#'+(TAGS[p.n]||'nutricionista')+')','https://www.instagram.com/explore/tags/'+(TAGS[p.n]||'nutricionista')+'/']);return r}
+function renderNat(){
+ $('natf').innerHTML=[['Classic','ig-classic','A padrão, a que mais parece "post de gente"'],['Modern','ig-modern','Espaçada, em caixa alta, visual clean'],['Neon','ig-neon','Cursiva que brilha, para frases curtas'],['Typewriter','ig-type','Máquina de escrever, tom de diário'],['Strong','ig-strong','Grossa e condensada, para títulos'],['Serifada','ig-elegant','Clássica, para reflexões']].map(f=>`<div class="fcard"><div class="fprev"><span class="${f[1]}">Comer bem</span></div><b>${f[0]}</b><small>${f[2]}</small></div>`).join('');
+ $('natg').innerHTML=NAT.map((m,i)=>`<article class="natc" id="nat-${m.id}"><div class="mk ${m.ar}" aria-hidden="true">${m.r(i*3+1)}</div><div><b>${esc(m.n)}</b><span class="tag f" style="--c:var(--ocre)">Fonte: ${esc(m.font)}</span><small>${esc(m.use)}</small><details><summary>Como fazer no Instagram</summary><ol>${m.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></details><button class="btn pri" data-nu="${m.id}">Criar post com esse modelo</button></div></article>`).join('');
+ renderNatRef();
+}
+$('natg').addEventListener('click',e=>{const b=e.target.closest('[data-nu]');if(!b)return;const m=NAT.find(x=>x.id===b.dataset.nu);openPost(null,null,{post:'',fmt:m.ar==='v'?'reels':'carrossel',est:'nativo',tema:'Modelo nativo: '+m.n,copy:'Modelo: '+m.n+' (fonte '+m.font+')\n'+m.how.map((h,i)=>(i+1)+'. '+h).join('\n')+'\n\n',d:iso(today)})});
+const WHO=['Vitória','Sabrina','Bruna','Outra'];
+let natRef=load('sx_natref')||[],natW='Todas';
+async function renderNatRef(){
+ $('nrw').innerHTML=WHO.map(w=>`<option>${w}</option>`).join('');
+ $('nrf').innerHTML=['Todas',...WHO].map(w=>`<button data-nw="${w}" aria-pressed="${w===natW}">${w}${w==='Todas'?'':' · '+natRef.filter(x=>x.w===w).length}</button>`).join('');
+ const l=natRef.map((x,i)=>({...x,i})).filter(x=>natW==='Todas'||x.w===natW);
+ $('nre').innerHTML=l.length?l.map(x=>`<div class="emb"><button class="rm" data-rn="${x.i}">Remover</button><p class="lab">${esc(x.w)} · ${esc(x.u.replace(/^https?:\/\/(www\.)?instagram\.com\//,''))}</p><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.u)}" data-instgrm-version="14" style="margin:0;min-width:0;width:100%;border:0;border-radius:14px;background:var(--card)"><a href="${esc(x.u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>`).join(''):'<p class="sec-p">Cole acima o link de um post, reels ou carrossel nativo que sirva de referência. Ele aparece aqui para a pessoa ver a capa, a fonte e o jeito de montar.</p>';
+ if(l.length&&location.protocol.startsWith('http')){await loadScript('https://www.instagram.com/embed.js','igjs');try{window.instgrm&&window.instgrm.Embeds.process()}catch(e){}}
+}
+$('nrAdd').addEventListener('submit',e=>{e.preventDefault();let u=$('nrUrl').value.trim().split('?')[0];if(!/instagram\.com\/(p|reel|tv)\//.test(u)){toast('Cole o link de um post ou reels do Instagram');return}if(!u.endsWith('/'))u+='/';natRef.unshift({u,w:$('nrw').value});save('sx_natref',natRef);$('nrUrl').value='';renderNatRef()});
+$('nre').addEventListener('click',e=>{const b=e.target.closest('[data-rn]');if(!b)return;natRef.splice(+b.dataset.rn,1);save('sx_natref',natRef);renderNatRef()});
+$('nrf').addEventListener('click',e=>{const b=e.target.closest('[data-nw]');if(b){natW=b.dataset.nw;renderNatRef()}});
+
+/* ---------- plano do mês ---------- */
+function planItem(p){const m=natFor(p),e=estOf(p),f=fmtOf(p);const hook=p.h||(p.copy||'').split('\n')[0];
+ return `<article class="pitem ${p.done?'done':''}"><label class="pchk"><input type="checkbox" data-pd="${esc(p.id)}" ${p.done?'checked':''}><span>${br(p.d)}</span></label><div class="pbody">
+ <div class="tags"><span class="tag f" style="--c:var(--${esc(f)})">${FMT[f]||esc(f)}</span><span class="tag">${e==='nativo'?'Nativo':'Design (Canva)'}</span>${p.tema?`<span class="tag">${esc(p.tema)}</span>`:''}</div>
+ <h4>${esc(p.post)}</h4>${hook?`<p class="phook">Gancho: ${esc(hook)}</p>`:''}
+ <div class="pcols"><div><b>${f==='reels'||f==='stories'?'O que gravar':'Imagens necessárias'}</b><ul>${needs(p).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div><b>Como montar</b><p>${e==='nativo'||f==='reels'||f==='stories'?`Modelo nativo: <button class="lnk" data-gon="${m.id}">${esc(m.n)}</button> · fonte ${esc(m.font)}`:`Carrossel de design no Canva, no estilo "${esc(boardFor(p).n)}"`}</p><p>${refs(p).map(r=>`<a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(' · ')}</p></div></div>
+ <button class="btn" data-pe="${esc(p.id)}">Abrir roteiro</button></div></article>`}
+function renderPlan(){const k=ym(cur),p=months[k],mp=posts.filter(x=>x.d.startsWith(k)).sort((a,b)=>a.d<b.d?-1:1);
+ $('ptitle').textContent='Plano de '+mLabel(k);
+ $('psum').innerHTML=p?`<div><b>Objetivos</b><span>${p.obj.map(o=>esc(OBJ[o])).join(', ')}</span></div><div><b>Nichos</b><span>${p.nicho.map(n=>esc(NICHO[n])).join(', ')}</span></div><div><b>Temas</b><span>${p.temas.length?p.temas.map(esc).join(', '):'mistura dos nichos'}</span></div>${p.extra?`<div><b>Foco do mês</b><span>${esc(p.extra)}</span></div>`:''}<div><b>Ritmo</b><span>${p.freq} por semana · ${p.fmts.map(f=>FMT[f]).join(', ')}</span></div>`:`<div><b>Sem anamnese</b><span>Faça a anamnese deste mês para gerar o plano.</span></div>`;
+ const rec=mp.filter(x=>['reels','stories'].includes(fmtOf(x))),cri=mp.filter(x=>!['reels','stories'].includes(fmtOf(x)));
+ const nat=cri.filter(x=>estOf(x)==='nativo').length;
+ $('pcount').innerHTML=`<div class="stat"><b>${rec.length}</b><span>para gravar</span></div><div class="stat"><b>${nat}</b><span>posts nativos</span></div><div class="stat"><b>${cri.length-nat}</b><span>artes no Canva</span></div><div class="stat"><b>${mp.filter(x=>x.done).length}/${mp.length}</b><span>prontos</span></div>`;
+ $('prec').innerHTML=rec.length?rec.map(planItem).join(''):'<p class="sec-p">Nada para gravar neste mês.</p>';
+ $('pcri').innerHTML=cri.length?cri.map(planItem).join(''):'<p class="sec-p">Nenhum carrossel ou estático neste mês.</p>';
+}
+const planText=()=>{const k=ym(cur),mp=posts.filter(x=>x.d.startsWith(k)).sort((a,b)=>a.d<b.d?-1:1);return 'PLANO DE '+mLabel(k).toUpperCase()+'\n\n'+mp.map(p=>`${br(p.d)} · ${FMT[fmtOf(p)]} · ${estOf(p)==='nativo'?'Nativo':'Design'}\n${p.post}\nGancho: ${p.h||(p.copy||'').split('\n')[0]}\n${needs(p).map(x=>'- '+x).join('\n')}\nModelo: ${estOf(p)==='nativo'||['reels','stories'].includes(fmtOf(p))?natFor(p).n+' (fonte '+natFor(p).font+')':boardFor(p).n+' no Canva'}`).join('\n\n')};
+document.getElementById('v-plano').addEventListener('click',async e=>{
+ const c=e.target.closest('[data-pd]');if(c){const p=posts.find(x=>x.id===c.dataset.pd);if(p){p.done=c.checked?1:0;save('sx_posts',posts);renderPlan();renderCal()}return}
+ const g=e.target.closest('[data-gon]');if(g){show('nativos');const el=$('nat-'+g.dataset.gon);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}return}
+ const pe=e.target.closest('[data-pe]');if(pe){openPost(posts.find(x=>x.id===pe.dataset.pe));return}
+ if(e.target.id==='pprev'||e.target.id==='pnext'){cur=new Date(cur.getFullYear(),cur.getMonth()+(e.target.id==='pnext'?1:-1),1);renderCal();fillDrawer();renderPlan();return}
+ if(e.target.id==='pcopy'){try{await navigator.clipboard.writeText(planText());toast('Plano copiado')}catch(err){toast('Não foi possível copiar')}return}
+ if(e.target.id==='pprint'){window.print();return}
+ if(e.target.id==='panam'){openOn(ym(cur))}
+});
+
 /* ---------- adaptar ---------- */
 const AF=['aServ','aPub','aDif','aWord'];
 function renderAdapt(){AF.forEach(k=>biz[k]=$(k).value);save('sx_biz',biz);
@@ -725,11 +972,11 @@ $('aUse').onclick=()=>{const x=ALL[+$('aIdea').value];openPost(null,null,{...toP
 
 /* ---------- geral ---------- */
 function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='insta')renderInsta();if(b.dataset.v==='capas')renderPProf()});
-function renderProf(){$('prof').innerHTML=prof?`<span class="chip">${prof.nicho.map(n=>esc(NICHO[n])).join(', ')}</span><span class="chip">${prof.freq} por semana</span><span class="chip">${prof.fmts.map(f=>FMT[f]).join(', ')}</span><button class="btn" id="redo">Refazer pré-anamnese</button>`:'';const r=$('redo');if(r)r.onclick=openOn;
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='insta')renderInsta();if(b.dataset.v==='capas')renderPProf();if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='nativos')renderNatRef()});
+function renderProf(){const k=ym(cur),own=!!months[k];$('prof').innerHTML=prof?`<span class="chip">${esc(mLabel(k))}${own?'':' (sem anamnese)'}</span><span class="chip">${prof.nicho.map(n=>esc(NICHO[n])).join(', ')}</span><span class="chip">${prof.freq} por semana</span><button class="btn" id="redo">${own?'Nova anamnese do mês':'Fazer anamnese do mês'}</button>`:'';const r=$('redo');if(r)r.onclick=()=>openOn(ym(cur));
  if(prof&&prof.nicho.length===1)$('fn').value=prof.nicho[0]}
-function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt()}
-renderAll();if(!prof)openOn();
+function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPlan()}
+syncProf();renderAll();if(!Object.keys(months).length)openOn(ym(today));else if(!months[ym(today)])openOn(ym(today));
 }
 </script>
 </body>

@@ -1,6 +1,15 @@
 # Sēnsium · Estúdio de Conteúdo para Nutris
 
-Ferramenta de ideias de conteúdo para nutricionistas: calendário editorial com arrastar e soltar, banco de mais de 2 mil pautas, banco de conteúdos (ganchos, roteiros, CTAs, legendas), capas que funcionam, referências do Instagram e um passo a passo para adaptar cada ideia ao seu negócio.
+Ferramenta de ideias de conteúdo para nutricionistas:
+
+- Anamnese mês a mês: cada mês tem objetivos, nichos, temas e foco próprios, com histórico dos meses
+- Calendário editorial com arrastar e soltar
+- Plano do mês: o que gravar, imagens necessárias, modelo para montar (nativo ou Canva) e referências
+- Banco com mais de 13 mil pautas em 17 nichos (canetinhas, lipedema, SIBO, intestino, intolerâncias, saúde da mulher, hormônios, materno-infantil, exames, anemias, diabetes, pressão alta e mais)
+- Modelos nativos com as fontes do Instagram e referências reais embutidas
+- Banco de conteúdos, capas que funcionam, referências do Instagram e adaptação ao negócio
+
+Cada pessoa usa no próprio navegador e pode baixar ou restaurar um backup na seção "Meus meses".
 
 ## Como abrir
 
