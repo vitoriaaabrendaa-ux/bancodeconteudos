@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3b2314">
+<meta name="theme-color" content="#f6f2ed">
 <title>Estúdio de Conteúdo Sēnsium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&family=Yellowtail&family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Anton&family=Courier+Prime:wght@400;700&family=Yellowtail&family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <script>try{const t=JSON.parse(localStorage.getItem('sx_theme'));if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: acolhedora, clara e profissional, como uma mentora organizando a agenda da nutri
@@ -38,35 +38,29 @@ body.dragging,body.dragging *{user-select:none;cursor:grabbing!important}
 </head>
 <body>
 
-<style>
-.top{background:linear-gradient(120deg,#22130a 0%,#5c3219 60%,#e8873a 130%);color:var(--cream)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px}
-.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5c3219,#e8873a);box-shadow:inset 0 0 0 1.5px rgba(251,240,228,.35);display:grid;place-items:center;font:800 19px/1 Poppins,Montserrat,sans-serif;color:#fbf0e4;letter-spacing:-.02em}
-.brand b{font-size:20px;letter-spacing:.02em}.brand small{display:block;font-size:13px;color:#efd8c2}
-.prof{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{background:rgba(251,240,228,.12);border:1px solid rgba(251,240,228,.25);border-radius:999px;padding:6px 12px;font-size:13px}
-.top .btn{background:#f2b27a;color:#2b1a0f}.top .btn.th{background:rgba(251,240,228,.14);color:var(--cream);border:1px solid rgba(251,240,228,.3)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px max(4vw,16px) 0;max-width:1320px;margin:0 auto}
-nav.tabs button{flex:none;border:0;background:transparent;padding:12px 18px;border-radius:999px;font-weight:600;color:var(--mute);min-height:44px}
-nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-</style>
-<header class="top band" style="padding-block:18px">
-  <div class="wrap">
-    <div class="brand"><div class="mark" title="Sēnsium (troque pela logo original)">Sē</div><div><b>Sēnsium</b><small>Estúdio de Conteúdo para Nutris</small></div></div>
-    <div class="prof"><span id="prof" class="prof"></span><button class="btn th" id="theme">Modo escuro</button></div>
+<div class="mbar"><button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand sm"><div class="mark">Sē</div><b>Sēnsium</b></div></div>
+<aside class="side" id="side">
+  <div class="brand"><div class="mark" title="Sēnsium">Sē</div><div><b>Sēnsium</b><small>Estúdio de Conteúdo</small></div></div>
+  <nav class="tabs" role="tablist" id="tabs" aria-orientation="vertical">
+    <p class="ngroup">Planejar</p>
+    <button role="tab" data-v="cal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Meu calendário</span></button>
+    <button role="tab" data-v="plano" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5l1 1 2-2M4 12l1 1 2-2M4 19l1 1 2-2"/></svg><span>Plano do mês</span></button>
+    <p class="ngroup">Criar</p>
+    <button role="tab" data-v="ideias" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Banco de ideias</span></button>
+    <button role="tab" data-v="cont" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Banco de conteúdos</span></button>
+    <p class="ngroup">Referências</p>
+    <button role="tab" data-v="capas" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/></svg><span>Capas que funcionam</span></button>
+    <button role="tab" data-v="nativos" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Modelos nativos</span></button>
+    <button role="tab" data-v="insta" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Em alta no Insta</span></button>
+    <p class="ngroup">Negócio</p>
+    <button role="tab" data-v="adapt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Adaptar ao meu negócio</span></button>
+  </nav>
+  <div class="sfoot">
+    <div class="mcardside"><p class="ngroup" style="margin:0 0 6px">Seu mês</p><div id="prof" class="prof"></div></div>
+    <button class="sbtn" id="theme">Modo escuro</button>
   </div>
-</header>
-<nav class="tabs" role="tablist" id="tabs">
-  <button role="tab" data-v="cal" aria-selected="true">Meu calendário</button>
-  <button role="tab" data-v="plano" aria-selected="false">Plano do mês</button>
-  <button role="tab" data-v="ideias" aria-selected="false">Banco de ideias</button>
-  <button role="tab" data-v="cont" aria-selected="false">Banco de conteúdos</button>
-  <button role="tab" data-v="capas" aria-selected="false">Capas que funcionam</button>
-  <button role="tab" data-v="nativos" aria-selected="false">Modelos nativos</button>
-  <button role="tab" data-v="insta" aria-selected="false">Em alta no Insta</button>
-  <button role="tab" data-v="adapt" aria-selected="false">Adaptar ao meu negócio</button>
-</nav>
+</aside>
+<div class="scrim" id="scrim"></div>
 
 <style>
 .view{display:none}.view.on{display:block}
@@ -258,6 +252,9 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .board[aria-pressed=true] .bcol{outline-color:var(--ocre)}
 .bcol>div{position:relative;overflow:hidden;background:var(--soft)}
 .bcol>div:first-child{grid-row:span 2}
+.bcol img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pin.real img{display:block;width:100%;height:auto;border-radius:16px;transition:filter .25s}.pin.real:hover img{filter:brightness(.85)}
+.lbimg img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;border-radius:16px;background:var(--soft)}
 .bcol .mk{position:absolute;inset:0;max-width:none;width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
 .board b{display:block;font-size:15px;margin-top:8px;line-height:1.25}.board small{color:var(--mute);font-size:13px}
 .bhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0 6px}
@@ -308,7 +305,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <div class="cvhero">
     <div>
       <h2 class="sec-h">Capas que funcionam</h2>
-      <p class="sec-p">Suas pastas do Pinterest e os estilos de capa que mais param a rolagem. Toque num pin para abrir ou ampliar e leve o estilo para o seu calendário.</p>
+      <p class="sec-p">Capas reais do Pinterest, das suas pastas e separadas por estilo. Toque numa capa para ampliar, abrir o pin original ou levar o estilo para o seu calendário.</p>
 
     </div>
   </div>
@@ -316,10 +313,6 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <div class="cvf" id="mybf"></div>
   <div class="bhead" id="myhead"></div>
   <div class="masonry" id="mymas"></div>
-  <details class="pprof"><summary>Perfis do Pinterest embutidos</summary>
-    <form class="addrow" id="pAdd"><input id="pUrl" placeholder="Cole o link de um perfil ou pasta do Pinterest"><button class="btn pri">Adicionar</button></form>
-    <div class="embeds" id="pEmb"></div>
-  </details>
   <h3 class="subh" style="margin-top:40px">Estilos de capa que funcionam</h3>
   <div class="boards" id="boards"></div>
   <div class="bhead" id="bhead"></div>
@@ -354,8 +347,8 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 </div></section>
 <section class="view band" id="v-insta"><div class="wrap">
   <h2 class="sec-h">Em alta no Insta</h2>
-  <p class="sec-p">Perfis de referência e posts que estão bombando, embutidos aqui. Cole o link de um perfil ou de um post, reels ou carrossel do Instagram.</p>
-  <form class="addrow" id="iAdd"><input id="iUrl" placeholder="https://www.instagram.com/p/... ou https://www.instagram.com/perfil/"><button class="btn pri">Adicionar</button></form>
+  <p class="sec-p">Posts que estão bombando, embutidos com a capa. Cole o link de um post, carrossel ou reels (de preferência nativos).</p>
+  <form class="addrow" id="iAdd"><input id="iUrl" placeholder="https://www.instagram.com/p/... ou /reel/..."><button class="btn pri">Adicionar</button></form>
   <div class="cvf" id="ifl"></div>
   <div class="embeds" id="iEmb"></div>
 </div></section>
@@ -786,27 +779,28 @@ const BOARDS=[
  r:(t,k)=>PH((k+4)%6)+A('left:6cqw;right:6cqw;top:28cqw;background:#22130a;border-radius:4cqw;padding:4cqw;color:#fbf0e4;font-size:6cqw','<b style="color:#f2b27a">Dica viral:</b><br>"'+esc(t)+'"')+A('left:6cqw;right:6cqw;bottom:14cqw;color:#fff;font-size:12cqw;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.4)','<div class="an">Funciona?</div>')}
 ];
 const PH=n=>`<img class="phi" alt="" loading="lazy" src="${PHOTOS[((n*7+3)%PHOTOS.length+PHOTOS.length)%PHOTOS.length]}">`;
-const PINS=[];BOARDS.forEach((b,bi)=>b.t.forEach((t,k)=>PINS.push({b:bi,k,t})));
-const mixed=[];{const q=BOARDS.map((_,bi)=>PINS.filter(p=>p.b===bi));let added=1;while(added){added=0;q.forEach(l=>{if(l.length){mixed.push(l.shift());added=1}})}}
-const pinTitle=p=>{const t=p.t;return Array.isArray(t)?t[0]:t};
-const arCls=p=>BOARDS[p.b].f==='reels'?'v':(['','t','','s'][(p.k+p.b)%4]);
-const mk=(p,cls)=>`<div class="mk ${cls}" aria-hidden="true">${BOARDS[p.b].r(p.t,p.k)}</div>`;
+const REAL=[[["e1_AfqPShxLPEu9ijCYLJ9H4kEHyccfnoiPXEZpSYstrnrqC5XB841i","84a2ee1903b6a56c",474,592],["e1_AfqPShywB6h0bjEQL6IbgENjnbn8BYymjCSO4MaHUuxhyhdS6eo","f955eb9864791bf0",474,632],["e1_AfqPShw-68H01-PaSKKvw46FJWTLeLp1YPPCD5pDLKNmXJ4MBg4","ccb6c10bd0f137b5",474,592],["e1_AfqPShykUoidolWqySlMIgFrEYwF7_oHwH56N_UCtg6dNackgO0","1277a0ab4b8a263d",474,592],["e1_AfqPShwwFLpSiIQVjgw9zpCfkyUUxxm7dZrS5BUWlVLKK_rrhrbl","37cb3e7cf3e73813",474,592],["e1_AfqPShyasPc5QgmYuHnbmOGHht28kzQB8FnW5scDQWAID4BRpGlx","e0deb38825be2659",474,592],["e1_AfqPShydzDW1ON66cb4wxEsYHwM1uhLpJJMny1N0bpQOXZh2L5KW","b6dc6b90e552a09a",474,592],["e1_AfqPShw754l7HsJqQYytyHJ4zzy1ZDLgVDwb6PVHt-THu3xzRNPP","708966b04260ea2c",474,592],["e1_AfqPShyOQNEfCJhYwBurTHfpT9EFr9UIM5x6ENrOAMRKJghxXwKA","4b14487e475308fd",474,592],["e1_AfqPShyR9bSVrzLW-P_syAf9hznQM564aazvIXQ6JuhH5KICGw1E","880e28dc1005f254",474,592],["e1_AfqPShxHpJWhJJ5JDeg6dvgbzWeWFohVdGV3IhYSMD8Fn0oWrdfT","e4bf71e5181ca7a4",474,592],["e1_AfqPShy5F9rqvlqF4QV_-3xMsPqKRnIC8lRclNWYje_ZSyFru-M","e9cfaf0ac16aab96",473,592],["e1_AfqPShzRtTFFLq7p-6fmWkBwRoJ-7DgyKeXyNtvQ6mg0HzFbtfB8","91d6a748237bfbe4",474,592],["e1_AfqPShyq-tprOqDVXAmX_UDMhaICgzMBr036wfcY-rv5DgZ4nOI5","077cc1699cddc704",474,592],["e1_AfqPShwcwu3_CsA-ICaPUu2eQ-dJW87pwzzgj_1qHi5b3-EdvmnP","e1072ca58f91ff3d",474,592],["e1_AfqPShzXmtrdk1I2CpAi3_z-vKU_fHA8LhzaQ3jcmCtvqnKboQ","60a77a55875e0911",474,632],["e1_AfqPShwlcyHCgEaDT0wygwMAEnGMXF3QLSbqe4v5-FN5aybDi2CW","e58c618b1d0ec239",473,592]],[["e1_AfqPShzvfsL7kPZcWrUabMJCdso4ag69Jhn0chQN6wXRhTWaHqeB","63249fefe3752230",474,592],["e1_AfqPShwaFRc9iSEyQp1xGhydxWBjo6jsjAFB6ASEKllXO31qPVy0","5a557c8ad83e6d56",474,592],["e1_AfqPShzfdSmLRgV-rZwJ8nfZue_N0tecNWaVAKeGBXdPxgsNmTle","a6d7fe6a0cf82431",474,632],["e1_AfqPShwl-hZD29RCxwaLza3p790ihB6fWBp9bgMqxECQiE2YaK58","8e8cc990f868f697",474,842],["e1_AfqPShxE82W9ZH5uMbbqUSSjWrpBZPZbEeNAErKy5ADaVuscDjnS","f2e24a30bb1a404c",474,592],["e1_AfqPShwRMwKTLYlhyLehXseOeV2uftaU8iUHpL854Hl6CYgzHaDF","24c561c056792d92",474,592],["e1_AfqPShzKdgQfgkm9BKJzHWOxqsXWUVB6ssVCftSr2Cn59Tru4PVl","dbc6ad8d3422a6a1",474,592],["e1_AfqPShz-_eGjqTUbL-RDnZdmChGhVChWOKdOgVxhO2rX6RQVvFHd","2fc86bdab01632db",474,592],["e1_AfqPShwSLMWAw7_wJQDSPSXVN632g6LNOVToH1hXoVBG9C5sW2UW","13d086e9ab842d96",474,592],["e1_AfqPShyDlNb_Q8na4UQAblV7pXLKu8htyBWS995D7kCIpSUMvPno","1a0e0a252c398d63",474,592],["e1_AfqPShyJWatB4RKB3kY02ut6rYQUgiCRAwQGC1e8CYqtq60dq6dX","cec5436a1e479132",474,592],["e1_AfqPShz62XNoRTmTFL1Q0oKAWTTIzlY0abio7pmSObQunBjfRC3W","7164f78fc65bc19f",474,592],["e1_AfqPShxb_5_B8-Na0yA0ghZpMH3BVcViuQ6TADCAv5E1WDvDGHhY","2a0063eb98a14b07",474,592],["e1_AfqPShzT-G0ezURqq-sxTUVDqofku6SKfmjqOZxVvWpJjFicyTl1","c27f6fd0ee316683",474,592],["e1_AfqPShwtloeYm0reuBAb-nyRiB6jHCd-_cNan5kinVH3AT3YAy9S","786ab50d8360b09d",474,592],["e1_AfqPShzzfNllAqV7s6k5DyRWpgNAIFuwI7p5rl7eC9nwtdIm0Tvd","87da1e82793948be",474,592],["e1_AfqPShyto3KGB0rZeK7_Q93EI4XOcluPYaS5bTHqd6y6I3_C3drk","7fe218baf1c53444",473,592],["e1_AfqPShyVbZ1A8wzciyFctstv0pEnGHugBzuc6TunKW6tbHM9rE8G","df9bdd1dbfedf6df",474,592],["e1_AfqPShxhDjkhSClhUs1WVAGv5dNSlY-yTOFCqCPuMLfatxdeAg","9e824a15dcbb5fa7",474,592],["e1_AfqPShxTpDch_41aEzzQX_NK1QJ3gSLbewoDA5RekDaBIf-PCQmM","8ea6b789bc81ed80",474,592],["e1_AfqPShzYtj7yXRWoJUnPEBIAy6EEOdduVjZozFGS9_6fo4UtYMIs","f0dac8a7da0beca0",474,632],["e1_AfqPShyr1MZiEbfBz35bkhFqajmRcE4ygHcC1ym-kN-jhH54jf0","9ee5bb348b5ce393",474,592]],[["e1_AfqPShxw5xQfYLpUfePEJNmtF4hXykqbi5AeMc1UDkK0W2D2","267c3c1d4da9affc",474,592],["e1_AfqPShwFTHjkt2mevh6M-nn-NkDC7k66u4I88eSmFLG9EEVAt2Wu","bc0cd79aff3b7f01",474,592],["e1_AfqPShzpjqgQ0xnW7-jr5emFM0asvtLMwgbTPfLnfnHztEjzAPQK","08f6fa0bc1450c5f",474,842],["e1_AfqPShytC9v5gxVNjz2fQIGD5QiqFjFfzUF3lbnZk8U2GSQ77M7m","8b34f523fb68e573",474,592],["e1_AfqPShxLyh0TBA6YkzhZlW9vNHkyFjk5QE2b6u1u-wY2anwEneni","6cea5a86515e7a31",474,592],["e1_AfqPShxtVKvRv-jbrtWr1vssnEgNkyO76zYTvjuHWwb8rTMhK5Vd","1eb582af1addb3c5",474,592],["e1_AfqPShw9pfb_i9DQhHGNdGkhQrY7VsnRD5uOULhdLkNUsFHBxKZ-","3e14a8d23b8eb66a",474,592],["e1_AfqPShx3awbBXVITE1orJOxVjjX4q47kcHTKXWrRKwXNQqEdAg","92f302e6463845fc",474,592],["e1_AfqPShwuTeuYqb90qbugfkmWMMf4kX4Rz7Gt5xffLGMc-frAI6o","21d7ba1ce20cebf8",474,592],["e1_AfqPShzLSmUn2deeouVTXyh4mAq36TeVi35wPy7ZiOqY_BGZUd7L","7872e1cbd8f02673",474,585],["e1_AfqPShxnW28W1LB3B1GAohTRHYAz70Qo92BdGF3wxZskNfe0HA","c33e675e5db1bdf9",474,592]],[["e1_AfqPShxS2N3K0SNQegpxImr34FAcSUFtGlGBGy7Oga7Q2rla2mg","3dbd72a42ea2cb11",474,592],["e1_AfqPShyuOLO52cYSes4lbTxamYEJytRkGEOzIJLaVjJsmqwtCkUx","8f8fb35bea255b19",474,949],["e1_AfqPShy3ChyNwOKwqTpblr9XNAS72IdOHnmd1JaxXv8yYEoBolqb","2dcff6cad6cc6fd7",474,592],["e1_AfqPShwXAcATjeDL61t3oVVU3698l9WMfafEVAm9TVZVH5fwBEu2QQ","6ddb23d25a4b07f0",474,592],["e1_AfqPShwWMl2K-EbkeO5hPa5YtQOaUtRIGHWIBM6Q5CwNDvws0K15","d0dbb75b241b9b89",473,631],["e1_AfqPShw0_Qc26ZSRizefpEseSYR778FuYnvO8Bd9RduF-lGXGw","0b4d37ac70ca91c7",474,711],["e1_AfqPShx-uqhEWy7HaoAuf54xGK6ppdbrnVmsiTw_j1B9FUvamQ","c2a233ae23c0d593",474,592],["e1_AfqPShw9nUluU6WBwOzOrWa8bub9B4pCtuBmNpuGpJXlVS6qJvc","1cb253656eb894a7",474,592],["e1_AfqPShzsJPvRAEXJYHBpEFoqROwSsbzCzThK9Ywg9O3stEibOLr_","2c26202d69ca3008",474,592],["e1_AfqPShxfWbFsDKTCrRnv4sC7GCjF0B2w9f8MgGm7vcumjKPmWyRt","c2dec4f7ba89f2b0",474,711],["e1_AfqPShw7DGbyvbIU3x66CFVhpJ65q6U5lMBGSu1HMxaHaxbSRQ","6a40544b76ef3453",474,842]],[["e1_AfqPShwgrmg6nrbc-WXk0XTem-D565ZWEyzC0Bc5E1E5kvBvDw","e5fbba1372cf964c",474,592],["e1_AfqPShy7aMkoekmnv-GHnP08OvWXITkUD_sblxoh0vIM_BhTPA","abd46dcf53c6446b",474,592],["e1_AfqPShy33BFMdy1I7EtgfaRXNCO_9tY6HHDs-bW5ySCbO6vk5oo-","2b3d3810c6e158d2",473,228],["e1_AfqPShyFRtdgRsubL-Q5jqY978QEKL0IJ01IeC3-wiadJE5fVSFD","25f45f1574b7757e",474,592],["e1_AfqPShxLfmE47hUxleYNZWwO6xlopbzH3y5b71Ob3Y_2cSUG8njB","6b6045742c172188",474,474],["e1_AfqPShxipoLGzPZJceGkVzR1BoVtQ1npLSeiq6nvVdV7C2z453pl","61d39cc109f22798",473,277],["e1_AfqPShy03O3FypGhKa6hvJ6QmPS0v7F5d-fVVnvylMAB52eJsQ4_","adec20aa7b119a0e",473,592],["e1_AfqPShxF_vHe1RVKYpv8YL9ScC1nWkVS1yupPH-lhxphb1B_oWB_","983d705bb1710475",474,592],["e1_AfqPShxFWviux1wx67-Xk59Q4ixuttdAnwfg9DfhQI1GX-li1hzA","83000b0ae0397ca8",474,592],["e1_AfqPShzvzTvg2d2em_Fnu3R5-hFIIV5RUWu0WQs8NJXbc-ccr5M","e15cfd8763e6f46b",474,843],["e1_AfqPShyAEb6R1W_m2J5wLFx5C7A7gAODfMg-S3rwPAg_aA1XrFcr","d1556f8533c61861",474,592],["e1_AfqPShwQL0exM4Kr57AMlde7Vir4HikDWcG2l3PcuYujUO5oCMgF","b7b0fbebd449bf24",474,592]],[["e1_AfqPShzDBycW1EDT_xQpNmmO3_VdnWv2ws-Gj-2AzNvfUQD_n71o4A","c9d790f246dac207",474,842],["e1_AfqPShzRLt2hdC6KoTyGcVxQq4PbZFhZH3GFstqKCdlqesxT_Uvh","3739f88f2cd4066e",474,842],["e1_AfqPShxjvLaTVxjJ4aZp8wSLntrxEar6Jpsrjlvu24A-9Dk6zxBz","3b531bb00c4b91ce",474,842],["e1_AfqPShzPnKcqKHA_lvA1GU_eqUzL1Zp0w2_W8cw40NgRmaHNPW4d","f1fcece49d9017f3",474,842],["e1_AfqPShxHkraDn7jRCFRvMNd3BrZo_0DVtZcgRz0821MXjCATPSk","5504191690fd79f6",474,843],["e1_AfqPShwNcUK1Gewpk3abuLN6RIe1a96S3Z4a164WfWwST_aXvRR6","4710552900e08358",474,842],["e1_AfqPShyMfvD38TwnHMv1-kywtICVq0BQNP6QdhJG2MPJ0RZh5vxK","95c6850fed5a0ced",474,842],["e1_AfqPShw5LsGKsqwq67vEFG4s1ede1cy42fKmN3aRLoAiCsG6cJYM","341fadfe9e05dc17",474,842],["e1_AfqPShzOctPwpEdjS66iC59yoT3xI0L4e2lFcs4-IkGzdU6Hqm_E","cc89d80ee9c33487",474,842],["e1_AfqPShxLHzkNIj-QNuDVW0DeIgk3w5e3U76V18fFUuzuUyUTIkfT","ba914c3529cd6424",474,842],["e1_AfqPShyVV8thFBsoQ6X9fGypbUQjWoW5VcEub8HqA5rW3WnV-dbe","6303c7ec07d005cd",474,842],["e1_AfqPShyLGS0ozkfpJFosQoC5Zo0wEnsqg7RnjLoLKRm_CmGdd9O6kg","3d37dda1bb888f65",474,842]],[["e1_AfqPShyQhL0k8juE362xgXhHOSNiRo4G0c-UZwK2gFVc-1GTPsQ","c9c9a00105b86aba",474,314],["e1_AfqPShzXcjWoicESyd69QYTt9MxJB2xyfGeSSFCWbhTL0KT4P24y","34598484b91d33ab",473,296],["e1_AfqPShzEsY6MXjPckqoqRqkvMVY7d445YqyDBhAggG0H_YLO8EzI","895daba2f1968310",474,629],["e1_AfqPShwjB99fJyRdv2VxNanal0VnljPV7LFMLedk11216Wsqeg","8382b7c934905e9f",474,346],["e1_AfqPShxjU1PqsH3Htw8EWkJuaZawdjU2JY1RdiAtTAjJ4fCjXIrN","b63b469c56f24a2c",472,248],["e1_AfqPShxcwmWA0g6bzKA5_GKivcaL1jwT_bZJ00gHYJtJ1y981R35","800ea120c898b174",474,395],["e1_AfqPShzwfwywVp4mfOlG4wG3hsFYfi9s65hvX38z6Mh0yoLTQuT0","5f85e743ff353c35",474,379],["e1_AfqPShzt4sH0pyYVZxSnf0VRjnXB5vAJtLhgAsJk5n5Wd5iIwj4","b97e8452949c249a",474,474],["e1_AfqPShwRJbeUBZoCqITWtPOY_GEovY0pdrHl18QyFCLIVYcWGNYZTA","281723034b9a4e18",473,360]],[["e1_AfqPShwXQt8p82wahRsNZO-OjGhkt5B4ip7ELcZjIc9MNv591aCX","51fdf93dcd0189f1",474,1053],["e1_AfqPShwbs8WtiPO5zBps35c2acEsO5ZK9wvsCFKjSIv2BYqu2yXY","2887510b9a17645a",474,842],["e1_AfqPShw3lzgKtP0ROmLAqwKS1qgQ4skuF9qCFvyclY0CP8_lFr2C","2689d0b7f355bb9f",474,1025],["e1_AfqPShydX9l3KqQstxNjp-CWdvY2OsYDk03SPD37ESFNThAq2D4","08c90436117d9e46",474,842],["e1_AfqPShwsHOzcw9sAIpkKAeKTQoVXq9I9wV3lxEZTogdlLbs6VBkb","58d4cb278420cb21",474,880],["e1_AfqPShycgKYwu48-vpuPOXY0Pu9Ojw8szHpJyuNFbUEUN58Mwezu","e1213d0a68ea64e8",474,1027],["e1_AfqPShzlpR0cOw84ZePk_RyyoyEbZc-9Hn5C2e9B0Tul-A7CUCir","da8d7f125cd12a1b",474,842]],[["e1_AfqPShzkr-K7wt3F83x82GJfN5t4Ko1fK95LSgGaCmUXw7qwDdlY","70a8fb9bc792fe8a",474,842],["e1_AfqPShysqjCo90oxOEILGqw4hWAZNxPd9RrgMZQhd-_xM36RPUvB","d1846e0368260c8b",474,841],["e1_AfqPShxa6tUk2X_t6TFDX2hPj1lJ-jRCZx3aweTyKfRFTsxbTvMG","85c6df118f29c2d9",474,593],["e1_AfqPShwTcsKkA2gGXUSo7zQUMj9RhEzTcdklm-Wbto_GdISY156f","8eeb763dfd331a07",474,592]],[["e1_AfqPShxvW5VIS3Ci0wNCYBrxyUEAHM5ifYnALPd0AS8B-VYGqKPe","66d72a8c5ee7bdfd",474,842],["e1_AfqPShwXYTK4j4xfTtqB6GS8o2EgUQX3vSO7r6Pq0_21sQfJxM82","f3a6669ac087b22c",474,842],["e1_AfqPShw6lH-G2JXn1j8tMqHFFppVC-IYn0OXj_Akmcr4wc8HT7g","0c22bb3ca956095f",474,592],["e1_AfqPShy20mGjwN8NLMihAJ2hCr1W-VLER00rhf1uApGwb5RBxg","c553b085efb25ab9",474,592],["e1_AfqPShz-sfhTSvqApVYr4Be_D-ZdttHrZshIGE89IJquuF4HAA","e0aa4b8ab608f9e5",474,592],["e1_AfqPShx7XRD4qpNphv2z1tQ3B1z8Xb5dI4FBhLigfhjdCxXU","bff92601cf491945",474,842]],[["e1_AfqPShzmarAyxI0z4Jm8qNN3yWPH0vee9LEJy9dPYMO4RwMerQ","c76547ca18d9949f",474,592],["e1_AfqPShwtb7wcoEBquEDHvjuB5OGPEywydBTragDTWF-uccM6gkdi","af0120b88b8302e6",474,842],["e1_AfqPShyxhNlUIH1h4qmAVKqzcnXAYRcZUdidkdTXVnGtMPJhuIQ","066727713f5fe6af",474,842],["e1_AfqPShwDpOrEhMqI7W0Ylvdb9jVTyyobhUn-bup_A68DaRC_Mg","a73c7638b77b9675",474,842],["e1_AfqPShwhRIL1Ejvbe4U1-RcO9KGIMFntYW05jopNzhxH7Tw_ii8G","e21929ca48cb8a50",473,590],["e1_AfqPShwqmzsNnAz95DsrcH2loGbHTHhndv6AH52ZMBHBdg64doah","ada3da116b94650a",474,632],["e1_AfqPShy1xmLrk4GYRUHyOj1q-rAwndVui1q6ewMwoMHKsyjOm4A0","f83bd72def88f81a",474,592],["e1_AfqPShxEUhQEXj1Rg1jIm7Diojbz8zAR-9tIa1TzbHeZm9MzbWvu","eab9e834bce4fd3f",474,842],["e1_AfqPShwOdoN_uymmFYlXqw6BfBfVyjyj7BapSlBW3Kc2WoqY","5e2f6f7ff8f60384",474,592],["e1_AfqPShwB2fmRey9fwOtWC3AhFoyKngrv2YkvC_3bGpuTS7zUnDzW","1062eba3586b8c72",474,592]],[["e1_AfqPShxLbpn8qCQNpztEdEWZ6rwa_vVDMQRI8Wg9NEXeMZNeojU","386086f037eb3f6a",474,842],["e1_AfqPShyGjj_fd6Frxm-1aYi0wrKmwQ8LXiRuzektfjKR3OYdkXg","dbe9ac9a646e74fc",474,842],["e1_AfqPShxtNwJzIQYYQ4AuzGSxABJ-_fF6AOGqXwZ5LL9u4UZb3u-N","4b5f2431a45fd364",474,843],["e1_AfqPShz6x-irQFiFCeuz_JFWGHs8OnLSUeLFJjD6hUAjZimM2mCd","12942337c7911142",474,592],["e1_AfqPShx9IA7HRyNlafBPTVYbb5NbSzh9d3RbCM4m3wcO356nk3fA","501f16819fffc958",474,842],["e1_AfqPShzAE6eg1qNmmyAq24jvDPOOQ6nrGWaqmvAnlvGyjm3yOcDH","d000e1111495902b",474,842],["e1_AfqPShwlkw1dLOYNJftzo5pwxWY6707xiHlcSZ2J2PiGwG5-wPTHKA","45bcad4c5c57565e",474,842],["e1_AfqPShzWm9cO5XSeIPG4K8CwnS-iUSd0h0ACVJWtVClO6d5kf0nV","08708e0a9703b56f",474,842],["e1_AfqPShw9bDd1dkG0Cdne3bJ-BMjLBQ_mf7cRPoV4-oGjk7Lhz0xu","c96576343528e6bb",474,842],["e1_AfqPShybksq8xcIoyDns2967XlopDa76p3XqdSJG0_Ky5J67Ixo","ad5ea618ef921a72",474,842]],[["e1_AfqPShxPn1qkaawWtQ1pLX8CM0vT_TGjDr6VNxhfguROobZlTsug","da48ce968fafedd2",474,842],["e1_AfqPShwvHK-LQ9f1BE-Wxm3-bTfguwORjeeHH22vkKgR_FXKBvw","62e5ef0433026bfd",474,843],["e1_AfqPShy3xWSFI3LWR1IBORkQqaQAxUi4fLUILVvpaL5V76NtB8Vg","868fbb0f289ec1b9",474,843],["e1_AfqPShydDKF0i_kI2uooR21W2izThlWjsrdjnQzpjAMhxit8lrql","246ee0c15f99d300",474,842],["e1_AfqPShy8o41gHwaBVsDM3XWgmeR174pnBs5FAXFBabXSKOy7yJu9","7c17c0a905a9de1e",474,843],["e1_AfqPShyuVjZikgpOSXVMgalllYgsOr8tQAeuH_dZF8ElQ3ur3DY","d1a14e590373c36a",474,842],["e1_AfqPShwv_1oBP4eUy1Bi0mmkrth3_i26915S5cY3rQWEriLtOAp-","de46dbb4f7480cd3",474,843],["e1_AfqPShzrmfajHjYA5Ztp3tGZKMNykePtIiI0f226fQrEUubD8PLk","46611aa70238e95e",474,842],["e1_AfqPShz8-S2N04Hj6rDe8WrHwfwPnL0Tk88eGl7U3AFS1OKFDhtE","32395b2b91c3f71e",474,842],["e1_AfqPShy6LE6bjk0wQ9_TRg_-Z5-tdd83KHiXMXs9f3MWQdn5OAJV","e862fddb3354fe3d",474,842],["e1_AfqPShyhlAma673Lxarl3LYtNlUBiY0kOv4lEC93L3_CwmJzinw","87a399c336661718",474,842],["e1_AfqPShz-fsNAJs4OWaZLBrXzIdkKTDiIcN6k0hSPI0B2O0cP2otH","7a46375748713657",474,632],["e1_AfqPShzBQXdrxy-OYeRmxyhd0jDvOZeX2V1sNNRHv5lPTarm1NlY","435c206cf5fc6f04",474,842]],[["e1_AfqPShyIxcxi3YCxuVJhQsqAONPPK8MdvwYdbNFS4UdatNzglg2S","7fefdbad69986b6d",474,842],["e1_AfqPShz5F3aVjlgGrynK6b-w8JVe7EdbE5uVNFeoTmzQPynDnxPD","942c271ce73743f9",474,842],["e1_AfqPShzY_D8AR1dC_xFNJTTzAXi0qEojJN28wNkvU4mymLPZ6KnYIA","8018f1045713f106",474,842],["e1_AfqPShxgfrLzU7BEYKhS5BcF3dEpSYj_fg-UQn57qiRvnUWGhzRx","5499d52d95ca0fba",474,842],["e1_AfqPShz0-Y93xYFhvxnErYc_5l9gP5gianYyy8bWihOJV7QZrkol","0b74e09beeae2d3b",474,842],["e1_AfqPShzGxDuntcFS_fD0HnjvInk4sHOQH-g0W7LQP4mPpdh5Pf7G","1251c01987ce5ac4",474,842],["e1_AfqPShyfdm_HfD-bev4Q4qweRUlztgePek-GiRX3S5IYMmlu2q13_A","6a1d8496e72e8725",474,842],["e1_AfqPShzPnJMQ8W_9vUDVINmuXTwvQZLj37rkmMWGcohpxMqyYij7Dg","152266498c01379b",474,842],["e1_AfqPShw0xpihUwsp9nSbDvBM2mCirw1LRqiWoe5QOri9BxNQIJc","64933481e43cd302",474,842],["e1_AfqPShwUn9tHbVn4Uuj-CK6D6XCvtOj12J4HGeujBsVTbQepykY","2acfbd61fe28b23a",474,842],["e1_AfqPShwwkCUOT0uu32atP6fvT2DbVv_SrgCnw0z_-IR-nAVm0u1f","240222ab71de6477",473,592],["e1_AfqPShxsxqNfdjy8dcTXOYraK7ML2QdOYmHwTm7vpVsr5JrUi_s","d3714a5588af6994",474,842]]];
+/* pins reais do Pinterest: [id, arquivo, largura, altura] */
+const PINS=[];REAL.forEach((l,bi)=>l.forEach(([id,f,w,h])=>PINS.push({b:bi,id,f,w,h})));
+const mixed=[];{const q=REAL.map((_,bi)=>PINS.filter(p=>p.b===bi));let added=1;while(added){added=0;q.forEach(l=>{if(l.length){mixed.push(l.shift());added=1}})}}
+const pinUrl=p=>'https://br.pinterest.com/pin/'+p.id+'/';
+const pImg=(p,lazy=true)=>`<img alt="Capa de referência: ${esc(BOARDS[p.b].n)}" ${lazy?'loading="lazy"':''} width="${p.w}" height="${p.h}" src="img/q${p.f}.webp">`;
 let curB=-1;
 function renderBoards(){
- const all=`<button class="board" data-b="-1" aria-pressed="${curB===-1}"><div class="bcol">${[mixed[0],mixed[1],mixed[2]].map(p=>`<div>${mk(p,'')}</div>`).join('')}</div><b>Todas as pastas</b><small>${PINS.length} pins</small></button>`;
- $('boards').innerHTML=all+BOARDS.map((b,bi)=>{const ps=PINS.filter(p=>p.b===bi);const c=[ps[0],ps[1]||ps[0],ps[2]||ps[0]];return `<button class="board" data-b="${bi}" aria-pressed="${curB===bi}"><div class="bcol">${c.map(p=>`<div>${mk(p,'')}</div>`).join('')}</div><b>${esc(b.n)}</b><small>${ps.length} pins · ${FMT[b.f]}</small></button>`}).join('');
+ const tile=ps=>`<div class="bcol">${[ps[0],ps[1]||ps[0],ps[2]||ps[0]].map(p=>`<div>${pImg(p)}</div>`).join('')}</div>`;
+ $('boards').innerHTML=`<button class="board" data-b="-1" aria-pressed="${curB===-1}">${tile(mixed)}<b>Todas as pastas</b><small>${PINS.length} pins</small></button>`+BOARDS.map((b,bi)=>{const ps=PINS.filter(p=>p.b===bi);return ps.length?`<button class="board" data-b="${bi}" aria-pressed="${curB===bi}">${tile(ps)}<b>${esc(b.n)}</b><small>${ps.length} pins · ${FMT[b.f]}</small></button>`:''}).join('');
  const b=BOARDS[curB];
- $('bhead').innerHTML=b?`<div><h3>${esc(b.n)}</h3><p>${esc(b.w)}</p></div><a class="pinbtn" href="${PIN(b.q)}" target="_blank" rel="noopener">Abrir pasta no Pinterest</a>`:`<div><h3>Todas as pastas</h3><p>Uma mistura de todos os estilos. Toque num pin para ampliar.</p></div><a class="pinbtn" href="${PIN('capa carrossel nutricionista')}" target="_blank" rel="noopener">Ver no Pinterest</a>`;
+ $('bhead').innerHTML=b?`<div><h3>${esc(b.n)}</h3><p>${esc(b.w)}</p></div><a class="pinbtn" href="${PIN(b.q)}" target="_blank" rel="noopener">Buscar mais no Pinterest</a>`:`<div><h3>Todas as pastas</h3><p>Capas reais do Pinterest, separadas por estilo. Toque numa capa para ampliar.</p></div>`;
  const list=b?PINS.filter(p=>p.b===curB):mixed;
- $('masonry').innerHTML=list.map(p=>`<button class="pin" data-p="${PINS.indexOf(p)}">${mk(p,arCls(p))}<span class="sv">Ampliar</span><b>${esc(pinTitle(p))}</b><small>${esc(BOARDS[p.b].n)}</small></button>`).join('');
+ $('masonry').innerHTML=list.map(p=>`<button class="pin real" data-p="${PINS.indexOf(p)}">${pImg(p)}<span class="sv">Ampliar</span><small>${esc(BOARDS[p.b].n)}</small></button>`).join('');
 }
 $('boards').addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(!x)return;curB=+x.dataset.b;renderBoards()});
 let lbP=null;
 $('masonry').addEventListener('click',e=>{const x=e.target.closest('[data-p]');if(!x)return;lbP=PINS[+x.dataset.p];const b=BOARDS[lbP.b];
- $('lbBox').innerHTML=`<div class="lb"><div>${mk(lbP,arCls(lbP))}</div><div><span class="tag f" style="--c:var(--${b.f})">${FMT[b.f]}</span><h2 id="lbT">${esc(b.n)}</h2><p>${esc(b.w)}</p><p><b style="color:var(--ink)">Texto desta capa:</b> ${esc(pinTitle(lbP))}</p><div class="acts"><button class="btn pri" id="lbUse">Criar post com esse estilo</button><a class="pinbtn" style="justify-content:center;background:var(--soft);color:var(--ink)" href="${PIN(b.q+' nutricionista')}" target="_blank" rel="noopener">Ver mais no Pinterest</a><button class="btn" id="lbX">Fechar</button></div></div></div>`;
+ $('lbBox').innerHTML=`<div class="lb"><div class="lbimg">${pImg(lbP,false)}</div><div><span class="tag f" style="--c:var(--${b.f})">${FMT[b.f]}</span><h2 id="lbT">${esc(b.n)}</h2><p>${esc(b.w)}</p><div class="acts"><button class="btn pri" id="lbUse">Criar post com esse estilo</button><a class="pinbtn" style="justify-content:center;background:var(--soft);color:var(--ink)" href="${pinUrl(lbP)}" target="_blank" rel="noopener">Abrir este pin no Pinterest</a><button class="btn" id="lbX">Fechar</button></div></div></div>`;
  $('ovPin').classList.add('on');
  $('lbX').onclick=()=>$('ovPin').classList.remove('on');
- $('lbUse').onclick=()=>{$('ovPin').classList.remove('on');openPost(null,null,{post:pinTitle(lbP),fmt:b.f,tema:'Capa: '+b.n,copy:'Estilo de capa: '+b.n+'\nTexto da capa: '+pinTitle(lbP)+'\n\n',d:iso(today)})}});
+ $('lbUse').onclick=()=>{$('ovPin').classList.remove('on');openPost(null,null,{post:'',fmt:b.f,tema:'Capa: '+b.n,copy:'Estilo de capa: '+b.n+'\nReferência: '+pinUrl(lbP)+'\n\n',d:iso(today)})}});
 $('ovPin').onclick=e=>{if(e.target.id==='ovPin')$('ovPin').classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('ovPin').classList.remove('on')});
 const renderCapas=()=>{renderMy();renderBoards()};
@@ -821,24 +815,15 @@ function renderMy(){
 $('mybf').addEventListener('click',e=>{const x=e.target.closest('[data-m]');if(x){myB=+x.dataset.m;renderMy()}});
 /* ---------- embeds ---------- */
 const loadScript=(src,id)=>new Promise(r=>{if(document.getElementById(id))return r();const sc=document.createElement('script');sc.src=src;sc.id=id;sc.async=true;sc.onload=r;sc.onerror=r;document.body.appendChild(sc)});
-const PDEF=['https://br.pinterest.com/vitoriaabrenda/'];
-let pList=load('sx_pins')||PDEF;
-async function renderPProf(){
- $('pEmb').innerHTML=pList.map((u,i)=>{const isBoard=/pinterest\.[^/]+\/[^/]+\/[^/]+\/?$/.test(u)&&!/\/pin\//.test(u);return `<div class="emb"><button class="rm" data-rp="${i}">Remover</button><p class="lab">${esc(u.replace(/^https?:\/\//,''))}</p><a data-pin-do="${isBoard?'embedBoard':'embedUser'}" data-pin-board-width="300" data-pin-scale-height="420" data-pin-scale-width="90" href="${esc(u)}">Ver no Pinterest</a></div>`}).join('');
- if(location.protocol.startsWith('http')){await loadScript('https://assets.pinterest.com/js/pinit.js','pinjs');try{window.PinUtils&&window.PinUtils.build()}catch(e){}}
-}
-$('pAdd').addEventListener('submit',e=>{e.preventDefault();const u=$('pUrl').value.trim();if(!/pinterest\./.test(u)){toast('Cole um link do Pinterest');return}pList.push(u.split('?')[0]);save('sx_pins',pList);$('pUrl').value='';renderPProf()});
-$('pEmb').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(!b)return;pList.splice(+b.dataset.rp,1);save('sx_pins',pList);renderPProf()});
-const IDEF=[{u:'https://www.instagram.com/vitoriabrendab/',t:'Perfil'},{u:'https://www.instagram.com/gabrielalimanutri_/',t:'Perfil'},{u:'https://www.instagram.com/brunaquiropraxia/',t:'Perfil'}];
-let iList=load('sx_insta')||IDEF,iF='Todos';
-const iType=u=>/\/(p|reel|tv)\//.test(u)?'Post':'Perfil';
+let iList=(load('sx_insta')||[]).filter(x=>/\/(p|reel|tv)\//.test(x.u)),iF='Todos';
+const iType=u=>/\/(reel|tv)\//.test(u)?'Reels':'Post';
 async function renderInsta(){
- $('ifl').innerHTML=['Todos','Perfil','Post'].map(k=>`<button data-if="${k}" aria-pressed="${k===iF}">${k==='Todos'?'Tudo':k==='Perfil'?'Perfis':'Posts em alta'}</button>`).join('');
- const l=iList.map((x,i)=>({...x,i})).filter(x=>iF==='Todos'||x.t===iF);
- $('iEmb').innerHTML=l.length?l.map(x=>`<div class="emb"><button class="rm" data-ri="${x.i}">Remover</button><p class="lab">${esc(x.t)} · ${esc(x.u.replace(/^https?:\/\/(www\.)?instagram\.com\//,'@').replace(/\/$/,''))}</p><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.u)}" data-instgrm-version="14" style="margin:0;min-width:0;width:100%;border:0;border-radius:14px;background:var(--card)"><a href="${esc(x.u)}" target="_blank" rel="noopener">Ver no Instagram</a></blockquote></div>`).join(''):'<p class="sec-p">Nada aqui ainda. Cole um link acima.</p>';
+ $('ifl').innerHTML=iList.length?['Todos','Post','Reels'].map(k=>`<button data-if="${k}" aria-pressed="${k===iF}">${k==='Todos'?'Tudo · '+iList.length:k==='Post'?'Posts e carrosséis':'Reels'}</button>`).join(''):'';
+ const l=iList.map((x,i)=>({...x,i})).filter(x=>iF==='Todos'||iType(x.u)===iF);
+ $('iEmb').innerHTML=l.length?l.map(x=>`<div class="emb"><button class="rm" data-ri="${x.i}">Remover</button><p class="lab">${iType(x.u)}</p><blockquote class="instagram-media" data-instgrm-permalink="${esc(x.u)}" data-instgrm-captioned data-instgrm-version="14" style="margin:0;min-width:0;width:100%;border:0;border-radius:14px;background:var(--card)"><a href="${esc(x.u)}" target="_blank" rel="noopener">Ver post no Instagram</a></blockquote></div>`).join(''):'<div class="empty"><b>Nenhum post salvo ainda</b><p>Abra o Instagram, toque nos três pontinhos de um post nativo que você gostou, em "Copiar link", e cole aqui em cima. O post aparece com a capa, do jeito que está no feed.</p></div>';
  if(location.protocol.startsWith('http')){await loadScript('https://www.instagram.com/embed.js','igjs');try{window.instgrm&&window.instgrm.Embeds.process()}catch(e){}}
 }
-$('iAdd').addEventListener('submit',e=>{e.preventDefault();let u=$('iUrl').value.trim().split('?')[0];if(!/instagram\.com\//.test(u)){toast('Cole um link do Instagram');return}if(!u.endsWith('/'))u+='/';iList.unshift({u,t:iType(u)});save('sx_insta',iList);$('iUrl').value='';renderInsta()});
+$('iAdd').addEventListener('submit',e=>{e.preventDefault();let u=$('iUrl').value.trim().split('?')[0];if(!/instagram\.com\/(.+\/)?(p|reel|tv)\/[\w-]+/.test(u)){toast('Cole o link de um post ou reels (link de perfil não entra)');return}u=u.replace(/instagram\.com\/[^/]+\/(p|reel|tv)\//,'instagram.com/$1/');if(!u.endsWith('/'))u+='/';if(iList.some(x=>x.u===u)){toast('Esse post já está aqui');return}iList.unshift({u});save('sx_insta',iList);$('iUrl').value='';renderInsta()});
 $('iEmb').addEventListener('click',e=>{const b=e.target.closest('[data-ri]');if(!b)return;iList.splice(+b.dataset.ri,1);save('sx_insta',iList);renderInsta()});
 $('ifl').addEventListener('click',e=>{const b=e.target.closest('[data-if]');if(b){iF=b.dataset.if;renderInsta()}});
 
@@ -971,13 +956,66 @@ AF.forEach(k=>{$(k).value=biz[k]||'';$(k).addEventListener('input',renderAdapt)}
 $('aUse').onclick=()=>{const x=ALL[+$('aIdea').value];openPost(null,null,{...toPost(x,iso(today)),copy:$('aOut').textContent})};
 
 /* ---------- geral ---------- */
-function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='insta')renderInsta();if(b.dataset.v==='capas')renderPProf();if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='nativos')renderNatRef()});
+const navOpen=o=>{document.body.classList.toggle('nav-open',o);$('hamb').setAttribute('aria-expanded',o)};$('hamb').onclick=()=>navOpen(!document.body.classList.contains('nav-open'));$('scrim').onclick=()=>navOpen(false);
+function show(v){navOpen(false);scrollTo(0,0);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='insta')renderInsta();if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='nativos')renderNatRef()});
 function renderProf(){const k=ym(cur),own=!!months[k];$('prof').innerHTML=prof?`<span class="chip">${esc(mLabel(k))}${own?'':' (sem anamnese)'}</span><span class="chip">${prof.nicho.map(n=>esc(NICHO[n])).join(', ')}</span><span class="chip">${prof.freq} por semana</span><button class="btn" id="redo">${own?'Nova anamnese do mês':'Fazer anamnese do mês'}</button>`:'';const r=$('redo');if(r)r.onclick=()=>openOn(ym(cur));
  if(prof&&prof.nicho.length===1)$('fn').value=prof.nicho[0]}
 function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPlan()}
 syncProf();renderAll();if(!Object.keys(months).length)openOn(ym(today));else if(!months[ym(today)])openOn(ym(today));
 }
 </script>
+<style>
+/* ---------- app shell ---------- */
+:root{--side:264px;--bg:light-dark(#f6f2ed,#140c07);--card:light-dark(#ffffff,#1f150e);--soft:light-dark(#f3ece4,#2b1d13);--line:light-dark(#ebe2d8,#3a2a1d);--acc:#e2702a;--accs:light-dark(#fdeee2,#3a2312)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;padding-left:var(--side)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:20px 14px;z-index:60;overflow-y:auto}
+.side .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.mark{width:38px;height:38px;border-radius:12px;background:var(--brown);display:grid;place-items:center;font:800 16px/1 Poppins,Inter,sans-serif;color:#f6c69a;letter-spacing:-.02em;flex:none}
+.brand b{font-size:16px;display:block}.brand small{display:block;font-size:12px;color:var(--mute)}
+.ngroup{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:16px 10px 6px}
+nav.tabs{display:flex;flex-direction:column;gap:2px;padding:0;margin:0;overflow:visible}
+nav.tabs button{display:flex;align-items:center;gap:11px;border:0;background:transparent;padding:9px 10px;border-radius:10px;font-weight:500;font-size:14px;color:var(--ink);min-height:40px;text-align:left;width:100%}
+nav.tabs button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button[aria-selected=true]{background:var(--accs);color:var(--acc);font-weight:600}
+nav.tabs button[aria-selected=true] svg{color:var(--acc)}
+.sfoot{margin-top:auto;padding-top:18px;display:grid;gap:10px}
+.mcardside:has(#prof:empty){display:none}
+.mcardside{background:var(--soft);border-radius:14px;padding:12px}
+.side .prof{display:flex;flex-wrap:wrap;gap:6px}
+.side .chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:12px;color:var(--ink)}
+.side .prof .btn{width:100%;min-height:36px;padding:7px 12px;font-size:13px;border-radius:10px;background:var(--brown);color:var(--cream);margin-top:4px}
+.sbtn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:500;text-align:left}
+.sbtn:hover{background:var(--soft)}
+.mbar{display:none}
+.scrim{display:none}
+.band{padding:clamp(20px,3vw,36px) clamp(16px,3vw,40px)}
+.btn{border-radius:12px;min-height:42px;padding:10px 16px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--card)}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--brown);color:var(--cream);border-color:transparent}.btn.pri:hover{background:#523120}
+.btn.oc{background:var(--acc);color:#fff;border-color:transparent}.btn.oc:hover{background:#cc6020}
+.pinbtn{background:var(--brown);border-radius:12px;font-weight:600}
+.step b.n{background:var(--brown)}
+.prog span.on{background:var(--acc)}
+.btn.ghost{background:transparent;border:1.5px dashed var(--line)}
+.cvf button,.tchip{border-radius:10px}
+.cvf button[aria-pressed=true]{background:var(--brown);border-color:var(--brown)}
+.sec-h{font-size:clamp(24px,2.6vw,30px)}
+.day,.mcard,aside.drawer,.panel,.emb,.modal{border-radius:16px}
+.modal{border-radius:20px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:22px;max-width:620px}.empty b{display:block;font-size:16px;margin-bottom:4px}.empty p{margin:0;color:var(--mute)}
+@media(max-width:900px){
+ body{padding-left:0}
+ .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:55;background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px}
+ .mbar .brand{display:flex;align-items:center;gap:8px}.mbar .mark{width:32px;height:32px;font-size:14px;border-radius:10px}
+ .hamb{width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;place-items:center}.hamb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ .side{transform:translateX(-102%);transition:transform .25s ease;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+ body.nav-open .side{transform:none}
+ body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(20,10,5,.45);z-index:58}
+}
+@media print{.side,.mbar,.scrim{display:none!important}body{padding-left:0}}
+</style>
 </body>
 </html>
