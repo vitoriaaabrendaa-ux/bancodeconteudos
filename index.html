@@ -221,7 +221,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <h2 class="sec-h" id="bankTitle">Banco de ideias</h2>
   <p class="sec-p">Pautas para nutricionistas montadas a partir dos formatos que mais performam no Instagram de saúde: mito ou verdade, POV, react, red flags, isso não aquilo, caixinhas, quizzes e casos do consultório. Cada ideia vem com gancho e roteiro-base.</p>
   <div class="filters">
-    <input id="q" type="search" placeholder="Buscar por tema, ex.: intestino, creatina, compulsão">
+    <input id="q" type="search" placeholder="Buscar tema...">
     <select id="fn"></select><select id="fo"></select><select id="ff"></select><select id="fe"><option value="">Nativo e design</option><option value="nativo">Só nativos</option><option value="design">Só design (Canva)</option></select>
   </div>
   <div class="count"><span id="cnt"></span><button class="btn oc" id="rand">Sortear uma ideia</button></div>
@@ -1029,6 +1029,10 @@ nav.tabs button[aria-selected=true] svg{color:var(--acc)}
  body.nav-open .side{transform:none}
  body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(20,10,5,.45);z-index:58}
 }
+select{-webkit-appearance:none;appearance:none;padding-right:40px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386705d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px!important;cursor:pointer;text-overflow:ellipsis}
+.filters{display:grid;grid-template-columns:minmax(180px,1.1fr) repeat(4,minmax(170px,1fr))}@media(max-width:1100px){.filters{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+.filters select,.filters input,.addrow input,aside input{border-radius:12px!important;min-height:44px;font-size:15px!important}
+select:focus,input:focus{outline:none;border-color:var(--acc)!important;box-shadow:0 0 0 3px var(--accs)}
 @media print{.side,.mbar,.scrim{display:none!important}body{padding-left:0}}
 </style>
 </body>
