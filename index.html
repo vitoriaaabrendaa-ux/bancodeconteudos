@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3b2314">
 <title>Estúdio de Conteúdo Sēnsium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Libre+Caslon+Text:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
@@ -11,13 +12,13 @@
 /* VOICE: acolhedora, clara e profissional, como uma mentora organizando a agenda da nutri
    IDEA: uma agenda editorial de papel encorpado, com etiquetas de formato que se arrastam entre os dias
    PICTURE: o próprio calendário do mês, grande, com a gaveta de ideias ao lado
-   COLOUR and TYPE: roxo profundo, violeta e lilás, fundo lilás bem claro (e versão noturna); Montserrat, sem itálico
+   COLOUR and TYPE: identidade Sēnsium — marrom café, caramelo e laranja em gradiente, fundo creme (e versão noturna); Montserrat, sem itálico
    LAYOUT: barra da marca, abas, área de trabalho; pop-ups centralizados com cantos bem arredondados */
 :root{color-scheme:light dark;
---bg:light-dark(#faf7fe,#140c1c);--card:light-dark(#ffffff,#1e1429);--soft:light-dark(#f1eafb,#2a1d38);
---ink:light-dark(#22112f,#f3ecfb);--mute:light-dark(#75658a,#b8a9cc);--line:light-dark(#e6dcf3,#3a2b4c);
---brown:#2e1846;--brown2:#6b3fa0;--ocre:light-dark(#9b6fd6,#c4a6f2);--cream:#f3ecfb;
---reels:light-dark(#6b3fa0,#b28ae8);--carrossel:light-dark(#c0569e,#e48cc6);--estatico:light-dark(#8e7cc3,#b9abe0);--stories:light-dark(#3f8f8a,#7cc7c0)}
+--bg:light-dark(#fbf5ee,#170e08);--card:light-dark(#ffffff,#231710);--soft:light-dark(#f5e9dc,#302016);
+--ink:light-dark(#2b1a0f,#fbf0e4);--mute:light-dark(#86705d,#c8b29e);--line:light-dark(#ecdcca,#47311f);
+--brown:#3b2314;--brown2:#c8601c;--ocre:light-dark(#d9772a,#f0a360);--cream:#fbf0e4;
+--reels:light-dark(#c8601c,#d99a6a);--carrossel:light-dark(#e07a2e,#f3a66a);--estatico:light-dark(#a98463,#d3b393);--stories:light-dark(#7d8a45,#b3bf7c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;transition:background .3s}
@@ -38,21 +39,21 @@ body.dragging,body.dragging *{user-select:none;cursor:grabbing!important}
 <body>
 
 <style>
-.top{background:linear-gradient(120deg,#1e0f2b 0%,#3d1f5c 60%,#8a5cc8 130%);color:var(--cream)}
+.top{background:linear-gradient(120deg,#22130a 0%,#5c3219 60%,#e8873a 130%);color:var(--cream)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;border-radius:14px;border:1.5px dashed rgba(243,236,251,.5);display:grid;place-items:center;font-size:11px;color:#cdb6f5}
-.brand b{font-size:20px;letter-spacing:.02em}.brand small{display:block;font-size:13px;color:#d9ccef}
+.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5c3219,#e8873a);box-shadow:inset 0 0 0 1.5px rgba(251,240,228,.35);display:grid;place-items:center;font:800 19px/1 Poppins,Montserrat,sans-serif;color:#fbf0e4;letter-spacing:-.02em}
+.brand b{font-size:20px;letter-spacing:.02em}.brand small{display:block;font-size:13px;color:#efd8c2}
 .prof{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{background:rgba(243,236,251,.12);border:1px solid rgba(243,236,251,.25);border-radius:999px;padding:6px 12px;font-size:13px}
-.top .btn{background:#cdb6f5;color:#22112f}.top .btn.th{background:rgba(243,236,251,.14);color:var(--cream);border:1px solid rgba(243,236,251,.3)}
+.chip{background:rgba(251,240,228,.12);border:1px solid rgba(251,240,228,.25);border-radius:999px;padding:6px 12px;font-size:13px}
+.top .btn{background:#f2b27a;color:#2b1a0f}.top .btn.th{background:rgba(251,240,228,.14);color:var(--cream);border:1px solid rgba(251,240,228,.3)}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px max(4vw,16px) 0;max-width:1320px;margin:0 auto}
 nav.tabs button{flex:none;border:0;background:transparent;padding:12px 18px;border-radius:999px;font-weight:600;color:var(--mute);min-height:44px}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="top band" style="padding-block:18px">
   <div class="wrap">
-    <div class="brand"><div class="mark" title="Espaço para a logo original da Sēnsium">logo</div><div><b>Sēnsium</b><small>Estúdio de Conteúdo para Nutris</small></div></div>
+    <div class="brand"><div class="mark" title="Sēnsium (troque pela logo original)">Sē</div><div><b>Sēnsium</b><small>Estúdio de Conteúdo para Nutris</small></div></div>
     <div class="prof"><span id="prof" class="prof"></span><button class="btn th" id="theme">Modo escuro</button></div>
   </div>
 </header>
@@ -141,15 +142,15 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .icard>b{font-size:14.5px;line-height:1.3;padding:0 4px}.icard>small{font-size:13px;color:var(--mute);padding:0 4px;line-height:1.4}
 .icard .btn{align-self:flex-start;padding:8px 16px;min-height:40px;font-size:14px}
 .acvb{border:0;padding:0;background:none;cursor:pointer;display:block;width:100%;border-radius:20px;transition:transform .25s,box-shadow .25s}
-.acvb:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(46,24,70,.28)}
-.acv{container-type:inline-size;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#2e1846;text-align:left}
+.acvb:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(59,35,20,.28)}
+.acv{container-type:inline-size;position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#3b2314;text-align:left}
 .acv.v{aspect-ratio:9/16}.acv.s{aspect-ratio:1/1}
 .acv img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .acv svg.il{position:absolute;inset:0;width:100%;height:100%;filter:saturate(.85) contrast(1.05)}
-.acv .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,30,.25),rgba(20,10,30,.15) 40%,rgba(20,10,30,.6))}
+.acv .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,15,7,.25),rgba(28,15,7,.15) 40%,rgba(28,15,7,.6))}
 .acv .ttl{position:absolute;left:7cqw;right:7cqw}
 .acv h4{margin:0;font-family:Poppins,Montserrat,sans-serif;font-weight:800;color:#fff3a8;letter-spacing:-.03em;line-height:.92;text-shadow:0 2px 12px rgba(0,0,0,.28)}
-.acv .lbl{display:inline-block;background:#c0569e;color:#fff;font:600 5cqw/1.3 Poppins,sans-serif;padding:1.2cqw 3.5cqw;margin-top:3cqw;outline:1px dashed rgba(255,255,255,.75);outline-offset:-1.5cqw}
+.acv .lbl{display:inline-block;background:#e07a2e;color:#fff;font:600 5cqw/1.3 Poppins,sans-serif;padding:1.2cqw 3.5cqw;margin-top:3cqw;outline:1px dashed rgba(255,255,255,.75);outline-offset:-1.5cqw}
 .acv .ok{position:absolute;left:5cqw;bottom:5cqw;background:#fff;color:#1a1a1a;font:700 5.5cqw/1 Poppins,sans-serif;border-radius:99px;padding:3cqw 5cqw}
 .acv .st{position:absolute;font-size:8.5cqw;line-height:1;filter:drop-shadow(0 1px 3px rgba(0,0,0,.25))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
@@ -198,7 +199,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .boards{display:flex;gap:16px;overflow-x:auto;padding:22px 2px 10px;scroll-snap-type:x mandatory}
 .board{flex:none;width:200px;scroll-snap-align:start;border:0;background:none;padding:0;text-align:left;cursor:pointer}
 .bcol{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:150px;border-radius:20px;overflow:hidden;transition:transform .25s,box-shadow .25s;outline:3px solid transparent;outline-offset:3px}
-.board:hover .bcol{transform:translateY(-3px);box-shadow:0 14px 30px rgba(46,24,70,.22)}
+.board:hover .bcol{transform:translateY(-3px);box-shadow:0 14px 30px rgba(59,35,20,.22)}
 .board[aria-pressed=true] .bcol{outline-color:var(--ocre)}
 .bcol>div{position:relative;overflow:hidden;background:var(--soft)}
 .bcol>div:first-child{grid-row:span 2}
@@ -221,13 +222,13 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .lb h2{margin-top:6px}.lb p{color:var(--mute)}
 .lb .acts{display:grid;gap:10px;margin-top:18px}
 #ovPin .modal{width:min(860px,100%)}
-.mk{container-type:inline-size;width:100%;max-width:230px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(46,24,70,.22);font-family:Montserrat,sans-serif;color:#22112f;background:#f3ecfb}
+.mk{container-type:inline-size;width:100%;max-width:230px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;box-shadow:0 10px 26px rgba(59,35,20,.22);font-family:Montserrat,sans-serif;color:#2b1a0f;background:#fbf0e4}
 .mk.v{aspect-ratio:9/16}.mk.t{aspect-ratio:2/3}.mk.s{aspect-ratio:1/1}
 .mk svg.il,.mk img.phi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .mk .an{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95;letter-spacing:.01em}
 .mk .sf{font-family:"Libre Caslon Text",Georgia,serif}
 .mk .at{position:absolute;bottom:4cqw;left:6cqw;font-size:4cqw;font-weight:600;opacity:.8}
-.mk .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(30,15,43,.92),transparent)}
+.mk .shade{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(36,20,10,.92),transparent)}
 </style>
 <style>
 .subh{font-size:clamp(20px,2.6vw,26px);margin:26px 0 4px}
@@ -319,7 +320,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 </main>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(20,10,30,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov{position:fixed;inset:0;background:rgba(28,15,7,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .ov.on{display:flex}
 .modal{background:var(--card);border-radius:28px;width:min(580px,100%);max-height:92vh;overflow:auto;padding:clamp(22px,4vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:up .35s ease}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -602,46 +603,46 @@ $('rlist').addEventListener('click',async e=>{const b=e.target.closest('[data-c]
 const PIN=q=>'https://br.pinterest.com/search/pins/?q='+encodeURIComponent(q);
 const SV=(bg,inner)=>`<svg class="il" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${bg}"/>${inner}</svg>`;
 const IL=[
-SV('#cdb6f5','<path d="M14 50 Q50 104 86 50 Z" fill="#fff"/><path d="M14 50 Q50 60 86 50" fill="#5b2d82"/><circle cx="32" cy="47" r="6" fill="#3d1f5c"/><circle cx="42" cy="44" r="5" fill="#6b3fa0"/><circle cx="68" cy="47" r="6" fill="#3d1f5c"/><ellipse cx="54" cy="42" rx="8" ry="7" fill="#e0457b"/><circle cx="60" cy="49" r="5" fill="#f8e7a1" stroke="#e9c96a"/><circle cx="46" cy="51" r="4.5" fill="#f8e7a1" stroke="#e9c96a"/><ellipse cx="58" cy="36" rx="4" ry="2" fill="#7bb07a" transform="rotate(-30 58 36)"/>'),
-SV('#f3ecfb','<rect x="20" y="26" width="60" height="54" rx="16" fill="#d9a35f"/><rect x="25" y="31" width="50" height="44" rx="12" fill="#f4d39a"/><ellipse cx="42" cy="53" rx="12" ry="15" fill="#5f8f4e"/><ellipse cx="42" cy="53" rx="9" ry="12" fill="#b9de9a"/><circle cx="42" cy="57" r="5" fill="#7a4a2e"/><ellipse cx="62" cy="49" rx="7" ry="10" fill="#b9de9a" stroke="#5f8f4e" stroke-width="2"/><circle cx="60" cy="66" r="2" fill="#e2483d"/><circle cx="66" cy="63" r="1.6" fill="#e2483d"/>'),
-SV('#2e1846','<rect x="34" y="20" width="32" height="64" rx="5" fill="rgba(255,255,255,.12)" stroke="#cdb6f5" stroke-width="1.5"/><rect x="35.5" y="40" width="29" height="42.5" rx="4" fill="rgba(205,182,245,.45)"/><circle cx="62" cy="26" r="10" fill="#f2d24c"/><circle cx="62" cy="26" r="7" fill="#f8e7a1"/><path d="M62 19v14M55 26h14" stroke="#f2d24c" stroke-width="1"/><circle cx="44" cy="60" r="1.6" fill="#fff" opacity=".6"/><circle cx="52" cy="70" r="1.2" fill="#fff" opacity=".6"/><circle cx="47" cy="50" r="1" fill="#fff" opacity=".6"/><ellipse cx="22" cy="80" rx="8" ry="4" fill="#7bb07a" transform="rotate(-20 22 80)"/>'),
-SV('#c0569e','<circle cx="50" cy="52" r="38" fill="#fff"/><circle cx="50" cy="52" r="30" fill="#f3ecfb"/><ellipse cx="40" cy="44" rx="12" ry="7" fill="#7bb07a" transform="rotate(-25 40 44)"/><ellipse cx="58" cy="40" rx="11" ry="6" fill="#5f8f4e" transform="rotate(20 58 40)"/><ellipse cx="46" cy="60" rx="12" ry="6" fill="#9fd08c" transform="rotate(10 46 60)"/><circle cx="62" cy="58" r="5.5" fill="#e2483d"/><circle cx="36" cy="58" r="4.5" fill="#e2483d"/><ellipse cx="58" cy="68" rx="7" ry="5" fill="#fff" stroke="#eee"/><circle cx="58" cy="68" r="3" fill="#f2c94c"/>'),
-SV('#fff8ef','<path d="M64 52 q14 0 14 10 q0 10 -14 10" fill="none" stroke="#6b3fa0" stroke-width="4"/><rect x="28" y="44" width="38" height="38" rx="7" fill="#6b3fa0"/><ellipse cx="47" cy="45" rx="19" ry="4" fill="#5a3a26"/><path d="M40 36 q-4 -6 0 -12 M48 34 q-4 -6 0 -12 M56 36 q-4 -6 0 -12" fill="none" stroke="#cdb6f5" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="86" rx="30" ry="4" fill="#efe2cf"/><circle cx="80" cy="80" r="8" fill="#d9a35f"/><circle cx="78" cy="78" r="1.2" fill="#5a3a26"/><circle cx="82" cy="82" r="1.2" fill="#5a3a26"/>'),
-SV('#efe7fb','<g fill="#e0457b"><path d="M30 40 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/><path d="M62 30 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/><path d="M50 58 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/></g><g fill="#5f8f4e"><path d="M24 40 l6 -6 l6 6 z"/><path d="M56 30 l6 -6 l6 6 z"/><path d="M44 58 l6 -6 l6 6 z"/></g><g fill="#ffe9a8"><circle cx="28" cy="48" r=".9"/><circle cx="33" cy="54" r=".9"/><circle cx="64" cy="40" r=".9"/><circle cx="60" cy="46" r=".9"/><circle cx="50" cy="68" r=".9"/><circle cx="54" cy="74" r=".9"/></g>')
+SV('#f2b27a','<path d="M14 50 Q50 104 86 50 Z" fill="#fff"/><path d="M14 50 Q50 60 86 50" fill="#7a3d16"/><circle cx="32" cy="47" r="6" fill="#5c3219"/><circle cx="42" cy="44" r="5" fill="#c8601c"/><circle cx="68" cy="47" r="6" fill="#5c3219"/><ellipse cx="54" cy="42" rx="8" ry="7" fill="#d4552b"/><circle cx="60" cy="49" r="5" fill="#f8e7a1" stroke="#e9c96a"/><circle cx="46" cy="51" r="4.5" fill="#f8e7a1" stroke="#e9c96a"/><ellipse cx="58" cy="36" rx="4" ry="2" fill="#7bb07a" transform="rotate(-30 58 36)"/>'),
+SV('#fbf0e4','<rect x="20" y="26" width="60" height="54" rx="16" fill="#d9a35f"/><rect x="25" y="31" width="50" height="44" rx="12" fill="#f4d39a"/><ellipse cx="42" cy="53" rx="12" ry="15" fill="#5f8f4e"/><ellipse cx="42" cy="53" rx="9" ry="12" fill="#b9de9a"/><circle cx="42" cy="57" r="5" fill="#7a4a2e"/><ellipse cx="62" cy="49" rx="7" ry="10" fill="#b9de9a" stroke="#5f8f4e" stroke-width="2"/><circle cx="60" cy="66" r="2" fill="#e2483d"/><circle cx="66" cy="63" r="1.6" fill="#e2483d"/>'),
+SV('#3b2314','<rect x="34" y="20" width="32" height="64" rx="5" fill="rgba(255,255,255,.12)" stroke="#f2b27a" stroke-width="1.5"/><rect x="35.5" y="40" width="29" height="42.5" rx="4" fill="rgba(242,178,122,.45)"/><circle cx="62" cy="26" r="10" fill="#f2d24c"/><circle cx="62" cy="26" r="7" fill="#f8e7a1"/><path d="M62 19v14M55 26h14" stroke="#f2d24c" stroke-width="1"/><circle cx="44" cy="60" r="1.6" fill="#fff" opacity=".6"/><circle cx="52" cy="70" r="1.2" fill="#fff" opacity=".6"/><circle cx="47" cy="50" r="1" fill="#fff" opacity=".6"/><ellipse cx="22" cy="80" rx="8" ry="4" fill="#7bb07a" transform="rotate(-20 22 80)"/>'),
+SV('#e07a2e','<circle cx="50" cy="52" r="38" fill="#fff"/><circle cx="50" cy="52" r="30" fill="#fbf0e4"/><ellipse cx="40" cy="44" rx="12" ry="7" fill="#7bb07a" transform="rotate(-25 40 44)"/><ellipse cx="58" cy="40" rx="11" ry="6" fill="#5f8f4e" transform="rotate(20 58 40)"/><ellipse cx="46" cy="60" rx="12" ry="6" fill="#9fd08c" transform="rotate(10 46 60)"/><circle cx="62" cy="58" r="5.5" fill="#e2483d"/><circle cx="36" cy="58" r="4.5" fill="#e2483d"/><ellipse cx="58" cy="68" rx="7" ry="5" fill="#fff" stroke="#eee"/><circle cx="58" cy="68" r="3" fill="#f2c94c"/>'),
+SV('#fff8ef','<path d="M64 52 q14 0 14 10 q0 10 -14 10" fill="none" stroke="#c8601c" stroke-width="4"/><rect x="28" y="44" width="38" height="38" rx="7" fill="#c8601c"/><ellipse cx="47" cy="45" rx="19" ry="4" fill="#5a3a26"/><path d="M40 36 q-4 -6 0 -12 M48 34 q-4 -6 0 -12 M56 36 q-4 -6 0 -12" fill="none" stroke="#f2b27a" stroke-width="2" stroke-linecap="round"/><ellipse cx="50" cy="86" rx="30" ry="4" fill="#efe2cf"/><circle cx="80" cy="80" r="8" fill="#d9a35f"/><circle cx="78" cy="78" r="1.2" fill="#5a3a26"/><circle cx="82" cy="82" r="1.2" fill="#5a3a26"/>'),
+SV('#f6eadc','<g fill="#d4552b"><path d="M30 40 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/><path d="M62 30 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/><path d="M50 58 q-12 0 -8 16 q6 16 8 20 q2 -4 8 -20 q4 -16 -8 -16z"/></g><g fill="#5f8f4e"><path d="M24 40 l6 -6 l6 6 z"/><path d="M56 30 l6 -6 l6 6 z"/><path d="M44 58 l6 -6 l6 6 z"/></g><g fill="#ffe9a8"><circle cx="28" cy="48" r=".9"/><circle cx="33" cy="54" r=".9"/><circle cx="64" cy="40" r=".9"/><circle cx="60" cy="46" r=".9"/><circle cx="50" cy="68" r=".9"/><circle cx="54" cy="74" r=".9"/></g>')
 ];
-const PAL=[{bg:'#efe7fb',ink:'#2e1846',ac:'#6b3fa0'},{bg:'#2e1846',ink:'#f3ecfb',ac:'#cdb6f5'},{bg:'#c0569e',ink:'#fff',ac:'#ffd6ef'},{bg:'#cdb6f5',ink:'#22112f',ac:'#5b2d82'},{bg:'#fff8ef',ink:'#2e1846',ac:'#c0569e'}];
+const PAL=[{bg:'#f6eadc',ink:'#3b2314',ac:'#c8601c'},{bg:'#3b2314',ink:'#fbf0e4',ac:'#f2b27a'},{bg:'#e07a2e',ink:'#fff',ac:'#ffe0c2'},{bg:'#f2b27a',ink:'#2b1a0f',ac:'#7a3d16'},{bg:'#fff8ef',ink:'#3b2314',ac:'#e07a2e'}];
 const A=(css,html)=>`<div style="position:absolute;${css}">${html}</div>`;
 const BOARDS=[
 {n:'Título gigante sobre foto',f:'carrossel',w:'Sua foto e uma frase forte: o estilo que mais gera conexão e clique.',q:'capa carrossel instagram foto título grande',
  t:[['Parei de contar calorias','e foi aí que tudo mudou'],['O café da manhã que me salvou','sem jejum e sem sofrimento'],['Comi isso todos os dias','e meu intestino agradeceu'],['Nutri também come doce','e tá tudo bem'],['O prato que sacia por horas','monta comigo'],['Larguei a dieta da moda','e aprendi a comer']],
- r:(t,k)=>PH(k%6)+'<div class="shade"></div>'+A('left:6cqw;right:6cqw;bottom:14cqw;color:#fff;font-size:14cqw','<div class="an">'+esc(t[0])+'</div>')+A('left:6cqw;bottom:6cqw;color:#e9dcff;font-size:5cqw;font-weight:600',esc(t[1]))},
+ r:(t,k)=>PH(k%6)+'<div class="shade"></div>'+A('left:6cqw;right:6cqw;bottom:14cqw;color:#fff;font-size:14cqw','<div class="an">'+esc(t[0])+'</div>')+A('left:6cqw;bottom:6cqw;color:#f6dcc2;font-size:5cqw;font-weight:600',esc(t[1]))},
 {n:'Nativo: título e caixinhas',f:'carrossel',w:'Parece post de pessoa, não de marca, e a audiência trata como conversa.',q:'carrossel nativo instagram texto caixinha',
  t:[['O que eu como num dia',['sendo nutri e tendo pressa','sem nada de perfeito']],['Minha marmita da semana',['pronta em 1 hora','dura até sexta']],['Lanches para levar na bolsa',['sem geladeira','sem ultraprocessado']],['Meu prato quando estou com TPM',['sim, tem chocolate']],['Mercado comigo',['o que eu coloco no carrinho']]],
- r:(t,k)=>PH((k+2)%6)+A('inset:0;background:rgba(30,15,43,.25)','')+A('left:6cqw;right:6cqw;top:12cqw;color:#fff;font-size:12.5cqw;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.35)','<div class="an">'+esc(t[0])+'</div>')+A('left:10cqw;right:10cqw;bottom:12cqw;display:grid;gap:2cqw;font-size:5cqw;text-align:center',t[1].map(x=>`<span class="sf" style="background:#fff;border-radius:2.5cqw;padding:2cqw">${esc(x)}</span>`).join(''))},
+ r:(t,k)=>PH((k+2)%6)+A('inset:0;background:rgba(36,20,10,.25)','')+A('left:6cqw;right:6cqw;top:12cqw;color:#fff;font-size:12.5cqw;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.35)','<div class="an">'+esc(t[0])+'</div>')+A('left:10cqw;right:10cqw;bottom:12cqw;display:grid;gap:2cqw;font-size:5cqw;text-align:center',t[1].map(x=>`<span class="sf" style="background:#fff;border-radius:2.5cqw;padding:2cqw">${esc(x)}</span>`).join(''))},
 {n:'Pergunta polêmica',f:'carrossel',w:'Uma dúvida que todo mundo tem: a pessoa abre o carrossel para saber a resposta.',q:'capa carrossel pergunta instagram design',
  t:['Fruta à noite engorda?','Pão é vilão?','Precisa cortar o glúten?','Whey engorda?','Café atrapalha o sono?','Ovo todo dia faz mal?'],
- r:(t,k)=>PH(k+11)+A('inset:0;background:linear-gradient(180deg,rgba(30,15,43,.35),rgba(30,15,43,.65))','')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%);font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:14cqw;line-height:.95;color:#fff3a8;text-shadow:0 2px 12px rgba(0,0,0,.3)',esc(t))+A('top:6cqw;right:7cqw;font-size:9cqw','🌸')+A('left:8cqw;bottom:6cqw;font-size:4.5cqw;font-weight:700;color:#fff','@suanutri')},
+ r:(t,k)=>PH(k+11)+A('inset:0;background:linear-gradient(180deg,rgba(36,20,10,.35),rgba(36,20,10,.65))','')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%);font-family:Poppins,sans-serif;font-weight:800;letter-spacing:-.03em;font-size:14cqw;line-height:.95;color:#fff3a8;text-shadow:0 2px 12px rgba(0,0,0,.3)',esc(t))+A('top:6cqw;right:7cqw;font-size:9cqw','🌸')+A('left:8cqw;bottom:6cqw;font-size:4.5cqw;font-weight:700;color:#fff','@suanutri')},
 {n:'Lista numerada',f:'carrossel',w:'Números prometem conteúdo rápido e completo, por isso são muito salvos.',q:'carrossel instagram lista numerada capa',
  t:[['5 erros','que travam seu emagrecimento'],['3 sinais','de que seu intestino pede ajuda'],['7 lanches','prontos em 5 minutos'],['4 trocas','para sofrer menos na TPM'],['6 alimentos','ricos em ferro']],
  r:(t,k)=>{const p=PAL[(k+3)%5];return A('inset:0;background:'+p.bg,'')+A('left:7cqw;top:14cqw;font-size:24cqw;white-space:nowrap;color:'+p.ac,'<div class="an">'+esc(t[0])+'</div>')+A('left:7cqw;right:7cqw;top:44cqw;font-size:8cqw;font-weight:800;line-height:1.1;color:'+p.ink,esc(t[1]))+A('left:7cqw;bottom:6cqw;font-size:4.5cqw;font-weight:600;color:'+p.ink+';opacity:.7','arrasta para o lado')}},
 {n:'Mito x Verdade',f:'carrossel',w:'A quebra de crença gera comentário e debate.',q:'post mito ou verdade instagram nutrição',
  t:[['Ovo aumenta o colesterol','Depende. Vem que eu te explico'],['Carboidrato à noite engorda','O total do dia importa mais'],['Suco detox desincha','Seu fígado já faz esse trabalho'],['Comer de 3 em 3 horas acelera o metabolismo','Não é bem assim']],
- r:t=>A('inset:0 0 50% 0;background:#2e1846;color:#f3ecfb;padding:8cqw','<div class="an" style="font-size:9cqw;color:#cdb6f5">Mito</div><div style="font-weight:800;font-size:8cqw;line-height:1.1;margin-top:2cqw">'+esc(t[0])+'</div>')+A('inset:50% 0 0 0;background:#efe7fb;padding:8cqw','<div class="an" style="font-size:9cqw;color:#c0569e">Verdade</div><div style="font-weight:800;font-size:8cqw;line-height:1.1;margin-top:2cqw">'+esc(t[1])+'</div>')},
+ r:t=>A('inset:0 0 50% 0;background:#3b2314;color:#fbf0e4;padding:8cqw','<div class="an" style="font-size:9cqw;color:#f2b27a">Mito</div><div style="font-weight:800;font-size:8cqw;line-height:1.1;margin-top:2cqw">'+esc(t[0])+'</div>')+A('inset:50% 0 0 0;background:#f6eadc;padding:8cqw','<div class="an" style="font-size:9cqw;color:#e07a2e">Verdade</div><div style="font-weight:800;font-size:8cqw;line-height:1.1;margin-top:2cqw">'+esc(t[1])+'</div>')},
 {n:'Isso ou aquilo',f:'carrossel',w:'A comparação lado a lado é fácil de entender e ótima para trocas alimentares.',q:'isso ou aquilo post instagram design',
  t:[['Iogurte natural com fruta','Iogurte de saquinho'],['Pipoca de panela','Salgadinho de pacote'],['Água com limão','Refrigerante todo dia'],['Arroz, feijão e salada','Pular o almoço']],
- r:t=>A('inset:0;display:grid;grid-template-columns:1fr 1fr','<div style="background:#efe7fb;padding:7cqw 5cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw"><span class="an" style="font-size:9cqw;color:#6b3fa0">Isso</span><b style="font-size:6.5cqw;line-height:1.15">'+esc(t[0])+'</b></div><div style="background:#2e1846;color:#f3ecfb;padding:7cqw 5cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw"><span class="an" style="font-size:9cqw;color:#e48cc6">Não aquilo</span><b style="font-size:6.5cqw;line-height:1.15">'+esc(t[1])+'</b></div>')},
+ r:t=>A('inset:0;display:grid;grid-template-columns:1fr 1fr','<div style="background:#f6eadc;padding:7cqw 5cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw"><span class="an" style="font-size:9cqw;color:#c8601c">Isso</span><b style="font-size:6.5cqw;line-height:1.15">'+esc(t[0])+'</b></div><div style="background:#3b2314;color:#fbf0e4;padding:7cqw 5cqw;display:flex;flex-direction:column;justify-content:center;gap:3cqw"><span class="an" style="font-size:9cqw;color:#f3a66a">Não aquilo</span><b style="font-size:6.5cqw;line-height:1.15">'+esc(t[1])+'</b></div>')},
 {n:'Estilo tweet',f:'carrossel',w:'Opinião curta em formato de post de texto, muito compartilhada nos stories.',q:'tweet style instagram post design',
  t:['Seu intestino preso pode ser falta de água, não falta de fibra.','Ninguém emagrece de forma saudável cortando o jantar.','Comer bem não é comer perfeito. É comer possível.','Se a dieta te deixa ansiosa, ela não é para você.'],
- r:(t,k)=>{const dk=k%2;return A('inset:0;background:'+(dk?'#1e0f2b':'#fff'),'')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%);color:'+(dk?'#f3ecfb':'#22112f'),'<div style="display:flex;gap:3cqw;align-items:center;margin-bottom:5cqw"><span style="width:12cqw;height:12cqw;border-radius:3.5cqw;background:linear-gradient(135deg,#6b3fa0,#c0569e)"></span><span style="font-size:5cqw;line-height:1.2"><b>Sua Nutri</b><br><span style="opacity:.6">@suanutri</span></span></div><div style="font-size:7cqw;line-height:1.3;font-weight:500">'+esc(t)+'</div>')}},
+ r:(t,k)=>{const dk=k%2;return A('inset:0;background:'+(dk?'#22130a':'#fff'),'')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%);color:'+(dk?'#fbf0e4':'#2b1a0f'),'<div style="display:flex;gap:3cqw;align-items:center;margin-bottom:5cqw"><span style="width:12cqw;height:12cqw;border-radius:3.5cqw;background:linear-gradient(135deg,#c8601c,#e07a2e)"></span><span style="font-size:5cqw;line-height:1.2"><b>Sua Nutri</b><br><span style="opacity:.6">@suanutri</span></span></div><div style="font-size:7cqw;line-height:1.3;font-weight:500">'+esc(t)+'</div>')}},
 {n:'Print de conversa',f:'carrossel',w:'Pergunta real de paciente gera identificação imediata. Sempre sem expor ninguém.',q:'post instagram print conversa whatsapp design',
  t:[['Nutri, posso comer pão à noite?','Pode! O problema não é o pão...'],['Exagerei no fim de semana, e agora?','Agora você volta na próxima refeição.'],['Preciso tomar whey?','Depende de quanta proteína você já come.']],
- r:t=>A('inset:0;background:#f1eafb','')+A('inset:0 0 auto 0;background:#2e1846;color:#f3ecfb;font-size:5cqw;font-weight:700;padding:5cqw 6cqw','Paciente')+A('left:6cqw;right:6cqw;top:26cqw;display:grid;gap:4cqw;font-size:6cqw;line-height:1.3','<span style="background:#fff;border-radius:4cqw;padding:4cqw;margin-right:14cqw">'+esc(t[0])+'</span><span style="background:#cdb6f5;border-radius:4cqw;padding:4cqw;margin-left:14cqw">'+esc(t[1])+'</span>')},
+ r:t=>A('inset:0;background:#f5e9dc','')+A('inset:0 0 auto 0;background:#3b2314;color:#fbf0e4;font-size:5cqw;font-weight:700;padding:5cqw 6cqw','Paciente')+A('left:6cqw;right:6cqw;top:26cqw;display:grid;gap:4cqw;font-size:6cqw;line-height:1.3','<span style="background:#fff;border-radius:4cqw;padding:4cqw;margin-right:14cqw">'+esc(t[0])+'</span><span style="background:#f2b27a;border-radius:4cqw;padding:4cqw;margin-left:14cqw">'+esc(t[1])+'</span>')},
 {n:'Notas do celular',f:'carrossel',w:'Parece algo pessoal e útil. Listas nesse estilo são muito salvas.',q:'post instagram estilo notas iphone',
  t:[['Lista de mercado da nutri',['ovos','aveia','frutas da estação','iogurte natural','feijão']],['Checklist do intestino feliz',['água ao longo do dia','fibra em toda refeição','movimento','sono']],['Lancheira da semana',['fruta picada','pão integral','queijo','castanhas']]],
- r:t=>A('inset:0;background:#fdfcff','')+A('inset:0 0 auto 0;padding:5cqw 6cqw;font-size:5cqw;font-weight:700;color:#9b6fd6','‹ Notas')+A('left:7cqw;right:7cqw;top:20cqw','<div style="font-weight:800;font-size:9cqw;line-height:1.1;margin-bottom:5cqw">'+esc(t[0])+'</div>'+t[1].map(x=>`<div style="display:flex;gap:3cqw;align-items:center;font-size:6cqw;margin:2.2cqw 0"><span style="width:5cqw;height:5cqw;border:1.5px solid #9b6fd6;border-radius:1.5cqw"></span>${esc(x)}</div>`).join(''))},
+ r:t=>A('inset:0;background:#fffaf4','')+A('inset:0 0 auto 0;padding:5cqw 6cqw;font-size:5cqw;font-weight:700;color:#d9772a','‹ Notas')+A('left:7cqw;right:7cqw;top:20cqw','<div style="font-weight:800;font-size:9cqw;line-height:1.1;margin-bottom:5cqw">'+esc(t[0])+'</div>'+t[1].map(x=>`<div style="display:flex;gap:3cqw;align-items:center;font-size:6cqw;margin:2.2cqw 0"><span style="width:5cqw;height:5cqw;border:1.5px solid #d9772a;border-radius:1.5cqw"></span>${esc(x)}</div>`).join(''))},
 {n:'Red flag',f:'carrossel',w:'O alerta gera curiosidade e posiciona você como referência confiável.',q:'red flag instagram post design',
  t:['Nutri que te proíbe de comer arroz','Dieta que promete 10 kg em 1 mês','Chá que "seca a barriga"','Cardápio igual para todo mundo'],
- r:(t,k)=>PH(k+19)+A('inset:0;background:rgba(20,10,30,.62)','')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%)','<span class="an" style="display:inline-block;background:#e0457b;color:#fff;font-size:8cqw;padding:2cqw 4cqw;border-radius:2cqw">Red flag</span><div style="color:#f3ecfb;font-weight:800;font-size:10cqw;line-height:1.1;margin-top:5cqw">'+esc(t)+'</div>')},
+ r:(t,k)=>PH(k+19)+A('inset:0;background:rgba(28,15,7,.62)','')+A('left:8cqw;right:8cqw;top:50%;transform:translateY(-50%)','<span class="an" style="display:inline-block;background:#d4552b;color:#fff;font-size:8cqw;padding:2cqw 4cqw;border-radius:2cqw">Red flag</span><div style="color:#fbf0e4;font-weight:800;font-size:10cqw;line-height:1.1;margin-top:5cqw">'+esc(t)+'</div>')},
 {n:'Antes e depois de comportamento',f:'carrossel',w:'Mostra transformação sem foto de corpo, ótimo para vender o acompanhamento.',q:'antes e depois carrossel instagram design texto',
  t:[['Preciso cortar todo doce','Como doce sem culpa e sem exagero'],['Segunda eu começo','Hoje eu faço o possível'],['Comida é recompensa','Comida é cuidado']],
  r:(t,k)=>{const p=PAL[[0,3,4][k%3]];return A('inset:0;background:'+p.bg,'')+A('left:7cqw;right:7cqw;top:12cqw;display:grid;gap:5cqw;color:'+p.ink,'<div><span class="an" style="font-size:8cqw;opacity:.6">Antes</span><div class="sf" style="font-size:8cqw;line-height:1.2">"'+esc(t[0])+'"</div></div><div><span class="an" style="font-size:8cqw;color:'+p.ac+'">Depois</span><div class="sf" style="font-size:8cqw;line-height:1.2">"'+esc(t[1])+'"</div></div>')+A('left:7cqw;bottom:6cqw;font-size:4.5cqw;font-weight:600;color:'+p.ink+';opacity:.7','o que mudou? arrasta')}},
@@ -650,10 +651,10 @@ const BOARDS=[
  r:(t,k)=>PH((k+1)%6)+A('left:7cqw;right:7cqw;top:22cqw;text-align:center','<span style="background:#fff;border-radius:3cqw;padding:2cqw 3cqw;font-weight:700;font-size:7.5cqw;line-height:1.55;-webkit-box-decoration-break:clone;box-decoration-break:clone">'+esc(t)+'</span>')},
 {n:'Capa de reels com título',f:'reels',w:'Capas padronizadas deixam o perfil organizado e mostram do que trata cada vídeo.',q:'capa reels padronizada instagram',
  t:[['Café da manhã em 3 minutos','série rotina real'],['Marmita que não é sem graça','série cozinha comigo'],['Pré-treino de verdade','série treino e prato'],['Jantar leve em 10 minutos','série rotina real']],
- r:(t,k)=>PH((k+3)%6)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;bottom:14cqw;color:#fff;font-size:14cqw','<div class="an">'+esc(t[0])+'</div>')+A('left:7cqw;bottom:7cqw;color:#cdb6f5;font-size:5cqw;font-weight:700',esc(t[1]))},
+ r:(t,k)=>PH((k+3)%6)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;bottom:14cqw;color:#fff;font-size:14cqw','<div class="an">'+esc(t[0])+'</div>')+A('left:7cqw;bottom:7cqw;color:#f2b27a;font-size:5cqw;font-weight:700',esc(t[1]))},
 {n:'Capa de reels react',f:'reels',w:'Reagir a uma dica viral aproveita um assunto que já está bombando.',q:'react video capa reels instagram',
  t:['tome vinagre em jejum para secar a barriga','corte toda fruta para emagrecer','tome água com sal antes do treino','troque o almoço por shake'],
- r:(t,k)=>PH((k+4)%6)+A('left:6cqw;right:6cqw;top:28cqw;background:#1e0f2b;border-radius:4cqw;padding:4cqw;color:#f3ecfb;font-size:6cqw','<b style="color:#cdb6f5">Dica viral:</b><br>"'+esc(t)+'"')+A('left:6cqw;right:6cqw;bottom:14cqw;color:#fff;font-size:12cqw;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.4)','<div class="an">Funciona?</div>')}
+ r:(t,k)=>PH((k+4)%6)+A('left:6cqw;right:6cqw;top:28cqw;background:#22130a;border-radius:4cqw;padding:4cqw;color:#fbf0e4;font-size:6cqw','<b style="color:#f2b27a">Dica viral:</b><br>"'+esc(t)+'"')+A('left:6cqw;right:6cqw;bottom:14cqw;color:#fff;font-size:12cqw;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.4)','<div class="an">Funciona?</div>')}
 ];
 const PH=n=>`<img class="phi" alt="" loading="lazy" src="${PHOTOS[((n*7+3)%PHOTOS.length+PHOTOS.length)%PHOTOS.length]}">`;
 const PINS=[];BOARDS.forEach((b,bi)=>b.t.forEach((t,k)=>PINS.push({b:bi,k,t})));
