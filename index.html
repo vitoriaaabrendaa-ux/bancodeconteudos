@@ -889,8 +889,8 @@ $('anam').onclick=()=>openOn(ym(cur));
 function renderMonths(){const ks=Object.keys(months).sort().reverse();
  $('mgrid').innerHTML=ks.length?ks.map(k=>{const p=months[k],mp=posts.filter(x=>x.d.startsWith(k));return `<div class="mcard ${k===ym(cur)?'on':''}"><b>${esc(mLabel(k))}</b><span>${p.obj.map(o=>esc(OBJ[o])).join(' · ')}</span><span>${p.nicho.map(n=>esc(NICHO[n])).join(', ')}</span>${p.temas.length?`<span class="mt">Temas: ${p.temas.slice(0,6).map(esc).join(', ')}${p.temas.length>6?' e mais '+(p.temas.length-6):''}</span>`:''}${p.extra?`<span class="mt">Foco: ${esc(p.extra)}</span>`:''}<small>${mp.length} conteúdos · ${mp.filter(x=>x.done).length} postados</small><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-mo="${k}">Abrir</button><button class="btn" data-mp="${k}">Ver plano</button></div></div>`}).join(''):'<p class="sec-p">Nenhum mês ainda.</p>'}
 $('mgrid').addEventListener('click',e=>{const a=e.target.closest('[data-mo],[data-mp]');if(!a)return;const k=a.dataset.mo||a.dataset.mp,[y,m]=k.split('-');cur=new Date(+y,+m-1,1);renderCal();fillDrawer();if(a.dataset.mp){show('plano');renderPlan()}else scrollTo({top:0,behavior:'smooth'})});
-$('bkOut').onclick=()=>{const data={v:2,months,posts,biz,insta:load('sx_insta'),pins:load('sx_pins'),natref:load('sx_natref')};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='sensium-backup-'+iso(today)+'.json';a.click()};
-$('bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.months||!d.posts)throw 0;months=d.months;Object.values(months).forEach(fixP);posts=d.posts;biz=d.biz||{};save('sx_months',months);save('sx_posts',posts);save('sx_biz',biz);if(d.insta)save('sx_insta',d.insta);if(d.pins)save('sx_pins',d.pins);if(d.natref)save('sx_natref',d.natref);renderAll();toast('Backup restaurado')}catch(err){toast('Arquivo de backup inválido')}e.target.value=''};
+$('bkOut').onclick=()=>{const data={v:2,months,posts,biz,insta:load('sx_insta'),pins:load('sx_pins'),natref:load('sx_natref'),bio:load('sx_bio'),team:load('sx_team'),perfilchk:load('sx_perfilchk'),prompts:load('sx_prompts')};save('sx_lastbk',Date.now());const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='sensium-backup-'+iso(today)+'.json';a.click()};
+$('bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.months||!d.posts)throw 0;months=d.months;Object.values(months).forEach(fixP);posts=d.posts;biz=d.biz||{};save('sx_months',months);save('sx_posts',posts);save('sx_biz',biz);if(d.insta)save('sx_insta',d.insta);if(d.pins)save('sx_pins',d.pins);if(d.natref)save('sx_natref',d.natref);const ex=['bio','team','perfilchk','prompts'].filter(k=>d[k]);ex.forEach(k=>save('sx_'+k,d[k]));renderAll();toast('Backup restaurado');if(ex.length)setTimeout(()=>location.reload(),900)}catch(err){toast('Arquivo de backup inválido')}e.target.value=''};
 
 /* ---------- gaveta de ideias ---------- */
 let drawer=[];
@@ -1383,6 +1383,14 @@ function renderProf(){const k=ym(cur),own=!!months[k];$('prof').innerHTML=prof?`
  if(prof&&prof.nicho.length===1)$('fn').value=prof.nicho[0]}
 function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPerfil();renderPrompts();renderPlan()}
 syncProf();renderAll();if(!Object.keys(months).length)openOn(ym(today));else if(!months[ym(today)])openOn(ym(today));
+/* lembrete de backup: os dados ficam só neste navegador */
+(function(){try{const d=load('sx_lastbk'),tem=(posts&&posts.length)||Object.keys(months||{}).length;
+ if(!tem||(d&&Date.now()-d<14*864e5)||sessionStorage.getItem('sx_bkhide'))return;
+ const b=document.createElement('div');b.className='bkbar';b.setAttribute('role','status');
+ b.innerHTML='<span>💾 Seu calendário fica salvo só neste navegador. Baixe um backup de vez em quando para não perder nada.</span><button class="btn pri" id="bkNow">Baixar backup</button><button class="btn" id="bkLater">Depois</button>';
+ document.body.appendChild(b);
+ $('bkNow').onclick=()=>{$('bkOut').click();b.remove();toast('Backup baixado')};
+ $('bkLater').onclick=()=>{try{sessionStorage.setItem('sx_bkhide','1')}catch(e){}b.remove()};}catch(e){}})();
 }
 </script>
 <style>
@@ -1500,6 +1508,11 @@ nav.tabs button[aria-selected=true]::before{content:"";position:absolute;left:-1
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.view.on>.wrap,.pfhero .blob{animation:none!important}}
 @media(max-width:700px){.calhead.vhero{padding:26px 20px 20px}}
+.bkbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 28px);padding:12px 14px 12px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(255,250,244,.96),rgba(255,236,220,.96));color:#2b160a;box-shadow:0 18px 50px -18px rgba(90,40,10,.55);border:1px solid rgba(200,96,28,.25);font-size:14px;animation:bkin .4s ease}
+.bkbar span{flex:1 1 260px}
+:root[data-theme=dark] .bkbar{background:linear-gradient(135deg,rgba(40,24,16,.97),rgba(60,30,16,.97));color:#f7eada;border-color:rgba(246,168,90,.3)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bkbar{background:linear-gradient(135deg,rgba(40,24,16,.97),rgba(60,30,16,.97));color:#f7eada;border-color:rgba(246,168,90,.3)}}
+@keyframes bkin{from{opacity:0;transform:translate(-50%,12px)}}
 </style>
 </body>
 </html>
