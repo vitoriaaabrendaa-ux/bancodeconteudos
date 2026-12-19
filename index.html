@@ -386,6 +386,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 
   <h3 class="subh" style="margin-top:40px">Raio-x: o que já funciona nos nossos perfis</h3>
   <p class="sec-p">Padrões tirados dos posts de referência. Use como régua para os seus.</p>
+  <div class="pfrnav"><button type="button" data-rs="-1" aria-label="Anterior">‹</button><button type="button" data-rs="1" aria-label="Próximo">›</button></div>
   <div class="pfraio" id="pfRaio"></div>
 
   <h3 class="subh" style="margin-top:40px">A anatomia de uma bio</h3>
@@ -446,7 +447,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .pft .at.vazio{color:var(--mute);font-weight:500}
 .pft p{margin:0;font-size:13px;color:var(--mute)}
 .pft .row{display:flex;gap:8px;flex-wrap:wrap}.pft .btn{padding:8px 14px;min-height:38px;font-size:13px}
-.pfraio{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pfraio{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;scrollbar-width:thin;scrollbar-color:var(--ocre) transparent}.pfraio::-webkit-scrollbar{height:8px}.pfraio::-webkit-scrollbar-thumb{background:var(--ocre);border-radius:8px}.pfraio>.pfr{flex:0 0 min(560px,88%);scroll-snap-align:start}.pfr ul{max-height:260px;overflow-y:auto;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.pfrnav{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 10px}.pfrnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}.pfrnav button:hover{border-color:var(--ocre)}
 .pfr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
 @media(max-width:560px){.pfr{grid-template-columns:1fr}}
 .pfr .mk{max-width:150px}
@@ -1188,6 +1189,7 @@ const RAIO=[
   ['Som em alta:','música do momento no reels nativo ajuda a entregar.'],
   ['Para fortalecer:','deixar claro na bio que exames e disposição são o foco e fixar um post de "como funciona a consulta".']]}];
 function renderRaio(){$('pfRaio').innerHTML=RAIO.map((r,i)=>`<article class="pfr"><div class="mk" aria-hidden="true">${r.m(i*7+5)}</div><div><span class="who">${esc(r.w)}${team[r.w]&&team[r.w].h?' · @'+esc(team[r.w].h):''}</span><h4>O que funciona</h4><ul>${r.l.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul></div></article>`).join('')+(Object.entries(team).some(([n,t])=>!t.h)?`<article class="pfr" style="grid-template-columns:1fr"><div><h4>Sabrina e Bruna</h4><p class="sec-p" style="margin:4px 0 0">Adicione o @ delas em "Perfis da equipe" e cole os posts de referência em Modelos nativos (escolhendo o nome dela). Assim o raio-x da equipe fica completo.</p></div></article>`:'')}
+document.querySelector('.pfrnav').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const r=$('pfRaio');r.scrollBy({left:+b.dataset.rs*(r.firstElementChild?r.firstElementChild.offsetWidth+16:400),behavior:'smooth'})});
 const CHK=[['Foto de rosto','sorrindo, fundo limpo e boa luz'],['Nome pesquisável','com a palavra do seu nicho no campo "Nome"'],['Categoria visível','"Nutricionista" aparecendo no perfil'],['Bio com as 4 linhas','quem, transformação, prova e próximo passo'],['Link funcionando','agenda, WhatsApp ou página de links'],['3 fixados','quem sou eu, a prova e como funciona'],['Destaques','Sobre mim, Consulta, Resultados, Dúvidas e 1 do nicho'],['Capas dos destaques','no mesmo estilo e cor'],['Capas do feed com padrão','mesma fonte, cor de tarja e @ no rodapé'],['CTA em todo post','direct, link da bio ou palavrinha']];
 let chk=load('sx_perfilchk')||{};
 function renderChk(){$('pfChk').innerHTML=CHK.map(([a,b],i)=>`<label class="${chk[i]?'ok':''}"><input type="checkbox" data-ck="${i}" ${chk[i]?'checked':''}><span><b>${esc(a)}</b><small>${esc(b)}</small></span></label>`).join('')}
