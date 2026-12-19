@@ -48,6 +48,7 @@ body.dragging,body.dragging *{user-select:none;cursor:grabbing!important}
     <p class="ngroup">Criar</p>
     <button role="tab" data-v="ideias" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Banco de ideias</span></button>
     <button role="tab" data-v="cont" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Banco de conteúdos</span></button>
+    <button role="tab" data-v="prompts" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/><path d="M18 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><span>Prompts para IA</span></button>
     <p class="ngroup">Referências</p>
     <button role="tab" data-v="capas" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/></svg><span>Capas que funcionam</span></button>
     <button role="tab" data-v="nativos" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Modelos nativos</span></button>
@@ -376,9 +377,36 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
     </div>
   </div>
 </div></section>
+<section class="view band" id="v-prompts"><div class="wrap">
+  <header class="pfhero prhero">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="pfhero-in">
+      <span class="eyebrow">Copie · cole na IA · receba ideias</span>
+      <h2>Prompts para IA</h2>
+      <p>Prompts prontos para colar no Claude, no ChatGPT ou no Gemini. Preencha seus dados uma vez e todos os prompts já saem com o seu nicho, o seu público e o seu tom.</p>
+    </div>
+  </header>
+  <div class="prvars panel">
+    <div><label for="qNicho">Nicho</label><input id="qNicho" placeholder="ex.: emagrecimento"></div>
+    <div><label for="qPub">Para quem</label><input id="qPub" placeholder="ex.: mulheres de 30 a 45 que vivem cansadas"></div>
+    <div><label for="qDif">Seu diferencial</label><input id="qDif" placeholder="ex.: olho os exames a fundo"></div>
+    <div><label for="qTom">Seu tom</label><select id="qTom"><option>leve, próximo e com humor</option><option>acolhedor e empático</option><option>técnico, mas fácil de entender</option><option>direto e provocador</option></select></div>
+    <div><label for="qTema">Tema (opcional)</label><input id="qTema" placeholder="ex.: ferritina baixa"></div>
+  </div>
+  <div class="cvf" id="prF"></div>
+  <div class="prgrid" id="prG"></div>
+</div></section>
 <section class="view band" id="v-perfil"><div class="wrap">
-  <h2 class="sec-h">Perfil que converte</h2>
-  <p class="sec-p">Quem cai no seu perfil decide em poucos segundos se fica. A bio, os 3 fixados e os destaques precisam responder quatro perguntas: quem é você, o que você faz, por que você e o que a pessoa faz agora.</p>
+  <header class="pfhero">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="pfhero-in">
+      <span class="eyebrow">Bio · fixados · destaques</span>
+      <h2>Perfil que converte</h2>
+      <p>Quem cai no seu perfil decide em poucos segundos se fica. Tudo aqui responde as 4 perguntas que a pessoa faz sem perceber:</p>
+      <div class="qs"><span>🫶 Quem é você?</span><span>🩺 O que você faz?</span><span>✨ Por que você?</span><span>👇 O que eu faço agora?</span></div>
+      <nav class="pfjump"><a href="#pfTeam">Equipe</a><a href="#pfRaio">Raio-x</a><a href="#bNome">Gerar bio</a><a href="#bFix">Fixados</a><a href="#exG">Exemplos</a><a href="#pfChk">Checklist</a></nav>
+    </div>
+  </header>
 
   <h3 class="subh">Perfis da equipe</h3>
   <p class="sec-p">Toque no @ para abrir o perfil. Em "Ver referências" aparecem os posts dela em Modelos nativos.</p>
@@ -436,6 +464,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 
   <h3 class="subh" style="margin-top:40px">Checklist do perfil</h3>
   <p class="sec-p">Marque o que você já tem. Fica salvo neste navegador.</p>
+  <div class="pfprog" id="pfProg"></div>
   <div class="pfchk" id="pfChk"></div>
 </div></section>
 <style>
@@ -492,6 +521,106 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .pfchk input{width:20px;height:20px;accent-color:var(--ocre);flex:none;margin-top:1px}.pfchk b{display:block}.pfchk small{color:var(--mute)}
 .pfchk label.ok{opacity:.6}.pfchk label.ok b{text-decoration:line-through}
 .tarja{display:inline-block;padding:.5cqw 2.4cqw;line-height:1.15}
+
+.pfhero.prhero{background:linear-gradient(125deg,#1f1430 0%,#5b2a5e 35%,#c8601c 75%,#f6c08a 100%)}
+#v-prompts .prvars{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0;border-radius:24px;position:relative;overflow:hidden;box-shadow:0 24px 50px -36px rgba(59,35,20,.5)}
+#v-prompts .prvars::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#8e6bc9,#d46a86,#f6a56b)}
+#v-prompts .prvars label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+#v-prompts .prvars input,#v-prompts .prvars select{width:100%}
+#v-prompts .cvf button[aria-pressed=true]{background:linear-gradient(135deg,#8e6bc9,#d46a86);color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(142,107,201,.8)}
+.prgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:8px}
+@media(max-width:420px){.prgrid{grid-template-columns:1fr}}
+.prc{position:relative;overflow:hidden;border-radius:24px;padding:18px;display:grid;gap:10px;align-content:start;border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--pc) 70%,transparent),color-mix(in srgb,var(--line) 70%,transparent) 50%) border-box;box-shadow:0 20px 44px -34px rgba(59,35,20,.55);transition:transform .25s,box-shadow .25s}
+.prc:hover{transform:translateY(-4px);box-shadow:0 28px 54px -30px color-mix(in srgb,var(--pc) 70%,transparent)}
+.prc::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pc) 28%,transparent),transparent 70%);pointer-events:none}
+.prc .cat{justify-self:start;font-size:12px;font-weight:700;color:#fff;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 55%,#000))}
+.prc h4{margin:0;font-size:17px;line-height:1.3}
+.prc .uso{margin:0;font-size:13.5px;color:var(--mute)}
+.prc pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.5;background:color-mix(in srgb,var(--soft) 70%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px;max-height:190px;overflow:auto}
+.prc pre mark{background:color-mix(in srgb,var(--pc) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.prc .row{display:flex;gap:8px;flex-wrap:wrap}.prc .btn{padding:8px 14px;min-height:38px;font-size:13px}
+#v-prompts .subh{display:flex;align-items:center;gap:12px}
+
+/* ---- visual vivo da aba Perfil ---- */
+#v-perfil{--g1:#f6a56b;--g2:#c8601c;--g3:#7a2e12;--glow:color-mix(in srgb,var(--ocre) 22%,transparent);position:relative}
+#v-perfil::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 40% at 90% 18%,color-mix(in srgb,#f6a56b 16%,transparent),transparent 70%),radial-gradient(50% 35% at 0% 55%,color-mix(in srgb,#d46a86 10%,transparent),transparent 70%),radial-gradient(50% 30% at 100% 85%,color-mix(in srgb,#3f7a5c 10%,transparent),transparent 70%)}
+#v-perfil .wrap{position:relative;z-index:1}
+.pfhero{position:relative;overflow:hidden;border-radius:32px;padding:44px 40px 30px;margin-bottom:12px;color:#fff;background:linear-gradient(125deg,#2a1208 0%,#6b2a10 38%,#c8601c 72%,#f0a360 100%);box-shadow:0 30px 60px -30px rgba(122,46,18,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.pfhero .blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.75;animation:pfFloat 14s ease-in-out infinite}
+.pfhero .b1{width:340px;height:340px;right:-80px;top:-120px;background:#ffd08a}
+.pfhero .b2{width:260px;height:260px;left:30%;bottom:-160px;background:#d46a86;animation-delay:-5s;opacity:.55}
+.pfhero .b3{width:200px;height:200px;left:-60px;top:-60px;background:#8e6bc9;animation-delay:-9s;opacity:.4}
+@keyframes pfFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,20px) scale(1.12)}}
+.pfhero-in{position:relative;max-width:760px}
+.pfhero .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.pfhero h2{margin:14px 0 8px;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#ffe2c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pfhero p{margin:0;font-size:17px;color:rgba(255,255,255,.86);max-width:620px}
+.pfhero .qs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pfhero .qs span{padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);font-weight:600;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .25s,background .25s}
+.pfhero .qs span:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.pfjump{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18)}
+.pfjump a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(0,0,0,.18);transition:background .2s}
+.pfjump a:hover{background:rgba(255,255,255,.25)}
+#v-perfil .subh{display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em}
+#v-perfil .subh::before{content:"";width:12px;height:12px;border-radius:4px;flex:none;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 0 0 5px var(--glow);transform:rotate(45deg)}
+#v-perfil .pft,#v-perfil .pfr,#v-perfil .pfx,#v-perfil .pfe,#v-perfil .pfanat,#v-perfil .adapt>.panel{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+#v-perfil .in{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){#v-perfil *{animation:none!important;transition:none!important}#v-perfil .pft,#v-perfil .pfr,#v-perfil .pfx,#v-perfil .pfe,#v-perfil .pfanat,#v-perfil .adapt>.panel{opacity:1;transform:none}}
+.pfteam{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.pft{position:relative;overflow:hidden;padding:0 16px 16px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,transparent),var(--card));box-shadow:0 18px 40px -28px rgba(59,35,20,.5)}
+.pft:hover{transform:translateY(-4px)!important;box-shadow:0 26px 50px -26px rgba(122,46,18,.55)}
+.pft .band{height:74px;margin:0 -16px;background:var(--tg);position:relative}
+.pft .band::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 80% 20%,rgba(255,255,255,.35),transparent 70%)}
+.pft .hd{margin-top:-30px;position:relative;align-items:flex-end}.pft .hd>div:last-child{padding-top:36px;min-width:0}.pft a.at{overflow-wrap:anywhere}
+.pft .av{width:64px;height:64px;font-size:24px;background:var(--tg);border:4px solid var(--card);box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+.pft .hd b{font-size:18px}
+.pft .btn{background:color-mix(in srgb,var(--soft) 70%,transparent);border:1px solid var(--line)}
+.pft .btn:hover{background:var(--tg);color:#fff;border-color:transparent}
+.pfrnav button{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;box-shadow:0 8px 20px -8px rgba(200,96,28,.7);transition:transform .2s}
+.pfrnav button:hover{transform:scale(1.08)}
+.pfr{border:1.5px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--g1) 70%,transparent),color-mix(in srgb,var(--line) 60%,transparent) 45%,color-mix(in srgb,#3f7a5c 50%,transparent)) border-box;box-shadow:0 24px 50px -34px rgba(59,35,20,.55);border-radius:24px}
+.pfr .mk{border-radius:16px;box-shadow:0 18px 30px -14px rgba(0,0,0,.45);transform:rotate(-2deg);transition:transform .35s}
+.pfr:hover .mk{transform:rotate(0) scale(1.03)}
+.pfr .who{display:inline-block;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--ocre) 14%,transparent)}
+.pfr li::marker{color:var(--ocre)}
+.pfanat{padding:24px;border-radius:28px;background:linear-gradient(135deg,color-mix(in srgb,var(--soft) 80%,transparent),color-mix(in srgb,var(--card) 60%,transparent));border:1px solid var(--line)}
+.pfphone{position:relative;border:8px solid #1b120c;border-radius:38px;box-shadow:0 40px 70px -30px rgba(122,46,18,.6),0 0 0 1px rgba(0,0,0,.08)}
+.pfphone::before{content:"";position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:90px;height:16px;background:#1b120c;border-radius:0 0 12px 12px}
+.pfsteps{list-style:none;padding:0;counter-reset:st}
+.pfsteps li{counter-increment:st;position:relative;padding:14px 16px 14px 62px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .25s,box-shadow .25s}
+.pfsteps li:hover{transform:translateX(4px);box-shadow:0 14px 30px -20px rgba(122,46,18,.5)}
+.pfsteps li::before{content:counter(st);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 14px -6px rgba(200,96,28,.8)}
+#v-perfil .adapt>.panel{border-radius:26px;box-shadow:0 24px 50px -36px rgba(59,35,20,.5);position:relative;overflow:hidden}
+#v-perfil .adapt>.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--g1),var(--g2),#d46a86)}
+#v-perfil .adapt input,#v-perfil .adapt select{transition:border-color .2s,box-shadow .2s}
+.pfname{background:linear-gradient(135deg,color-mix(in srgb,var(--ocre) 16%,transparent),color-mix(in srgb,#d46a86 10%,transparent));border:1px solid color-mix(in srgb,var(--ocre) 25%,transparent)}
+.pfbio{position:relative;overflow:hidden;background:var(--card);transition:transform .25s,box-shadow .25s}
+.pfbio::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--g1),var(--g2))}
+.pfbio:nth-child(2)::before{background:linear-gradient(180deg,#9fd3b4,#3f7a5c)}
+.pfbio:nth-child(3)::before{background:linear-gradient(180deg,#d7c2f0,#8e6bc9)}
+.pfbio:nth-child(4)::before{background:linear-gradient(180deg,#f5b8c4,#d46a86)}
+.pfbio:hover{transform:translateY(-2px);box-shadow:0 16px 30px -22px rgba(59,35,20,.6)}
+.pfx{position:relative;overflow:hidden;border-radius:26px;border:1px solid var(--line);background:radial-gradient(120% 60% at 100% 0%,color-mix(in srgb,var(--fc,#f6a56b) 22%,transparent),transparent 60%),var(--card);box-shadow:0 24px 50px -34px rgba(59,35,20,.55)}
+.pfx:nth-child(2){--fc:#3f7a5c}.pfx:nth-child(3){--fc:#8e6bc9}
+.pfx:hover{transform:translateY(-4px)!important;box-shadow:0 30px 60px -30px rgba(122,46,18,.55)}
+.pfx .mk{border-radius:14px;box-shadow:0 16px 28px -14px rgba(0,0,0,.5)}
+.pfx .n{display:inline-block;padding:4px 10px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--fc,#f6a56b),color-mix(in srgb,var(--fc,#c8601c) 60%,#000))}
+.pfx details pre{background:color-mix(in srgb,var(--soft) 80%,transparent)}
+#v-perfil .cvf button{transition:all .2s}
+#v-perfil .cvf button[aria-pressed=true]{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent;box-shadow:0 8px 18px -8px rgba(200,96,28,.8)}
+.pfe{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,color-mix(in srgb,var(--ocre) 9%,var(--card)),var(--card) 38%);box-shadow:0 20px 44px -34px rgba(59,35,20,.55)}
+.pfe:hover{transform:translateY(-4px)!important;box-shadow:0 28px 54px -30px rgba(122,46,18,.5)}
+.pfe .tg span.ins{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff}
+.pfe pre{background:var(--card)}
+.pfprog{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:14px 18px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.pfprog .bar{flex:1;height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.pfprog .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f6a56b,#c8601c,#d46a86);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.pfprog b{font-size:18px}.pfprog span{color:var(--mute);font-size:14px}
+.pfchk label{transition:transform .2s,border-color .2s,background .2s}
+.pfchk label:hover{transform:translateY(-2px);border-color:var(--ocre)}
+.pfchk label.ok{opacity:1;background:linear-gradient(135deg,color-mix(in srgb,#3f7a5c 14%,var(--card)),var(--card));border-color:color-mix(in srgb,#3f7a5c 40%,transparent)}
+.pfchk label.ok b{color:var(--mute)}
+@media(max-width:700px){.pfhero{padding:30px 22px 22px;border-radius:24px}.pfanat{padding:14px}}
 </style>
 
 </main>
@@ -1164,14 +1293,15 @@ function renderEx(){const tags=['Todos','Estilo da equipe',...[...new Set(EXB.ma
  $('exF').innerHTML=tags.map(t=>`<button data-ew="${esc(t)}" aria-pressed="${t===exW}">${esc(t)}</button>`).join('');
  const l=EXB.map((x,i)=>({...x,i})).filter(x=>exW==='Todos'||(exW==='Estilo da equipe'?x.ins:PRE[x.n].c===exW));
  $('exG').innerHTML=l.map(x=>`<article class="pfe"><div class="tg"><span>${esc(PRE[x.n].c)}</span>${x.ins?`<span class="ins">${esc(x.ins)}</span>`:''}</div><div class="nm">${esc(x.nome)}</div><pre>${esc(x.bio)}</pre><div class="lab">Fixados</div><ul>${x.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="lab">Destaques</div><p style="margin:0;font-size:14px">${x.dest.map(esc).join(' · ')}</p><div class="row"><button class="btn" data-ec="${x.i}">Copiar bio</button><button class="btn pri" data-eu="${x.i}">Usar este</button></div></article>`).join('')}
-$('exF').addEventListener('click',e=>{const b=e.target.closest('[data-ew]');if(b){exW=b.dataset.ew;renderEx()}});
+$('exF').addEventListener('click',e=>{const b=e.target.closest('[data-ew]');if(b){exW=b.dataset.ew;renderEx();pfReveal()}});
 $('exG').addEventListener('click',e=>{const c=e.target.closest('[data-ec]'),u=e.target.closest('[data-eu]');if(c)copyTxt(EXB[+c.dataset.ec].bio);
  if(u){const x=EXB[+u.dataset.eu],p=PRE[x.n];fillBio(Object.assign({bPub:p.pub,bTrans:p.trans,bSem:p.sem,bDif:p.dif,bProva:p.prova},x.f));$('bNome').scrollIntoView({behavior:'smooth',block:'center'});toast('Formulário preenchido com o exemplo')}});
 
 /* equipe e raio-x */
-function renderTeam(){$('pfTeam').innerHTML=Object.entries(team).map(([n,t])=>`<div class="pft"><div class="hd"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b>${t.h?`<a class="at" href="https://www.instagram.com/${esc(t.h)}/" target="_blank" rel="noopener">@${esc(t.h)}</a>`:'<span class="at vazio">sem @ ainda</span>'}</div></div>${t.d?`<p>${esc(t.d)}</p>`:'<p>Adicione o @ para deixar o perfil dela aqui.</p>'}<div class="row"><button class="btn" data-te="${esc(n)}">${t.h?'Editar @':'Adicionar @'}</button><button class="btn" data-tr="${esc(n)}">Ver referências · ${natRef.filter(x=>x.w===n).length}</button></div></div>`).join('')}
+const TG={'Vitória':'linear-gradient(135deg,#f6a56b,#c8601c 55%,#7a2e12)','Gabi':'linear-gradient(135deg,#9fd3b4,#3f7a5c 60%,#1f4a36)','Sabrina':'linear-gradient(135deg,#f5b8c4,#d46a86 55%,#8a2f4a)','Bruna':'linear-gradient(135deg,#d7c2f0,#8e6bc9 55%,#4b2e7a)'};
+function renderTeam(){$('pfTeam').innerHTML=Object.entries(team).map(([n,t])=>`<div class="pft" style="--tg:${TG[n]||TG['Vitória']}"><div class="band"></div><div class="hd"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b>${t.h?`<a class="at" href="https://www.instagram.com/${esc(t.h)}/" target="_blank" rel="noopener">@${esc(t.h)}</a>`:'<span class="at vazio">sem @ ainda</span>'}</div></div>${t.d?`<p>${esc(t.d)}</p>`:'<p>Adicione o @ para deixar o perfil dela aqui.</p>'}<div class="row"><button class="btn" data-te="${esc(n)}">${t.h?'Editar @':'Adicionar @'}</button><button class="btn" data-tr="${esc(n)}">Ver referências · ${natRef.filter(x=>x.w===n).length}</button></div></div>`).join('')}
 $('pfTeam').addEventListener('click',e=>{const ed=e.target.closest('[data-te]'),r=e.target.closest('[data-tr]');
- if(ed){const n=ed.dataset.te,h=prompt('@ do Instagram da '+n+':',team[n].h||'');if(h===null)return;team[n]={...team[n],h:h.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?].*$/,'')};save('sx_team',team);renderTeam()}
+ if(ed){const n=ed.dataset.te,h=prompt('@ do Instagram da '+n+':',team[n].h||'');if(h===null)return;team[n]={...team[n],h:h.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?].*$/,'')};save('sx_team',team);renderTeam();pfReveal()}
  if(r){natW=r.dataset.tr;show('nativos');renderNatRef();setTimeout(()=>$('nrf').scrollIntoView({behavior:'smooth',block:'start'}),60)}});
 const RAIO=[
  {w:'Gabi',m:k=>capaG(k,'Eu perdi 25 kg','mas o meu processo mudou mais do que o meu corpo','@gabrielalimanutri_','#3f7a5c',11),l:[
@@ -1192,18 +1322,58 @@ function renderRaio(){$('pfRaio').innerHTML=RAIO.map((r,i)=>`<article class="pfr
 document.querySelector('.pfrnav').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const r=$('pfRaio');r.scrollBy({left:+b.dataset.rs*(r.firstElementChild?r.firstElementChild.offsetWidth+16:400),behavior:'smooth'})});
 const CHK=[['Foto de rosto','sorrindo, fundo limpo e boa luz'],['Nome pesquisável','com a palavra do seu nicho no campo "Nome"'],['Categoria visível','"Nutricionista" aparecendo no perfil'],['Bio com as 4 linhas','quem, transformação, prova e próximo passo'],['Link funcionando','agenda, WhatsApp ou página de links'],['3 fixados','quem sou eu, a prova e como funciona'],['Destaques','Sobre mim, Consulta, Resultados, Dúvidas e 1 do nicho'],['Capas dos destaques','no mesmo estilo e cor'],['Capas do feed com padrão','mesma fonte, cor de tarja e @ no rodapé'],['CTA em todo post','direct, link da bio ou palavrinha']];
 let chk=load('sx_perfilchk')||{};
-function renderChk(){$('pfChk').innerHTML=CHK.map(([a,b],i)=>`<label class="${chk[i]?'ok':''}"><input type="checkbox" data-ck="${i}" ${chk[i]?'checked':''}><span><b>${esc(a)}</b><small>${esc(b)}</small></span></label>`).join('')}
+function renderChk(){const d=CHK.filter((_,i)=>chk[i]).length;$('pfProg').innerHTML=`<div class="bar"><i style="width:${d/CHK.length*100}%"></i></div><b>${d}/${CHK.length}</b><span>${d===CHK.length?'Perfil pronto para converter 🎉':d>=7?'Quase lá!':'itens do perfil prontos'}</span>`;$('pfChk').innerHTML=CHK.map(([a,b],i)=>`<label class="${chk[i]?'ok':''}"><input type="checkbox" data-ck="${i}" ${chk[i]?'checked':''}><span><b>${esc(a)}</b><small>${esc(b)}</small></span></label>`).join('')}
 $('pfChk').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;chk[c.dataset.ck]=c.checked?1:0;save('sx_perfilchk',chk);renderChk()});
-function renderPerfil(){renderTeam();renderRaio();renderBio();renderEx();renderChk()}
+function renderPerfil(){renderTeam();renderRaio();renderBio();renderEx();renderChk();pfReveal()}
+let pfIO=null;function pfReveal(){const els=document.querySelectorAll('#v-perfil .pft,#v-perfil .pfr,#v-perfil .pfx,#v-perfil .pfe,#v-perfil .pfanat,#v-perfil .adapt>.panel');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}pfIO=pfIO||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');pfIO.unobserve(x.target)}}),{threshold:.08});els.forEach((e,i)=>{if(!e.classList.contains('in')){e.style.transitionDelay=(i%4*60)+'ms';pfIO.observe(e)}})}
+document.querySelector('.pfjump').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'})});
+
+
+/* ---------- prompts para IA ---------- */
+const PC={'Ideias':'#c8601c','Formatos':'#3f7a5c','Imagem e capa':'#8e6bc9','Legenda e CTA':'#d46a86','Perfil':'#b07a1f','Referência':'#4f6d8a'};
+const PRM=[
+ ['Ideias','30 pautas do mês','Para encher o calendário de uma vez',`Você é estrategista de conteúdo para nutricionistas no Instagram. Eu sou nutricionista de {nicho}, falo com {pub} e meu diferencial é: {dif}.\n\nCrie 30 ideias de posts para este mês. Para cada uma, traga:\n- o gancho (primeira frase ou título da capa)\n- o formato ideal (reels, carrossel, estático ou stories) e por quê\n- a dor ou o desejo da paciente que ela toca\n- se é para atrair, gerar conexão ou vender\n\nEquilibre: 40% educativo, 30% conexão (bastidor e história), 30% venda. Tom: {tom}. Evite termos técnicos sem explicar e nada de promessa de resultado.`],
+ ['Ideias','Ganchos que param o scroll','Para a capa e os 3 primeiros segundos',`Escreva 20 ganchos para posts de nutricionista sobre {tema}, para {pub}.\n\nUse estes padrões, 2 de cada: contraste ("Você realmente não é... você só..."), história própria ("Eu perdi..."), número ("3 erros que..."), pergunta polêmica, "ninguém te conta", POV, mito ou verdade, curadoria ("o que eu indicaria se fosse sua nutri"), humor ("Dia 01 / Dia 02") e frase que a paciente diz no consultório.\n\nMáximo 12 palavras cada. Tom: {tom}.`],
+ ['Ideias','Série de conteúdo','Uma série fixa deixa o perfil reconhecível',`Crie 5 ideias de séries fixas (quadros que se repetem toda semana) para o perfil de uma nutricionista de {nicho} que fala com {pub}.\n\nPara cada série: nome curto e memorável, formato, frequência, a estrutura de cada episódio e 5 temas para os primeiros episódios. Pelo menos uma série deve mostrar o diferencial: {dif}.`],
+ ['Ideias','Datas e assuntos do mês','Aproveitar o que todo mundo já está falando',`Liste as datas comemorativas, eventos e assuntos que costumam bombar neste mês e que combinam com nutrição de {nicho}.\n\nPara cada um, sugira 2 posts para {pub}: um leve (humor ou identificação) e um que leva para a consulta. Tom: {tom}.`],
+ ['Ideias','Dúvidas reais das pacientes','Conteúdo que nasce do consultório',`Liste as 25 dúvidas mais comuns que {pub} tem sobre {tema}, escritas do jeito que a paciente pergunta (linguagem do dia a dia, sem termo técnico).\n\nDepois agrupe em 5 temas e diga qual formato de post responde melhor cada grupo.`],
+ ['Formatos','Roteiro de carrossel slide a slide','Do gancho ao CTA, com o texto pronto',`Crie um carrossel de 7 slides sobre "{tema}" para {pub}, de uma nutricionista de {nicho}.\n\nSlide 1: capa com título de no máximo 8 palavras e uma frase de apoio para a tarja.\nSlides 2 a 6: uma ideia por slide, até 25 palavras cada.\nSlide 7: fechamento com CTA para comentar uma palavra-chave.\n\nInclua o diferencial: {dif}. Tom: {tom}. Depois do roteiro, sugira a foto ideal para a capa.`],
+ ['Formatos','Roteiro de reels falado','Tópicos para gravar sem decorar',`Escreva um roteiro de reels de 30 a 45 segundos sobre "{tema}" para {pub}.\n\nTraga:\n- gancho falado nos primeiros 3 segundos + texto na tela\n- 3 a 4 tópicos para eu falar (não um texto para decorar)\n- 3 takes de apoio para gravar (b-roll do dia a dia)\n- CTA final\n- legenda curta e 3 sugestões de texto para a capa\n\nTom: {tom}.`],
+ ['Formatos','Reels nativo com prova','No estilo frase + print de exame',`Quero um reels nativo (feito com as fontes do próprio Instagram) sobre {tema}, no formato: vídeo meu na rotina + uma frase que eu ouço das pessoas em fonte serifada + o print de um dado real (exame, medida, antes e depois de comportamento) como figurinha.\n\nSugira 10 combinações de frase + dado + cena de vídeo para {pub}. Para cada uma, escreva também uma legenda curta e leve com emoji. Tom: {tom}.`],
+ ['Formatos','Meme "De: / Para:"','Humor que gera identificação e compartilhamento',`Crie 10 ideias de meme no formato "De: / Para:" (foto antiga à esquerda e foto de hoje à direita) para uma nutricionista de {nicho}.\n\nCada ideia com: o texto do "De:" e do "Para:" (brincando com frases que todo mundo conhece), a foto de cada lado e uma legenda curta. Precisa ter a ver com o dia a dia de {pub}.`],
+ ['Formatos','Sequência de stories que vende','5 a 7 telas, da conversa à consulta',`Monte uma sequência de 7 stories para aquecer a agenda de uma nutricionista de {nicho}, falando com {pub}.\n\nTela a tela: o que aparece (selfie, vídeo, print, figurinha), o texto exato e a figurinha (enquete, caixinha, quiz, link). Comece com uma enquete sobre a dor, passe por um caso real sem expor ninguém e termine com o convite para a consulta. Diferencial a destacar: {dif}.`],
+ ['Imagem e capa','Ideias de capa para o feed','Composição, foto e texto de cada capa',`Sugira 10 capas de carrossel para o tema "{tema}", para uma nutricionista de {nicho}.\n\nPara cada capa, descreva:\n- a foto (onde estou, roupa, expressão, enquadramento, luz)\n- o título (até 8 palavras) e qual palavra fica em destaque\n- a frase da tarja colorida\n- a posição do texto e do @\n\nO perfil precisa parecer de gente, não de marca: fotos reais, luz natural, cores quentes.`],
+ ['Imagem e capa','Prompt para gerar imagem','Para Canva IA, Midjourney, DALL·E ou Gemini',`Escreva 5 prompts em português e em inglês para uma ferramenta de IA gerar imagens de fundo para posts de nutricionista sobre "{tema}".\n\nRegras: fotografia realista, luz natural de janela, cores quentes (bege, terracota, verde oliva), comida de verdade, sem texto na imagem, espaço vazio no terço de baixo para eu escrever o título, formato vertical 4:5. Nada de corpo de paciente nem antes e depois de corpo.`],
+ ['Imagem e capa','Lista de fotos para um dia de gravação','Produzir o mês inteiro em uma tarde',`Monte uma lista de fotos e vídeos para eu fazer em uma única tarde e usar o mês todo como nutricionista de {nicho}.\n\nSepare por cenário (consultório, cozinha, mercado, rua, treino), com 4 a 6 cliques em cada: o enquadramento, a ação e para qual tipo de post serve (capa, b-roll de reels, stories, fixado). Inclua 3 looks diferentes para o feed não ficar repetido.`],
+ ['Imagem e capa','Identidade visual do feed','Para todas as capas terem a mesma cara',`Proponha uma identidade visual para o Instagram de uma nutricionista de {nicho} com tom {tom}.\n\nTraga: paleta com 4 cores em hex (fundo, texto, destaque e tarja), 2 combinações de fonte (do próprio Instagram e do Canva), o padrão fixo da capa (onde ficam a foto, o título, a tarja e o @) e 3 exemplos de capa descritos com esse padrão.`],
+ ['Legenda e CTA','Legenda que conecta e vende','Da dor ao convite',`Escreva 3 versões de legenda para um post sobre "{tema}" para {pub}.\n\nEstrutura: começa na dor ou numa cena do dia a dia; mostra que não é culpa da pessoa; apresenta o meu jeito de atender ({dif}); fecha com um CTA (direct, link da bio ou palavra-chave).\n\nUma versão curta (até 3 linhas), uma média e uma longa com história. Tom: {tom}. Sem promessa de resultado.`],
+ ['Legenda e CTA','20 CTAs que geram comentário','Fechamentos que puxam conversa',`Crie 20 chamadas para ação para o fim de posts de uma nutricionista de {nicho}: 5 para comentar uma palavra-chave, 5 para salvar, 5 para compartilhar e 5 para agendar consulta. Precisam soar naturais, no tom {tom}, falando com {pub}.`],
+ ['Perfil','Bio do Instagram','4 linhas, até 150 caracteres',`Crie 5 opções de bio para o Instagram de uma nutricionista de {nicho} que atende {pub}. Diferencial: {dif}.\n\nCada bio com no máximo 150 caracteres (conte os caracteres e mostre o total), em 4 linhas: quem é e para quem, a transformação, o diferencial ou uma prova, e o próximo passo. Sugira também o texto do campo "Nome" com a palavra que a paciente pesquisa. Tom: {tom}.`],
+ ['Perfil','Os 3 posts fixados','Quem sou eu, a prova e como funciona',`Crie o roteiro dos 3 posts fixados do perfil de uma nutricionista de {nicho} que fala com {pub}:\n1. "Quem sou eu" (história, formação, no que acredito, vida fora do consultório)\n2. "A prova" (uma transformação real, sem expor ninguém)\n3. "Como funciona" (o passo a passo do acompanhamento e como agendar)\n\nPara cada um: título da capa, texto de cada slide e legenda completa. Diferencial: {dif}. Tom: {tom}.`],
+ ['Perfil','Destaques do perfil','Nomes, ordem e o que vai em cada um',`Sugira 6 destaques para o perfil de uma nutricionista de {nicho}, na ordem certa. Para cada um: nome curto (até 10 caracteres), um emoji para a capa e a lista de 5 a 8 stories que devem estar dentro dele.`],
+ ['Referência','Adaptar um post que bombou','Cole o texto de um post de referência',`Vou colar abaixo um post que fez sucesso no Instagram. Analise:\n1. por que ele funciona (gancho, formato, emoção, CTA)\n2. a estrutura dele, passo a passo\n\nDepois reescreva 3 versões originais para o meu perfil: nutricionista de {nicho}, falando com {pub}, diferencial {dif}, tom {tom}. Não copie frases, só a estrutura.\n\nPOST:\n[cole aqui o texto, a legenda ou a descrição dos slides]`],
+ ['Referência','Raio-x de um perfil','Entender o que um perfil faz de bom',`Vou descrever os últimos posts de um perfil de nutricionista que admiro (ganchos, formatos, capas e legendas). Identifique os padrões que se repetem: estilo de capa, tipos de gancho, assuntos, tom e CTA.\n\nDepois me diga 5 padrões que eu posso aplicar no meu perfil de {nicho} sem copiar, com um exemplo de post para cada.\n\nPOSTS:\n[descreva aqui 6 a 12 posts]`]
+];
+const QF=['qNicho','qPub','qDif','qTom','qTema'];
+let qv=load('sx_prompts')||{},prW='Todos';
+function qVals(){const bi=load('sx_bio')||{},pr=(typeof PRE!=='undefined'&&PRE[bi.bNicho])||null;const g=k=>($(k).value||'').trim();
+ return{nicho:g('qNicho')||(pr?pr.c.toLowerCase():(prof&&prof.nicho?prof.nicho.map(n=>NICHO[n]).join(', ').toLowerCase():'[seu nicho]')),pub:g('qPub')||bi.bPub||biz.aPub||(pr?pr.pub:'[quem você atende]'),dif:g('qDif')||bi.bDif||biz.aDif||(pr?pr.dif:'[seu diferencial]'),tom:$('qTom').value,tema:g('qTema')||'[tema]'}}
+const fillP=(t,v,mk)=>t.replace(/\{(\w+)\}/g,(m,k)=>v[k]===undefined?m:(mk?'\u0001'+v[k]+'\u0002':v[k]));
+function renderPrompts(){QF.forEach(k=>qv[k]=$(k).value);save('sx_prompts',qv);const v=qVals();
+ $('prF').innerHTML=['Todos',...Object.keys(PC)].map(c=>`<button data-pw="${esc(c)}" aria-pressed="${c===prW}">${esc(c)}${c==='Todos'?' · '+PRM.length:''}</button>`).join('');
+ $('prG').innerHTML=PRM.map((x,i)=>({x,i})).filter(o=>prW==='Todos'||o.x[0]===prW).map(({x,i})=>`<article class="prc" style="--pc:${PC[x[0]]}"><span class="cat">${esc(x[0])}</span><h4>${esc(x[1])}</h4><p class="uso">${esc(x[2])}</p><pre>${esc(fillP(x[3],v,1)).replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>')}</pre><div class="row"><button class="btn pri" data-pc="${i}">Copiar prompt</button><a class="btn" href="https://claude.ai/new?q=${encodeURIComponent(fillP(x[3],v))}" target="_blank" rel="noopener">Abrir no Claude</a></div></article>`).join('')}
+QF.forEach(k=>{if(qv[k])$(k).value=qv[k];$(k).addEventListener('input',renderPrompts)});
+$('prF').addEventListener('click',e=>{const b=e.target.closest('[data-pw]');if(b){prW=b.dataset.pw;renderPrompts()}});
+$('prG').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(b)copyTxt(fillP(PRM[+b.dataset.pc][3],qVals()))});
 
 /* ---------- geral ---------- */
 const navOpen=o=>{document.body.classList.toggle('nav-open',o);$('hamb').setAttribute('aria-expanded',o)};$('hamb').onclick=()=>navOpen(!document.body.classList.contains('nav-open'));$('scrim').onclick=()=>navOpen(false);
 function show(v){navOpen(false);scrollTo(0,0);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();show(a.dataset.go)});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='nativos')renderNatRef()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='prompts')renderPrompts();if(b.dataset.v==='nativos')renderNatRef()});
 function renderProf(){const k=ym(cur),own=!!months[k];$('prof').innerHTML=prof?`<span class="chip">${esc(mLabel(k))}${own?'':' (sem anamnese)'}</span><span class="chip">${prof.nicho.map(n=>esc(NICHO[n])).join(', ')}</span><span class="chip">${prof.freq} por semana</span><button class="btn" id="redo">${own?'Nova anamnese do mês':'Fazer anamnese do mês'}</button>`:'';const r=$('redo');if(r)r.onclick=()=>openOn(ym(cur));
  if(prof&&prof.nicho.length===1)$('fn').value=prof.nicho[0]}
-function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPerfil();renderPlan()}
+function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPerfil();renderPrompts();renderPlan()}
 syncProf();renderAll();if(!Object.keys(months).length)openOn(ym(today));else if(!months[ym(today)])openOn(ym(today));
 }
 </script>

@@ -8,6 +8,7 @@ Ferramenta de ideias de conteúdo para nutricionistas:
 - Banco com mais de 13 mil pautas em 17 nichos (canetinhas, lipedema, SIBO, intestino, intolerâncias, saúde da mulher, hormônios, materno-infantil, exames, anemias, diabetes, pressão alta e mais)
 - Modelos nativos com as fontes do Instagram e referências reais embutidas
 - Banco de conteúdos, capas que funcionam, referências do Instagram e adaptação ao negócio
+- Prompts para IA: 21 prompts prontos (ideias, formatos, imagem e capa, legenda, perfil e referência) que já saem com o seu nicho, público e tom, com botão de copiar e de abrir no Claude
 - Perfil que converte: perfis da equipe, raio-x do que funciona, gerador de bio (até 150 caracteres), os 3 fixados com roteiro e legenda, exemplos por nicho e checklist do perfil
 
 Cada pessoa usa no próprio navegador e pode baixar ou restaurar um backup na seção "Meus meses".
