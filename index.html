@@ -114,8 +114,8 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 </style>
 <main>
 <section class="view on band" id="v-cal"><div class="wrap">
-  <div class="calhead">
-    <div><h1 id="mtitle">Dezembro 2026</h1><p id="msub"></p></div>
+  <div class="calhead pfhero vhero vh-cal"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="pfhero-in"><span class="eyebrow">Seu calendário editorial</span><h1 id="mtitle">Dezembro 2026</h1><p id="msub"></p></div>
     <div class="mnav">
       <button class="btn arrow" id="prev" aria-label="Mês anterior">‹</button>
       <button class="btn" id="hoje">Hoje</button>
@@ -211,7 +211,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 @media print{.top,nav.tabs,#toast,.pnav .mnav,.pbody>.btn,.ov{display:none!important}.view{display:none!important}#v-plano{display:block!important}.pitem{break-inside:avoid}}
 </style>
 <section class="view band" id="v-plano"><div class="wrap">
-  <div class="calhead pnav"><div><h2 class="sec-h" id="ptitle">Plano do mês</h2><p class="sec-p">Tudo o que você precisa produzir neste mês: o que gravar, as imagens necessárias, o modelo para montar e as referências.</p></div>
+  <div class="calhead pnav pfhero vhero vh-plano"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="pfhero-in"><span class="eyebrow">O que produzir no mês</span><h2 class="sec-h" id="ptitle">Plano do mês</h2><p class="sec-p">Tudo o que você precisa produzir neste mês: o que gravar, as imagens necessárias, o modelo para montar e as referências.</p></div>
   <div class="mnav"><button class="btn arrow" id="pprev" aria-label="Mês anterior">‹</button><button class="btn arrow" id="pnext" aria-label="Próximo mês">›</button><button class="btn" id="panam">Anamnese do mês</button><button class="btn" id="pcopy">Copiar plano</button><button class="btn oc" id="pprint">Imprimir</button></div></div>
   <div class="psum" id="psum"></div>
   <div class="stats" id="pcount"></div>
@@ -219,8 +219,10 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <h3 class="subh">Para criar (carrosséis e estáticos)</h3><div class="plist" id="pcri"></div>
 </div></section>
 <section class="view band" id="v-ideias"><div class="wrap">
+  <header class="pfhero vhero vh-ideias"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="pfhero-in"><span class="eyebrow">13 mil pautas · 17 nichos</span>
   <h2 class="sec-h" id="bankTitle">Banco de ideias</h2>
   <p class="sec-p">Pautas para nutricionistas montadas a partir dos formatos que mais performam no Instagram de saúde: mito ou verdade, POV, react, red flags, isso não aquilo, caixinhas, quizzes e casos do consultório. Cada ideia vem com gancho e roteiro-base.</p>
+  </div></header>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar tema...">
     <select id="fn"></select><select id="fo"></select><select id="ff"></select><select id="fe"><option value="">Nativo e design</option><option value="nativo">Só nativos</option><option value="design">Só design (Canva)</option></select>
@@ -240,8 +242,10 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .copy{flex:none;padding:8px 14px;min-height:40px;font-size:13px}
 </style>
 <section class="view band" id="v-cont"><div class="wrap">
+  <header class="pfhero vhero vh-cont"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="pfhero-in"><span class="eyebrow">Ganchos · roteiros · CTAs · legendas</span>
   <h2 class="sec-h">Banco de conteúdos</h2>
   <p class="sec-p">As peças que montam qualquer post: ganchos, estruturas de carrossel, roteiros de reels, CTAs, sequências de stories e legendas. Copie e encaixe no seu calendário.</p>
+  </div></header>
   <div class="ctabs" id="ctabs"></div>
   <div class="rlist" id="rlist"></div>
 </div></section>
@@ -308,8 +312,8 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .emb .lab{font-size:13px;font-weight:700;margin:0 0 8px;padding-right:70px;overflow-wrap:anywhere}
 </style>
 <section class="view band" id="v-capas"><div class="wrap">
-  <div class="cvhero">
-    <div>
+  <div class="cvhero pfhero vhero vh-capas"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <div class="pfhero-in"><span class="eyebrow">Pinterest · estilos que dão clique</span>
       <h2 class="sec-h">Capas que funcionam</h2>
       <p class="sec-p">Capas reais do Pinterest, das suas pastas e separadas por estilo. Toque numa capa para ampliar, abrir o pin original ou levar o estilo para o seu calendário.</p>
 
@@ -339,8 +343,10 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
 .out{white-space:pre-line;background:var(--soft);border-radius:18px;padding:16px;margin-top:14px;font-size:15px}
 </style>
 <section class="view band" id="v-nativos"><div class="wrap">
+  <header class="pfhero vhero vh-nativos"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="pfhero-in"><span class="eyebrow">Fontes do Instagram · cara de gente</span>
   <h2 class="sec-h">Modelos nativos</h2>
   <p class="sec-p">Posts que parecem feitos no próprio Instagram, com as fontes do app. Eles conversam mais e parecem menos propaganda. Monte no editor de stories, salve a imagem sem publicar e use no feed ou no carrossel.</p>
+  </div></header>
   <h3 class="subh">Referências reais</h3>
   <p class="sec-p">Posts nativos de referência para ver capa, fonte e jeito de montar. O que funciona em cada perfil está em <a href="#" data-go="perfil" style="color:var(--acc);font-weight:600">Perfil que converte</a>.</p>
   <form class="addrow" id="nrAdd"><input id="nrUrl" placeholder="https://www.instagram.com/p/... ou /reel/..."><select id="nrw" class="nrsel"></select><button class="btn pri">Adicionar</button></form>
@@ -352,8 +358,10 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <div class="natg" id="natg"></div>
 </div></section>
 <section class="view band" id="v-adapt"><div class="wrap">
+  <header class="pfhero vhero vh-adapt"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="pfhero-in"><span class="eyebrow">Do genérico para o seu</span>
   <h2 class="sec-h">Adaptar ao meu negócio</h2>
   <p class="sec-p">Toda ideia do banco vira conteúdo seu quando passa por quatro filtros. Preencha o que você vende e veja uma ideia genérica se transformar na sua.</p>
+  </div></header>
   <div class="adapt">
     <div class="panel">
       <h3>Seu negócio</h3>
@@ -1432,6 +1440,66 @@ select{-webkit-appearance:none;appearance:none;padding-right:40px!important;back
 .filters select,.filters input,.addrow input,aside input{border-radius:12px!important;min-height:44px;font-size:15px!important}
 select:focus,input:focus{outline:none;border-color:var(--acc)!important;box-shadow:0 0 0 3px var(--accs)}
 @media print{.side,.mbar,.scrim{display:none!important}body{padding-left:0}}
+
+/* ===== visual com profundidade, no site todo ===== */
+body{background:radial-gradient(70% 50% at 100% 0%,color-mix(in srgb,#f6a56b 14%,transparent),transparent 70%),radial-gradient(60% 45% at 0% 100%,color-mix(in srgb,#d46a86 9%,transparent),transparent 70%),radial-gradient(50% 40% at 60% 55%,color-mix(in srgb,#3f7a5c 6%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+.vhero{margin-bottom:22px}
+.vhero>*:not(.blob){position:relative;z-index:1}
+.vhero h1,.vhero .sec-h{margin:12px 0 6px;font-size:clamp(30px,4.4vw,50px);line-height:1.02;letter-spacing:-.03em;background:linear-gradient(180deg,#fff,#ffe2c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vhero .sec-p,.vhero p,.vhero #msub{color:rgba(255,255,255,.86)!important;max-width:640px}
+.vhero .sec-p a{color:#fff!important;text-decoration:underline}
+.vhero .btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:background .2s,transform .2s}
+.vhero .btn:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.vhero .btn.oc,.vhero .btn.pri{background:#fff;color:#7a2e12;border-color:#fff}
+.calhead.vhero{align-items:end;padding:34px 36px 28px}
+.cvhero.vhero{display:block}
+.vh-plano{background:linear-gradient(125deg,#0f2219 0%,#2e5a43 40%,#3f7a5c 65%,#d9b468 100%)}
+.vh-ideias{background:linear-gradient(125deg,#2a1208 0%,#8f2f1c 40%,#d4603a 70%,#f6c08a 100%)}
+.vh-cont{background:linear-gradient(125deg,#141b2e 0%,#2f4a6b 40%,#4f8a7a 72%,#b9e0c4 100%)}
+.vh-capas{background:linear-gradient(125deg,#30101c 0%,#8a2f4a 38%,#d46a86 70%,#f6c08a 100%)}
+.vh-nativos{background:linear-gradient(125deg,#1c1230 0%,#4b2e7a 40%,#8e6bc9 70%,#f5b8c4 100%)}
+.vh-adapt{background:linear-gradient(125deg,#241606 0%,#6e4a12 40%,#b07a1f 70%,#f0d08a 100%)}
+/* sidebar */
+.side{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--soft) 55%,var(--card)));box-shadow:8px 0 40px -30px rgba(59,35,20,.5)}
+.side .mark{background:linear-gradient(135deg,#f6a56b,#c8601c 55%,#7a2e12)!important;box-shadow:0 8px 18px -8px rgba(200,96,28,.8)}
+nav.tabs button{position:relative;transition:background .2s,transform .2s}
+nav.tabs button:hover{transform:translateX(2px)}
+nav.tabs button[aria-selected=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--ocre) 22%,transparent),color-mix(in srgb,var(--ocre) 6%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ocre) 25%,transparent)}
+nav.tabs button[aria-selected=true]::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#f6a56b,#c8601c)}
+.side .prof .btn{background:linear-gradient(135deg,#3b2314,#c8601c)!important}
+.mcardside{background:linear-gradient(135deg,color-mix(in srgb,var(--ocre) 14%,var(--card)),var(--card))!important}
+/* botões e chips */
+.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri,.btn.oc{background:linear-gradient(135deg,#3b2314,#c8601c)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -12px rgba(200,96,28,.9)}
+.cvf button[aria-pressed=true]{background:linear-gradient(135deg,#f6a56b,#c8601c)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(200,96,28,.8)}
+.tchip[aria-pressed=true]{background:linear-gradient(135deg,#f6a56b,#c8601c)!important;border-color:transparent!important}
+/* superfícies em camadas */
+.panel,.pitem,.res,.mcard,aside.drawer,.empty{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 100%,transparent),color-mix(in srgb,var(--soft) 35%,var(--card)));border-color:color-mix(in srgb,var(--line) 80%,transparent);box-shadow:0 22px 46px -36px rgba(59,35,20,.55)}
+.panel{position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#f6a56b,#c8601c,#d46a86);opacity:.85}
+.pitem,.res,.mcard{transition:transform .25s,box-shadow .25s,border-color .25s}
+.pitem:hover,.res:hover,.mcard:hover{transform:translateY(-3px);box-shadow:0 28px 50px -32px rgba(122,46,18,.55);border-color:color-mix(in srgb,var(--ocre) 45%,transparent)}
+.stat{background:linear-gradient(135deg,color-mix(in srgb,var(--ocre) 16%,var(--card)),var(--card));border:1px solid color-mix(in srgb,var(--ocre) 18%,transparent);box-shadow:0 16px 34px -28px rgba(122,46,18,.6)}
+.stat b{background:linear-gradient(135deg,#c8601c,#7a2e12);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=dark] .stat b{background:linear-gradient(135deg,#ffd08a,#f0a360);-webkit-background-clip:text;background-clip:text}
+.day{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--soft) 30%,var(--card)));box-shadow:0 10px 22px -20px rgba(59,35,20,.5)}
+.day.today{border-color:transparent!important;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f6a56b,#c8601c,#d46a86) border-box;box-shadow:0 14px 30px -18px rgba(200,96,28,.7)}
+.pc{box-shadow:0 4px 10px -6px rgba(0,0,0,.25)}
+.ii{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,var(--bg)),var(--bg))}
+.emb{background:linear-gradient(135deg,color-mix(in srgb,var(--ocre) 10%,var(--soft)),var(--soft));box-shadow:0 18px 40px -32px rgba(59,35,20,.55)}
+.natc .mk,.icard .mk{box-shadow:0 22px 40px -22px rgba(59,35,20,.6);transition:transform .35s}
+.natc:hover .mk,.icard:hover .mk{transform:translateY(-4px) rotate(-1deg)}
+.bcol{box-shadow:0 18px 34px -24px rgba(59,35,20,.6)}
+.subh{display:flex;align-items:center;gap:12px}
+.subh::before{content:"";width:11px;height:11px;border-radius:4px;flex:none;background:linear-gradient(135deg,#f6a56b,#c8601c);box-shadow:0 0 0 5px color-mix(in srgb,var(--ocre) 18%,transparent);transform:rotate(45deg)}
+.modal{background:linear-gradient(90deg,#f6a56b,#c8601c,#d46a86) top/100% 5px no-repeat,linear-gradient(180deg,var(--card),color-mix(in srgb,var(--soft) 40%,var(--card)));box-shadow:0 40px 90px -30px rgba(42,18,8,.6)}
+.ov{backdrop-filter:blur(6px)}
+/* entrada suave das abas */
+.view.on>.wrap{animation:vIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on>.wrap,.pfhero .blob{animation:none!important}}
+@media(max-width:700px){.calhead.vhero{padding:26px 20px 20px}}
 </style>
 </body>
 </html>
