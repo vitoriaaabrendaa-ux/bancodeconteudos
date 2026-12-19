@@ -53,6 +53,7 @@ body.dragging,body.dragging *{user-select:none;cursor:grabbing!important}
     <button role="tab" data-v="nativos" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span>Modelos nativos</span></button>
     <button role="tab" data-v="insta" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Em alta no Insta</span></button>
     <p class="ngroup">Negócio</p>
+    <button role="tab" data-v="perfil" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Perfil que converte</span></button>
     <button role="tab" data-v="adapt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Adaptar ao meu negócio</span></button>
   </nav>
   <div class="sfoot">
@@ -341,7 +342,7 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
   <h2 class="sec-h">Modelos nativos</h2>
   <p class="sec-p">Posts que parecem feitos no próprio Instagram, com as fontes do app. Eles conversam mais e parecem menos propaganda. Monte no editor de stories, salve a imagem sem publicar e use no feed ou no carrossel.</p>
   <h3 class="subh">Referências reais</h3>
-  <p class="sec-p">Posts nativos de referência para ver capa, fonte e jeito de montar.</p>
+  <p class="sec-p">Posts nativos de referência para ver capa, fonte e jeito de montar. O que funciona em cada perfil está em <a href="#" data-go="perfil" style="color:var(--acc);font-weight:600">Perfil que converte</a>.</p>
   <form class="addrow" id="nrAdd"><input id="nrUrl" placeholder="https://www.instagram.com/p/... ou /reel/..."><select id="nrw" class="nrsel"></select><button class="btn pri">Adicionar</button></form>
   <div class="cvf" id="nrf"></div>
   <div class="embeds" id="nre"></div>
@@ -383,6 +384,123 @@ aside input{border:1px solid var(--line);background:var(--bg);border-radius:999p
     </div>
   </div>
 </div></section>
+<section class="view band" id="v-perfil"><div class="wrap">
+  <h2 class="sec-h">Perfil que converte</h2>
+  <p class="sec-p">Quem cai no seu perfil decide em poucos segundos se fica. A bio, os 3 fixados e os destaques precisam responder quatro perguntas: quem é você, o que você faz, por que você e o que a pessoa faz agora.</p>
+
+  <h3 class="subh">Perfis da equipe</h3>
+  <p class="sec-p">Toque no @ para abrir o perfil. Em "Ver referências" aparecem os posts dela em Modelos nativos.</p>
+  <div class="pfteam" id="pfTeam"></div>
+
+  <h3 class="subh" style="margin-top:40px">Raio-x: o que já funciona nos nossos perfis</h3>
+  <p class="sec-p">Padrões tirados dos posts de referência. Use como régua para os seus.</p>
+  <div class="pfraio" id="pfRaio"></div>
+
+  <h3 class="subh" style="margin-top:40px">A anatomia de uma bio</h3>
+  <div class="pfanat">
+    <div class="pfphone" id="pfPhone"></div>
+    <ol class="pfsteps">
+      <li><b>Nome pesquisável</b><span>O campo "Nome" aparece na busca do Insta. Coloque a palavra que a paciente digita: "Vitória | Nutri Exames e Energia".</span></li>
+      <li><b>Linha 1: quem você é e para quem</b><span>Nutricionista de quê, para quem. Quem lê tem que pensar "é comigo".</span></li>
+      <li><b>Linha 2: a transformação</b><span>O resultado que a paciente quer, nas palavras dela: "mais energia sem viver de café", não "otimização metabólica".</span></li>
+      <li><b>Linha 3: o diferencial ou a prova</b><span>Sua história, seu método ou um número: "perdi 25 kg", "+300 pacientes", "olho seus exames a fundo".</span></li>
+      <li><b>Linha 4: o próximo passo</b><span>Onde atende e o que fazer: "Online e presencial · Agende sua consulta 👇". O link vem logo embaixo.</span></li>
+    </ol>
+  </div>
+
+  <h3 class="subh" style="margin-top:40px">Monte a sua bio e os seus fixados</h3>
+  <p class="sec-p">Preencha uma vez. As bios e os 3 fixados se montam sozinhos e você leva cada fixado direto para o calendário.</p>
+  <div class="adapt">
+    <div class="panel">
+      <h3>Sobre você</h3>
+      <label for="bNome">Seu nome</label><input id="bNome" placeholder="ex.: Vitória">
+      <label for="bNicho">Seu nicho</label><select id="bNicho"></select>
+      <label for="bPub">Para quem</label><input id="bPub" placeholder="ex.: mulheres que vivem cansadas">
+      <label for="bTrans">A transformação que você entrega</label><input id="bTrans" placeholder="ex.: ter energia de verdade">
+      <label for="bSem">Sem o quê (o que você não faz)</label><input id="bSem" placeholder="ex.: viver de café e suplemento à toa">
+      <label for="bDif">Seu diferencial ou método</label><input id="bDif" placeholder="ex.: olho seus exames a fundo">
+      <label for="bProva">Sua prova (história, número ou formação)</label><input id="bProva" placeholder="ex.: +300 pacientes atendidos">
+      <label for="bLocal">Onde atende</label><input id="bLocal" placeholder="ex.: Online e presencial em Fortaleza">
+      <label for="bCta">Chamada final</label><input id="bCta" placeholder="ex.: Agende sua consulta">
+      <button class="btn" id="bReset" type="button" style="margin-top:14px">Preencher com o exemplo do nicho</button>
+    </div>
+    <div class="panel">
+      <h3>Suas bios</h3>
+      <p class="sec-p" style="margin:0 0 10px">O Instagram aceita até 150 caracteres. Copie a que mais tem a sua cara e ajuste.</p>
+      <div class="pfname" id="bName"></div>
+      <div class="pfbios" id="bBios"></div>
+    </div>
+  </div>
+
+  <h3 class="subh" style="margin-top:40px">Seus 3 fixados</h3>
+  <p class="sec-p">Os fixados são a vitrine do perfil. Cada um responde uma pergunta de quem chegou agora.</p>
+  <div class="pffix" id="bFix"></div>
+
+  <h3 class="subh" style="margin-top:40px">Exemplos prontos</h3>
+  <p class="sec-p">Bios, fixados e destaques de exemplo, por nicho. Toque em "Usar este" para preencher o formulário acima com ele.</p>
+  <div class="cvf" id="exF"></div>
+  <div class="pfex" id="exG"></div>
+
+  <h3 class="subh" style="margin-top:40px">Checklist do perfil</h3>
+  <p class="sec-p">Marque o que você já tem. Fica salvo neste navegador.</p>
+  <div class="pfchk" id="pfChk"></div>
+</div></section>
+<style>
+.pfteam{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pft{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start}
+.pft .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(140deg,#e38a62,#9a4a2c)}
+.pft .hd{display:flex;gap:12px;align-items:center}.pft .hd b{display:block;font-size:16px}
+.pft a.at{color:var(--acc);font-weight:600;font-size:14px;word-break:break-all}
+.pft .at.vazio{color:var(--mute);font-weight:500}
+.pft p{margin:0;font-size:13px;color:var(--mute)}
+.pft .row{display:flex;gap:8px;flex-wrap:wrap}.pft .btn{padding:8px 14px;min-height:38px;font-size:13px}
+.pfraio{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pfr{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+@media(max-width:560px){.pfr{grid-template-columns:1fr}}
+.pfr .mk{max-width:150px}
+.pfr h4{margin:0 0 2px;font-size:17px}.pfr .who{font-size:13px;color:var(--acc);font-weight:600}
+.pfr ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px}.pfr li b{font-weight:600}
+.pfanat{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+@media(max-width:800px){.pfanat{grid-template-columns:1fr}}
+.pfphone{background:#fff;color:#111;border:1px solid var(--line);border-radius:26px;padding:18px 16px;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;line-height:1.35;box-shadow:0 10px 30px rgba(59,35,20,.12)}
+.pfphone .top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.pfphone .pic{width:66px;height:66px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#f9a03f,#d62976,#962fbf)}.pfphone .pic span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#f1e3d6;border:3px solid #fff;font-weight:800;font-size:22px;color:#9a4a2c}
+.pfphone .nums{display:flex;gap:14px;text-align:center;font-size:12px}.pfphone .nums b{display:block;font-size:15px}
+.pfphone .nm{font-weight:700}.pfphone .cat{color:#737373}.pfphone .bio{white-space:pre-line}.pfphone .lk{color:#00376b;font-weight:600}
+.pfphone .hls{display:flex;gap:10px;margin-top:12px;overflow:hidden}.pfphone .hls div{text-align:center;font-size:11px;width:54px;flex:none}.pfphone .hls i{display:block;width:50px;height:50px;border-radius:50%;border:1px solid #ddd;background:#f6efe8;margin:0 auto 4px;font-style:normal;line-height:48px;font-size:18px}
+.pfphone .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:12px}.pfphone .grid3 div{aspect-ratio:4/5;background:#eadfd4;position:relative;overflow:hidden;border-radius:2px}.pfphone .grid3 div img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pfphone .grid3 em{position:absolute;top:4px;right:4px;font-style:normal;font-size:11px;color:#fff;text-shadow:0 0 3px #000}
+.pfsteps{margin:0;padding-left:22px;display:grid;gap:12px}.pfsteps b{display:block;font-size:15px}.pfsteps span{color:var(--mute);font-size:14px}
+.pfname{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:12px}.pfname b{display:block;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.pfbios{display:grid;gap:12px}
+.pfbio{border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px;background:var(--bg)}
+.pfbio .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--acc)}
+.pfbio .t small{font-weight:600;color:var(--mute)}.pfbio .t small.over{color:#c93b3b}
+.pfbio pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.45}
+.pfbio .btn,.pfx .btn,.pfe .btn{padding:8px 14px;min-height:38px;font-size:13px;justify-self:start}
+.pffix{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.pfx{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:10px;align-content:start}
+.pfx .hd{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start}.pfx .mk{max-width:120px}
+.pfx .n{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+.pfx h4{margin:2px 0 4px;font-size:18px}.pfx .q{margin:0;font-size:13px;color:var(--mute)}
+.pfx ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:4px}
+.pfx details{font-size:14px}.pfx summary{cursor:pointer;font-weight:600;min-height:28px}
+.pfx pre{white-space:pre-wrap;font-family:inherit;background:var(--soft);border-radius:12px;padding:12px;margin:8px 0 0;font-size:14px;line-height:1.5}
+.pfx .row{display:flex;gap:8px;flex-wrap:wrap}
+.pfex{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:6px}
+.pfe{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start}
+.pfe .tg{display:flex;gap:6px;flex-wrap:wrap}.pfe .tg span{font-size:12px;font-weight:600;background:var(--soft);border-radius:999px;padding:4px 10px}.pfe .tg span.ins{background:var(--accs);color:var(--acc)}
+.pfe .nm{font-weight:700;font-size:15px}
+.pfe pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:14.5px;line-height:1.45;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pfe .lab{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.pfe ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:3px}
+.pfe .row{display:flex;gap:8px;flex-wrap:wrap}
+.pfchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.pfchk label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14px}
+.pfchk input{width:20px;height:20px;accent-color:var(--ocre);flex:none;margin-top:1px}.pfchk b{display:block}.pfchk small{color:var(--mute)}
+.pfchk label.ok{opacity:.6}.pfchk label.ok b{text-decoration:line-through}
+.tarja{display:inline-block;padding:.5cqw 2.4cqw;line-height:1.15}
+</style>
+
 </main>
 
 <style>
@@ -895,7 +1013,15 @@ const NAT=[
 {id:'seta',n:'Título + "arrasta"',font:'Classic + Strong',use:'Capa de carrossel que pede o deslize',ar:'',how:['Foto sua','Título em Strong ou Classic com fundo','Seta e "arrasta" no canto direito','Primeiro slide com promessa clara'],
  r:k=>PH(k+22)+'<div class="shade"></div>'+A('left:7cqw;right:7cqw;bottom:20%;color:#fff;font-size:11cqw;line-height:.95',`<div class="ig-strong">O QUE A CANETA NÃO TE CONTA</div>`)+A('right:6cqw;bottom:7cqw;font-size:4.6cqw;font-weight:700',`<div class="ig-classic">${HL('arrasta →','#fff','#111')}</div>`)},
 {id:'emoji',n:'Emoji grande + frase',font:'Classic',use:'Frase do dia, estático leve',ar:'s',how:['Fundo de cor sólida ou foto desfocada','Um emoji grande no centro','Frase curta embaixo em Classic','Ótimo para estático e stories'],
- r:k=>A('inset:0;background:#f6eadc','')+A('left:0;right:0;top:20%;text-align:center;font-size:30cqw','🥑')+A('left:10cqw;right:10cqw;top:62%;text-align:center;font-size:6.6cqw;font-weight:600;color:#2a1a0f',`<div class="ig-classic">gordura boa também é comida de verdade</div>`)}
+ r:k=>A('inset:0;background:#f6eadc','')+A('left:0;right:0;top:20%;text-align:center;font-size:30cqw','🥑')+A('left:10cqw;right:10cqw;top:62%;text-align:center;font-size:6.6cqw;font-weight:600;color:#2a1a0f',`<div class="ig-classic">gordura boa também é comida de verdade</div>`)},
+{id:'exame',n:'Frase + print de exame',font:'Serifada + Typewriter',use:'Prova com dado real: disposição, ferro, vitamina D (como no reels da Vitória)',ar:'v',how:['Grave você na rotina: correndo, chegando no consultório, no mercado','Escreva a frase que você ouve em Serifada, entre aspas ("você parece ter tanta disposição")','Tire print do seu exame, recorte só o resultado e cole como figurinha','Música em alta e legenda curta com emoji'],
+ r:k=>PH(k+5)+A('inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 45%)','')+A('left:8cqw;right:8cqw;top:9%;text-align:center;color:#fff6cf;font-size:8cqw;line-height:1.02;text-shadow:0 1px 8px rgba(0,0,0,.35)',`<div class="ig-elegant" style="font-style:italic">“você parece ter tanta disposição”</div>`)+A('left:14cqw;right:14cqw;top:36%;background:#fff;padding:3cqw 4cqw;color:#111;font-size:3.1cqw;line-height:1.4;box-shadow:0 1cqw 4cqw rgba(0,0,0,.2)',`<div class="ig-type"><b style="font-size:5cqw">FERRITINA</b><br>Material.....: Sangue<br>Coleta.......: 05/08<br><b style="font-size:4.6cqw">RESULTADO: 90 ng/mL</b></div>`)},
+{id:'depara',n:'Meme "De: / Para:"',font:'Classic com contorno',use:'Humor e identificação: como eu era e como eu sou (como no reels da Vitória)',ar:'v',how:['Layout dividido dos stories ou do edits: foto antiga à esquerda, você hoje à direita','"De:" e "Para:" em Classic branca com contorno escuro','Brinque com uma frase que todo mundo conhece (A de amor, B de baixinho...)','Legenda curta com a piada; o humor faz compartilhar'],
+ r:k=>A('inset:0;display:grid;grid-template-columns:1fr 1fr;gap:0;background:#111',`<div style="position:relative;overflow:hidden">${PH(k+2)}</div><div style="position:relative;overflow:hidden">${PH(k+8)}</div>`)+[['3cqw','De:<br>A de amor<br>B de baixinho'],['53cqw','Para:<br>A de amo comer<br>B de barriga tanquinho']].map(([l,t])=>A(`left:${l};width:44cqw;top:56%;text-align:center;color:#fff;font-size:4.6cqw;font-weight:700;line-height:1.2;text-shadow:-.35cqw -.35cqw 0 #111,.35cqw -.35cqw 0 #111,-.35cqw .35cqw 0 #111,.35cqw .35cqw 0 #111`,`<div class="ig-classic">${t}</div>`)).join('')},
+{id:'tarja',n:'Capa com título + tarja',font:'Serifada + Classic com fundo',use:'Capa padrão do perfil: todo carrossel com a mesma cara (como as capas da Gabi)',ar:'',how:['Foto sua ocupando a capa inteira','Título grande, misturando serifada itálica com uma palavra em destaque','Frase de apoio numa tarja da cor da sua marca','Seu @ pequeno no rodapé, sempre no mesmo lugar'],
+ r:k=>PH(k+6)+A('inset:0;background:linear-gradient(180deg,rgba(20,10,4,0) 35%,rgba(20,10,4,.6))','')+A('left:6cqw;right:6cqw;bottom:31%;text-align:center;color:#fff;font-size:10.5cqw;line-height:.98',`<div class="ig-elegant" style="font-style:italic">3 piores <span class="ig-strong" style="font-style:normal">ERROS</span></div>`)+A('left:8cqw;right:8cqw;bottom:14%;text-align:center',`<span class="ig-classic" style="display:inline-block;background:#3f7a5c;color:#fff;font-weight:700;font-size:5cqw;padding:.6cqw 2.6cqw">que quase acabaram com o meu emagrecimento</span>`)+A('left:0;right:0;bottom:5%;text-align:center;color:#fff;font-size:3.6cqw',`<div class="ig-elegant">@seunome</div>`)},
+{id:'dia01',n:'"Dia 01 / Dia 02"',font:'Typewriter + Classic com fundo',use:'Humor de desafio: sem açúcar, sem café, treino (como o reels da Gabi)',ar:'v',how:['Grave o Dia 01 empolgada e o Dia 02 derrotada','Etiqueta "DIA 01" em Typewriter numa caixinha branca','Embaixo, a frase do desafio em Classic com fundo colorido','Na legenda, explique o porquê e o jeito certo de fazer'],
+ r:k=>PH(k+14)+A('right:10cqw;top:12%;background:#fff;color:#3f7a5c;padding:1.6cqw 3cqw;font-size:5cqw;border-radius:1.6cqw',`<div class="ig-type">DIA 01</div>`)+A('left:10cqw;right:10cqw;bottom:16%;text-align:center',`<span class="ig-classic" style="display:inline-block;background:#3f7a5c;color:#fff;font-weight:700;font-size:4.2cqw;padding:1.2cqw 2.6cqw;border-radius:1.4cqw">decidi fazer 30 dias sem açúcar e foi isso que aconteceu 👀</span>`)}
 ];
 const NMAP={'caixinha':'caixinha','perguntas frequentes':'caixinha','quiz':'quiz','isso, não aquilo':'enquete','POV':'pov','mito ou verdade':'mitoverdade','red flags':'checklist','sinais':'checklist','frase do dia':'emoji','precisa ver isso':'fundo-preto','react':'comentario','opinião sincera':'legenda','eu estava errada':'riscada','3 erros comuns':'lista-maquina','você não sabia':'lista-maquina','hábitos que sabotam':'checklist','ideias fáceis':'dump','rotina corrida':'rotina','antes e depois':'antesdepois','diferenças':'antesdepois','no consultório':'print','caso real':'print','guia rápido':'notas','guia completo':'notas','ninguém te conta':'strong','a verdade':'seta','o real segredo':'strong','não cometa esse erro':'fundo-preto','pense duas vezes':'checklist','o que acontece':'legenda','a ciência diz':'maquina','destaque':'fundo-branco'};
 const BMAP={'mito ou verdade':4,'isso, não aquilo':5,'3 erros comuns':3,'sinais':3,'você não sabia':3,'hábitos que sabotam':3,'red flags':9,'pense duas vezes':9,'frase do dia':6,'precisa ver isso':6,'caso real':10,'antes e depois':10,'no consultório':7,'a ciência diz':2,'não é como você pensa':2,'diferenças':5,'guia rápido':8,'guia completo':8};
@@ -920,7 +1046,7 @@ function renderNat(){
 }
 $('natg').addEventListener('click',e=>{const b=e.target.closest('[data-nu]');if(!b)return;const m=NAT.find(x=>x.id===b.dataset.nu);openPost(null,null,{post:'',fmt:m.ar==='v'?'reels':'carrossel',est:'nativo',tema:'Modelo nativo: '+m.n,copy:'Modelo: '+m.n+' (fonte '+m.font+')\n'+m.how.map((h,i)=>(i+1)+'. '+h).join('\n')+'\n\n',d:iso(today)})});
 const WHO=['Vitória','Sabrina','Bruna','Gabi','Outra'];
-const NRDEF=[{u:'https://www.instagram.com/p/DdkFoMfiYae/',w:'Gabi'},{u:'https://www.instagram.com/p/DdpQ-dqCX9W/',w:'Gabi'},{u:'https://www.instagram.com/p/DKkEdrPOoz2/',w:'Gabi'},{u:'https://www.instagram.com/p/DgqWD4nEcne/',w:'Gabi'},{u:'https://www.instagram.com/p/DgoG4GHn9js/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgio0sHGIXd/',w:'Gabi'},{u:'https://www.instagram.com/reel/DggC737hOOF/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgdf2Idn3gL/',w:'Gabi'},{u:'https://www.instagram.com/reel/Dga5OaxJ4aM/',w:'Gabi'},{u:'https://www.instagram.com/reel/DgOFS0fJU-b/',w:'Gabi'},{u:'https://www.instagram.com/p/DgLdI0zn63z/',w:'Gabi'},{u:'https://www.instagram.com/p/DgI3xL8kXqq/',w:'Gabi'}];
+const NRDEF=[{u:'https://www.instagram.com/p/DevADfYJHBy/',w:'Vitória'},{u:'https://www.instagram.com/p/DeZW3GnRr_u/',w:'Vitória'},{u:'https://www.instagram.com/p/DdkFoMfiYae/',w:'Gabi'},{u:'https://www.instagram.com/p/DdpQ-dqCX9W/',w:'Gabi'},{u:'https://www.instagram.com/p/DKkEdrPOoz2/',w:'Gabi'},{u:'https://www.instagram.com/p/DgqWD4nEcne/',w:'Gabi'},{u:'https://www.instagram.com/p/DgoG4GHn9js/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgio0sHGIXd/',w:'Gabi'},{u:'https://www.instagram.com/reel/DggC737hOOF/',w:'Gabi'},{u:'https://www.instagram.com/p/Dgdf2Idn3gL/',w:'Gabi'},{u:'https://www.instagram.com/reel/Dga5OaxJ4aM/',w:'Gabi'},{u:'https://www.instagram.com/reel/DgOFS0fJU-b/',w:'Gabi'},{u:'https://www.instagram.com/p/DgLdI0zn63z/',w:'Gabi'},{u:'https://www.instagram.com/p/DgI3xL8kXqq/',w:'Gabi'}];
 const natRm=load('sx_natrm')||[];
 let natRef=load('sx_natref')||[],natW='Todas';
 NRDEF.forEach(x=>{if(!natRef.some(y=>y.u===x.u)&&!natRm.includes(x.u))natRef.push(x)});
@@ -972,13 +1098,129 @@ $('aIdea').innerHTML=ALL.filter(x=>x.cur).map(x=>`<option value="${x.i}">${esc(x
 AF.forEach(k=>{$(k).value=biz[k]||'';$(k).addEventListener('input',renderAdapt)});$('aIdea').addEventListener('change',renderAdapt);
 $('aUse').onclick=()=>{const x=ALL[+$('aIdea').value];openPost(null,null,{...toPost(x,iso(today)),copy:$('aOut').textContent})};
 
+/* ---------- perfil que converte: bio, fixados e exemplos ---------- */
+const cap1=s=>{s=String(s||'').trim();return s?s[0].toUpperCase()+s.slice(1):s};
+const low1=s=>{s=String(s||'').trim();return s?s[0].toLowerCase()+s.slice(1):s};
+const nChars=s=>Array.from(s).length;
+const copyTxt=t=>{const ok=()=>toast('Copiado');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();function fb(){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Não deu para copiar')}a.remove()}};
+const PRE={
+ emag:{c:'Emagrecimento',e:'🍎',ap:'emagrecimento sem neura',pub:'quem já tentou mil dietas',trans:'emagrecer e manter',sem:'culpa e radicalismo',dif:'plano para a sua rotina real',prova:'+300 pacientes atendidas',erro:'vive de jejum na segunda para compensar o fim de semana',dor:'eu vivia começando dieta na segunda e desistindo na quarta',dest:['Sobre mim','Resultados','Consulta','Receitas','Dúvidas']},
+ canetas:{c:'Canetinhas',e:'💉',ap:'quem usa caneta',pub:'quem usa Mounjaro ou Ozempic',trans:'emagrecer e manter o músculo',sem:'efeito sanfona',dif:'te acompanho antes e depois da caneta',prova:'+150 pacientes com GLP-1',erro:'usa a caneta e para de comer proteína',dor:'minha paciente perdeu 10 kg e metade era músculo',dest:['Sobre mim','Caneta','Resultados','Consulta','Dúvidas']},
+ mulher:{c:'Saúde da Mulher',e:'🌸',ap:'saúde feminina',pub:'mulheres com TPM e SOP',trans:'ter um ciclo tranquilo',sem:'remédio para cólica',dif:'hormônios, exames e rotina juntos',prova:'+200 mulheres atendidas',erro:'acha que TPM forte é normal',dor:'eu achava normal passar 3 dias por mês sem conseguir trabalhar',dest:['Sobre mim','Ciclo','Resultados','Consulta','Dúvidas']},
+ hormonal:{c:'Hormônios',e:'🦋',ap:'hormônios',pub:'mulheres 40+ e tireoide',trans:'voltar a ter energia',sem:'dieta da moda',dif:'leio seus exames com calma',prova:'pós em nutrição hormonal',erro:'corta tudo e mesmo assim não emagrece',dor:'eu fazia tudo certo e a balança não mexia',dest:['Sobre mim','Menopausa','Tireoide','Consulta','Dúvidas']},
+ lipedema:{c:'Lipedema',e:'🦵',ap:'lipedema',pub:'mulheres com lipedema',trans:'menos dor e inchaço',sem:'dieta de fome',dif:'comida anti-inflamatória de verdade',prova:'online para todo o Brasil',erro:'acha que lipedema é só gordura e faz dieta de fome',dor:'eu fazia dieta e as pernas continuavam doendo',dest:['Sobre mim','Lipedema','Resultados','Consulta','Dúvidas']},
+ sibo:{c:'SIBO',e:'🌿',ap:'barriga em paz',pub:'quem vive estufada',trans:'comer e não estufar',sem:'cortar tudo para sempre',dif:'protocolo por fases',prova:'+5 anos tratando SIBO',erro:'corta glúten e lactose sem exame e sem plano',dor:'eu acordava com a barriga lisa e dormia parecendo grávida',dest:['Sobre mim','SIBO','Resultados','Consulta','Dúvidas']},
+ intestino:{c:'Intestino',e:'🌿',ap:'intestino',pub:'quem vive com intestino preso',trans:'um intestino que funciona',sem:'laxante e chá',dif:'cuido do intestino e da rotina',prova:'+250 pacientes atendidos',erro:'toma probiótico por conta própria',dor:'eu ia ao banheiro duas vezes por semana e achava normal',dest:['Sobre mim','Intestino','Resultados','Consulta','Dúvidas']},
+ intoler:{c:'Intolerâncias',e:'🥛',ap:'quem não pode tudo',pub:'quem tem intolerância',trans:'comer bem e com segurança',sem:'cardápio sem graça',dif:'trocas gostosas e seguras',prova:'+5 anos com alergias',erro:'corta grupos inteiros sem saber o que causa',dor:'eu tinha medo de comer fora de casa',dest:['Sobre mim','Trocas','Receitas','Consulta','Dúvidas']},
+ materno:{c:'Materno-infantil',e:'👶',ap:'introdução alimentar',pub:'mães na introdução alimentar',trans:'seu filho comendo de tudo',sem:'neura e birra',dif:'BLW ou papinha, do seu jeito',prova:'mãe de 2 e nutri há 8 anos',erro:'desiste do alimento na primeira recusa',dor:'meu filho recusava tudo e eu chorava na hora do almoço',dest:['Sobre mim','IA','Receitas','Consulta','Dúvidas']},
+ exames:{c:'Exames e Energia',e:'🩸',ap:'exames e disposição',pub:'mulheres que vivem cansadas',trans:'ter energia de verdade',sem:'viver de café',dif:'olho seus exames a fundo',prova:'+300 exames analisados',erro:'toma vitamina por conta própria sem olhar exame',dor:'eu vivia cansada e achava que era só a rotina',dest:['Sobre mim','Exames','Resultados','Consulta','Rotina']},
+ anemia:{c:'Ferro e Anemia',e:'🩸',ap:'ferro baixo',pub:'quem vive com ferro baixo',trans:'subir a ferritina de vez',sem:'só tomar sulfato',dif:'cuido da absorção, não só da dose',prova:'+200 pacientes com ferro baixo',erro:'toma ferro junto com café e cálcio',dor:'minha ferritina estava em 12 e eu achava que era preguiça',dest:['Sobre mim','Ferro','Resultados','Consulta','Dúvidas']},
+ diabetes:{c:'Diabetes',e:'🍚',ap:'glicemia',pub:'quem tem diabetes',trans:'glicemia no alvo',sem:'cortar o que você ama',dif:'arroz e feijão no prato, sim',prova:'+10 anos de consultório',erro:'corta o arroz e come pão branco no lanche',dor:'meu paciente achava que nunca mais ia comer fruta',dest:['Sobre mim','Glicemia','Receitas','Consulta','Dúvidas']},
+ has:{c:'Pressão e Coração',e:'❤️',ap:'pressão',pub:'quem tem pressão alta',trans:'baixar a pressão com sabor',sem:'comida sem graça',dif:'trocas que a família toda come',prova:'+10 anos cuidando do coração',erro:'tira o sal e enche de tempero pronto',dor:'meu pai comia sem sal e a pressão não baixava',dest:['Sobre mim','Pressão','Receitas','Consulta','Dúvidas']},
+ esport:{c:'Esportiva',e:'🏃‍♀️',ap:'quem treina',pub:'quem treina e corre',trans:'render mais e definir',sem:'suplemento à toa',dif:'plano para o seu treino',prova:'corredora e nutri esportiva',erro:'treina em jejum e come mal o resto do dia',dor:'eu treinava todo dia e não via resultado',dest:['Sobre mim','Treino','Resultados','Consulta','Receitas']},
+ comport:{c:'Comportamental',e:'🤍',ap:'paz com a comida',pub:'quem briga com a comida',trans:'parar de brigar com a comida',sem:'dieta e culpa',dif:'olho o porquê de você comer',prova:'pós em comportamento alimentar',erro:'acha que compulsão é falta de força de vontade',dor:'eu comia escondido e prometia que segunda seria diferente',dest:['Sobre mim','Compulsão','Resultados','Consulta','Dúvidas']},
+ veg:{c:'Vegetariana',e:'🥦',ap:'quem não come carne',pub:'vegetarianos e veganos',trans:'ter tudo em dia comendo plantas',sem:'suplemento à toa',dif:'proteína e ferro no prato',prova:'vegetariana há 10 anos',erro:'tira a carne e não coloca nada no lugar',dor:'eu virei vegetariana e vivia cansada',dest:['Sobre mim','Proteína','Receitas','Consulta','Dúvidas']},
+ bem:{c:'Sono e Energia',e:'🌙',ap:'energia e sono',pub:'quem dorme mal',trans:'dormir bem e ter energia',sem:'remédio para dormir',dif:'prato, sono e estresse juntos',prova:'+5 anos em saúde integrativa',erro:'toma café às 17h e reclama da insônia',dor:'eu acordava mais cansada do que deitava',dest:['Sobre mim','Sono','Resultados','Consulta','Dúvidas']}
+};
+const BF=['bNome','bNicho','bPub','bTrans','bSem','bDif','bProva','bLocal','bCta'];
+let bio=load('sx_bio')||{};
+const TEAMD={'Vitória':{h:'vitoriabrendab',d:'Exames, nutrientes e disposição. Nativos com humor e prova real.'},'Gabi':{h:'gabrielalimanutri_',d:'Emagrecimento sem radicalismo, contado pela própria história (-25 kg).'},'Sabrina':{h:'',d:''},'Bruna':{h:'',d:''}};
+let team=Object.assign({},TEAMD,load('sx_team')||{});
+const preOf=()=>PRE[$('bNicho').value]||PRE.emag;
+function bVals(){const p=preOf(),g=k=>($(k).value||'').trim();return{nome:g('bNome')||'Seu nome',pub:g('bPub')||p.pub,trans:g('bTrans')||p.trans,sem:g('bSem')||p.sem,dif:g('bDif')||p.dif,prova:g('bProva')||p.prova,local:g('bLocal')||'Online e presencial',cta:g('bCta')||'Agende sua consulta',p}}
+function bioList(v){const p=v.p;return[
+ ['Direta',`${p.e} Nutri para ${v.pub}\n${cap1(v.trans)}\n✨ ${cap1(v.dif)}\n👇 ${cap1(v.cta)}`],
+ ['Com prova',`${cap1(v.prova)} · Nutri ${p.c}\n${cap1(v.trans)}, sem ${low1(v.sem)}\n👇 ${cap1(v.cta)}`],
+ ['Método',`${cap1(v.trans)}, sem ${low1(v.sem)} ${p.e}\n${cap1(v.dif)}\n📍 ${v.local}\n👇 ${cap1(v.cta)}`],
+ ['Leve, com humor',`Sua nutri de ${p.ap} 🥹\n${cap1(v.trans)}, sem ${low1(v.sem)}\n📍 ${v.local}\n👇 ${cap1(v.cta)}`]]}
+const handleOf=v=>'@'+(v.nome==='Seu nome'?'seunome':v.nome.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')+'nutri');
+const capaG=(k,tit,tj,at,cor,tsz)=>PH(k)+A('inset:0;background:linear-gradient(180deg,rgba(20,10,4,.05) 30%,rgba(20,10,4,.6))','')+A(`left:6cqw;right:6cqw;bottom:27%;text-align:center;color:#fff;font-size:${tsz||10}cqw;line-height:.98;text-shadow:0 1cqw 4cqw rgba(0,0,0,.35)`,`<div class="ig-elegant" style="font-style:italic">${tit}</div>`)+A('left:8cqw;right:8cqw;bottom:13%;text-align:center',`<span class="tarja ig-classic" style="background:${cor||'#3f7a5c'};color:#fff;font-weight:700;font-size:4.6cqw">${tj}</span>`)+A('left:0;right:0;bottom:4%;text-align:center;color:#fff;font-size:3.6cqw;opacity:.9',`<div class="ig-elegant">${esc(at)}</div>`);
+function fixList(v){const at=handleOf(v),p=v.p,c=low1(v.cta);return[
+ {n:'Fixado 1',t:'Quem sou eu?',q:'Responde: quem é você e por que eu deveria confiar?',m:k=>capaG(k,'Quem sou eu?','atrás do jaleco',at,'#c8601c',13),
+  s:['Capa: foto sua sorrindo, "Quem sou eu?" e a tarja "atrás do jaleco"',`"Muito prazer, eu sou a ${v.nome} 🫶" + formação, anos de formada e especializações`,'Por que você escolheu a nutrição, em 3 frases',`No que você acredita: ${low1(v.dif)}, sem ${low1(v.sem)}`,`Quem você atende: ${v.pub}`,'Fora do consultório: 3 coisas que você ama (fé, treino, família, viagem). É isso que gera conexão',`Convite: se você quer ${low1(v.trans)}, me segue e toque no link da bio`],
+  l:`Muito prazer, eu sou a ${v.nome} 🫶\nNutricionista por formação, [sua vocação] por escolha.\n\nEscolhi a nutrição porque [seu motivo, em uma frase].\n\nHoje eu ajudo ${v.pub} a ${low1(v.trans)}, sem ${low1(v.sem)}. Aqui, ${low1(v.dif)}.\n\n[Formação: anos de formada, pós, cursos]\n\nFora do consultório: [3 coisas que você ama].\n\nSe você chegou agora, seja bem-vinda! Me conta nos comentários de onde você é 💬`},
+ {n:'Fixado 2',t:'A prova',q:'Responde: isso funciona para alguém como eu?',m:k=>capaG(k+4,esc(cap1(v.prova)),'mas o que mudou de verdade foi outra coisa',at,'#3f7a5c',nChars(v.prova)>22?8:10),
+  s:[`Capa: sua história ou um resultado real + "${cap1(v.prova)}"`,`Como era antes: "${p.dor}"`,'O que você tentou e não funcionou',`O que mudou: ${low1(v.dif)}`,'O resultado com prova: print de exame, medida ou depoimento (sempre com autorização e sem expor ninguém)','O que isso quer dizer para quem está lendo agora',`Convite: ${c} pelo link da bio`],
+  l:`${cap1(v.prova)}.\n\nMas o que mudou de verdade foi [energia, relação com a comida, autoestima].\n\nAntes, ${p.dor}. [O que tentou e não funcionou].\n\nO que mudou foi ${low1(v.dif)}.\n\nPor isso, no meu consultório eu não entrego só um plano: eu olho para a sua rotina, porque eu sei como é.\n\nSe você se viu aqui, toque no link da bio: ${c} 👇`},
+ {n:'Fixado 3',t:'Como funciona',q:'Responde: como é ser sua paciente e como eu começo?',m:k=>capaG(k+8,'Enquanto muita gente…','as minhas pacientes sabem que aqui é diferente',at,'#3b2314',11),
+  s:[`Capa: "Enquanto muita gente ${p.erro}…" + tarja "aqui é diferente"`,`O que a maioria faz (${p.erro}) e por que não funciona`,`Como é aqui: ${low1(v.dif)}`,'Passo a passo: primeira consulta, exames, plano para a sua rotina, retorno','O que está incluso: suporte, app, materiais, retornos','Para quem é e para quem não é',`${cap1(v.cta)}: ${v.local.toLowerCase()}, link na bio`],
+  l:`Enquanto muita gente ${p.erro}, as minhas pacientes sabem que aqui é diferente.\n\nAqui, ${low1(v.dif)}, sem ${low1(v.sem)}.\n\nComo funciona:\n1. Primeira consulta: a gente olha sua rotina, seu histórico e seus exames\n2. Um plano feito para a sua vida real\n3. Retorno em [X] dias e suporte [como]\n\nAtendo ${v.local.toLowerCase()}.\n\n${cap1(v.cta)} pelo link da bio 👇`}]}
+function renderBio(){BF.forEach(k=>bio[k]=$(k).value);save('sx_bio',bio);const v=bVals(),p=v.p,bl=bioList(v);
+ const p0=preOf();BF.slice(2).forEach(k=>{const m={bPub:'pub',bTrans:'trans',bSem:'sem',bDif:'dif',bProva:'prova'}[k];if(m)$(k).placeholder='ex.: '+p0[m]});
+ const nome=`${v.nome} | Nutri ${p.c}`;
+ $('bName').innerHTML=`<b>Campo "Nome" (aparece na busca)</b>${esc(nome)} <small style="color:var(--mute)">· ${nChars(nome)}/64</small>`;
+ $('bBios').innerHTML=bl.map(([t,b],i)=>{const n=nChars(b);return `<div class="pfbio"><div class="t">${esc(t)}<small class="${n>150?'over':''}">${n}/150${n>150?' · encurte':''}</small></div><pre>${esc(b)}</pre><button class="btn" data-cb="${i}">Copiar bio</button></div>`}).join('');
+ $('pfPhone').innerHTML=`<div class="top"><div class="pic"><span>${esc(v.nome[0]||'N')}</span></div><div class="nums"><div><b>182</b>posts</div><div><b>7.805</b>seguidores</div><div><b>640</b>seguindo</div></div></div><div class="nm">${esc(nome)}</div><div class="cat">Nutricionista</div><div class="bio">${esc(bl[0][1])}</div><div class="lk">🔗 seulink.com/agenda</div><div class="hls">${p.dest.slice(0,5).map((d,i)=>`<div><i>${['🫶','⭐','🩺','💬','🥗'][i]}</i>${esc(d)}</div>`).join('')}</div><div class="grid3">${[0,1,2].map(i=>`<div>${PH(i*5+2)}<em>📌</em></div>`).join('')}</div>`;
+ $('bFix').innerHTML=fixList(v).map((f,i)=>`<article class="pfx"><div class="hd"><div class="mk" aria-hidden="true">${f.m(i*6+3)}</div><div><span class="n">${f.n}</span><h4>${esc(f.t)}</h4><p class="q">${esc(f.q)}</p></div></div><b style="font-size:14px">Slides</b><ol>${f.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><details><summary>Legenda pronta</summary><pre>${esc(f.l)}</pre></details><div class="row"><button class="btn pri" data-fx="${i}">Levar para o calendário</button><button class="btn" data-fl="${i}">Copiar legenda</button></div></article>`).join('')}
+function fillBio(o){BF.forEach(k=>{if(o[k]!==undefined)$(k).value=o[k]});renderBio()}
+$('bNicho').innerHTML=Object.entries(PRE).map(([k,v])=>`<option value="${k}">${esc(NICHO[k]||v.c)}</option>`).join('');
+BF.forEach(k=>{if(bio[k])$(k).value=bio[k];$(k).addEventListener('input',renderBio)});
+if(!bio.bNicho&&prof&&prof.nicho&&PRE[prof.nicho[0]])$('bNicho').value=prof.nicho[0];
+if(!bio.bPub&&biz.aPub)$('bPub').value=biz.aPub;if(!bio.bDif&&biz.aDif)$('bDif').value=biz.aDif;
+$('bNicho').addEventListener('change',renderBio);
+$('bReset').onclick=()=>{const p=preOf();fillBio({bPub:p.pub,bTrans:p.trans,bSem:p.sem,bDif:p.dif,bProva:p.prova});toast('Exemplo de '+p.c+' preenchido')};
+$('bBios').addEventListener('click',e=>{const b=e.target.closest('[data-cb]');if(b)copyTxt(bioList(bVals())[+b.dataset.cb][1])});
+$('bFix').addEventListener('click',e=>{const v=bVals(),fl=fixList(v);const a=e.target.closest('[data-fx]'),c=e.target.closest('[data-fl]');
+ if(c)copyTxt(fl[+c.dataset.fl].l);
+ if(a){const f=fl[+a.dataset.fx];openPost(null,null,{post:'Fixado: '+f.t,fmt:'carrossel',est:'nativo',tema:'Post fixado: '+f.t,copy:'Slides:\n'+f.s.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n\nLegenda:\n'+f.l,d:iso(today)})}});
+
+/* exemplos prontos */
+const EXB=[
+ {n:'emag',ins:'Estilo Gabi',nome:'Gabi Lima | Nutri Emagrecimento',bio:'Nutri que perdeu 25 kg 🫶\nEmagrecimento sem culpa e sem radicalismo\nPós-graduanda em emagrecimento e hipertrofia\n👇 Agende sua consulta',fix:['Quem sou eu? Atrás do jaleco','Eu perdi 25 kg, mas o processo mudou mais do que o meu corpo','Você realmente NÃO É fraca: meu paciente sabe disso'],dest:['Sobre mim','Resultados','Consulta','Receitas','Rotina'],f:{bNome:'Gabi',bNicho:'emag',bPub:'mulheres cansadas de recomeçar a dieta',bTrans:'fazer as pazes com a balança',bSem:'culpa e radicalismo',bDif:'eu já estive aí',bProva:'Perdi 25 kg',bCta:'Agende sua consulta'}},
+ {n:'exames',ins:'Estilo Vitória',nome:'Vitória | Nutri Exames e Energia',bio:'A disposição que café nenhum te dá 🥹\nNutri dos exames: ferro, vitamina D e B12\nOnline e presencial\n👇 Agende sua consulta',fix:['Quem sou eu (e por que eu corro de manhã)','"Você parece ter tanta disposição": ferritina 90','Como funciona a consulta com análise de exames'],dest:['Sobre mim','Exames','Resultados','Consulta','Rotina'],f:{bNome:'Vitória',bNicho:'exames',bPub:'mulheres que vivem cansadas',bTrans:'ter energia de verdade',bSem:'viver de café',bDif:'olho seus exames a fundo',bProva:'Ferritina 90',bCta:'Agende sua consulta'}},
+ {n:'mulher',ins:'',nome:'Ana | Nutri Saúde da Mulher',bio:'Nutricionista da saúde feminina 🌸\nTPM, ciclo e SOP sem viver de remédio para cólica\n+200 mulheres atendidas\n👇 Agende sua consulta',fix:['Quem sou eu e por que escolhi cuidar de mulheres','TPM forte não é normal: o caso da Júlia','Como funciona o acompanhamento do ciclo'],dest:['Sobre mim','Ciclo','SOP','Consulta','Dúvidas'],f:{bNicho:'mulher'}},
+ {n:'intestino',ins:'',nome:'Bia | Nutri do Intestino',bio:'Seu intestino no eixo, sem viver estufada 🌿\nNutri do intestino · SIBO e gases\nPlano pensado para a sua rotina\n👇 Consulta online',fix:['Quem sou eu: da barriga estufada à nutri do intestino','Antes de comprar mais um probiótico','Como é o meu protocolo por fases'],dest:['Sobre mim','Intestino','SIBO','Consulta','Dúvidas'],f:{bNicho:'intestino'}},
+ {n:'canetas',ins:'',nome:'Carol | Nutri Canetinhas',bio:'Usando Mounjaro ou Ozempic? 💉\nTe ajudo a emagrecer sem perder músculo e cabelo\nNutri do pós-caneta também\n👇 Agende sua consulta',fix:['Quem sou eu e por que eu acompanho quem usa caneta','Perdeu 10 kg, mas metade era músculo','Como funciona o acompanhamento com GLP-1'],dest:['Sobre mim','Caneta','Resultados','Consulta','Dúvidas'],f:{bNicho:'canetas'}},
+ {n:'esport',ins:'',nome:'Lu | Nutri Esportiva e Corrida',bio:'Nutri de quem treina e corre 🏃‍♀️\nPerformance e definição comendo de verdade\nAtleta amadora também\n👇 Consulta online',fix:['Quem sou eu: nutri e corredora','Meus 3 piores erros antes da primeira meia maratona','Como monto o plano para o seu treino'],dest:['Sobre mim','Treino','Prova','Consulta','Receitas'],f:{bNicho:'esport'}},
+ {n:'materno',ins:'',nome:'Mari | Nutri Introdução Alimentar',bio:'Nutri da introdução alimentar 👶\nBLW e papinha sem neura e sem birra na mesa\nMãe de 2\n👇 Agende sua consulta',fix:['Quem sou eu: nutri e mãe de 2','Ele recusava tudo: o que mudou em 3 semanas','Como funciona a consultoria de IA'],dest:['Sobre mim','IA','Receitas','Consulta','Dúvidas'],f:{bNicho:'materno'}},
+ {n:'comport',ins:'',nome:'Júlia | Nutri Comportamental',bio:'Pare de brigar com a comida 🤍\nComportamento alimentar e compulsão\nSem dieta restritiva e sem culpa\n👇 Agende sua consulta',fix:['Quem sou eu: eu também comia escondido','Pode até ser compulsão… mas também pode ser fome','Como é o acompanhamento sem dieta restritiva'],dest:['Sobre mim','Compulsão','Resultados','Consulta','Dúvidas'],f:{bNicho:'comport'}},
+ {n:'lipedema',ins:'',nome:'Rafa | Nutri Lipedema',bio:'Nutri do lipedema 🦵\nMenos dor e inchaço com comida anti-inflamatória\nOnline para todo o Brasil\n👇 Agende sua consulta',fix:['Quem sou eu e o meu diagnóstico de lipedema','Menos dor em 30 dias: o que mudou no prato','Como funciona o acompanhamento online'],dest:['Sobre mim','Lipedema','Resultados','Consulta','Dúvidas'],f:{bNicho:'lipedema'}},
+ {n:'diabetes',ins:'',nome:'Paula | Nutri Diabetes',bio:'Glicemia controlada comendo arroz e feijão 🍚\nNutri do diabetes e pré-diabetes\n+10 anos de consultório\n👇 Agende sua consulta',fix:['Quem sou eu: 10 anos cuidando de glicemia','Hemoglobina glicada de 8,1 para 6,2','Como funciona a consulta'],dest:['Sobre mim','Glicemia','Receitas','Consulta','Dúvidas'],f:{bNicho:'diabetes'}}
+];
+let exW='Todos';
+function renderEx(){const tags=['Todos','Estilo da equipe',...[...new Set(EXB.map(x=>x.n))].map(n=>PRE[n].c)];
+ $('exF').innerHTML=tags.map(t=>`<button data-ew="${esc(t)}" aria-pressed="${t===exW}">${esc(t)}</button>`).join('');
+ const l=EXB.map((x,i)=>({...x,i})).filter(x=>exW==='Todos'||(exW==='Estilo da equipe'?x.ins:PRE[x.n].c===exW));
+ $('exG').innerHTML=l.map(x=>`<article class="pfe"><div class="tg"><span>${esc(PRE[x.n].c)}</span>${x.ins?`<span class="ins">${esc(x.ins)}</span>`:''}</div><div class="nm">${esc(x.nome)}</div><pre>${esc(x.bio)}</pre><div class="lab">Fixados</div><ul>${x.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul><div class="lab">Destaques</div><p style="margin:0;font-size:14px">${x.dest.map(esc).join(' · ')}</p><div class="row"><button class="btn" data-ec="${x.i}">Copiar bio</button><button class="btn pri" data-eu="${x.i}">Usar este</button></div></article>`).join('')}
+$('exF').addEventListener('click',e=>{const b=e.target.closest('[data-ew]');if(b){exW=b.dataset.ew;renderEx()}});
+$('exG').addEventListener('click',e=>{const c=e.target.closest('[data-ec]'),u=e.target.closest('[data-eu]');if(c)copyTxt(EXB[+c.dataset.ec].bio);
+ if(u){const x=EXB[+u.dataset.eu],p=PRE[x.n];fillBio(Object.assign({bPub:p.pub,bTrans:p.trans,bSem:p.sem,bDif:p.dif,bProva:p.prova},x.f));$('bNome').scrollIntoView({behavior:'smooth',block:'center'});toast('Formulário preenchido com o exemplo')}});
+
+/* equipe e raio-x */
+function renderTeam(){$('pfTeam').innerHTML=Object.entries(team).map(([n,t])=>`<div class="pft"><div class="hd"><div class="av">${esc(n[0])}</div><div><b>${esc(n)}</b>${t.h?`<a class="at" href="https://www.instagram.com/${esc(t.h)}/" target="_blank" rel="noopener">@${esc(t.h)}</a>`:'<span class="at vazio">sem @ ainda</span>'}</div></div>${t.d?`<p>${esc(t.d)}</p>`:'<p>Adicione o @ para deixar o perfil dela aqui.</p>'}<div class="row"><button class="btn" data-te="${esc(n)}">${t.h?'Editar @':'Adicionar @'}</button><button class="btn" data-tr="${esc(n)}">Ver referências · ${natRef.filter(x=>x.w===n).length}</button></div></div>`).join('')}
+$('pfTeam').addEventListener('click',e=>{const ed=e.target.closest('[data-te]'),r=e.target.closest('[data-tr]');
+ if(ed){const n=ed.dataset.te,h=prompt('@ do Instagram da '+n+':',team[n].h||'');if(h===null)return;team[n]={...team[n],h:h.trim().replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//,'').replace(/[/?].*$/,'')};save('sx_team',team);renderTeam()}
+ if(r){natW=r.dataset.tr;show('nativos');renderNatRef();setTimeout(()=>$('nrf').scrollIntoView({behavior:'smooth',block:'start'}),60)}});
+const RAIO=[
+ {w:'Gabi',m:k=>capaG(k,'Eu perdi 25 kg','mas o meu processo mudou mais do que o meu corpo','@gabrielalimanutri_','#3f7a5c',11),l:[
+  ['Capa sempre igual:','foto dela, título grande misturando fonte grossa e serifada em itálico, tarja verde com a frase de apoio e o @ no rodapé. Dá para reconhecer o post sem ler o nome.'],
+  ['Gancho com a própria história:','"Eu perdi 25 kg", "3 piores erros que quase acabaram com o meu emagrecimento".'],
+  ['Contraste que quebra crença:','"Você realmente NÃO É... meu paciente se...", "Pode até ser compulsão... mas também pode ser".'],
+  ['Curadoria com voz de nutri:','"Produtos industrializados que eu indicaria (se eu fosse sua nutri!)".'],
+  ['Humor e data do mês:','"Dia 01" do desafio sem açúcar, "É final de ano e não o fim do mundo!".'],
+  ['Legenda:','começa na dor, mostra o jeito dela ("sem culpa, sem radicalismo e sem abrir mão da vida real") e fecha com "me chama no direct" ou "link da bio".'],
+  ['Vida fora do jaleco:','fé, corrida e família aparecem no feed e criam conexão.']]},
+ {w:'Vitória',m:k=>NAT.find(x=>x.id==='exame').r(k),l:[
+  ['Reels nativo com prova:','vídeo da rotina (corrida na orla) + frase em serifada "Você parece ter tanta disposição" + print real do exame (ferritina 90 ng/mL). O dado convence mais que a promessa.'],
+  ['Meme "De: / Para:":','foto de criança e de hoje, texto Classic com contorno. Humor que gera identificação e compartilhamento.'],
+  ['Legenda curta e leve:','"A disposição de quando você tem nutrientes, cafeína nenhuma te dá! 🥹".'],
+  ['Som em alta:','música do momento no reels nativo ajuda a entregar.'],
+  ['Para fortalecer:','deixar claro na bio que exames e disposição são o foco e fixar um post de "como funciona a consulta".']]}];
+function renderRaio(){$('pfRaio').innerHTML=RAIO.map((r,i)=>`<article class="pfr"><div class="mk" aria-hidden="true">${r.m(i*7+5)}</div><div><span class="who">${esc(r.w)}${team[r.w]&&team[r.w].h?' · @'+esc(team[r.w].h):''}</span><h4>O que funciona</h4><ul>${r.l.map(([a,b])=>`<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul></div></article>`).join('')+(Object.entries(team).some(([n,t])=>!t.h)?`<article class="pfr" style="grid-template-columns:1fr"><div><h4>Sabrina e Bruna</h4><p class="sec-p" style="margin:4px 0 0">Adicione o @ delas em "Perfis da equipe" e cole os posts de referência em Modelos nativos (escolhendo o nome dela). Assim o raio-x da equipe fica completo.</p></div></article>`:'')}
+const CHK=[['Foto de rosto','sorrindo, fundo limpo e boa luz'],['Nome pesquisável','com a palavra do seu nicho no campo "Nome"'],['Categoria visível','"Nutricionista" aparecendo no perfil'],['Bio com as 4 linhas','quem, transformação, prova e próximo passo'],['Link funcionando','agenda, WhatsApp ou página de links'],['3 fixados','quem sou eu, a prova e como funciona'],['Destaques','Sobre mim, Consulta, Resultados, Dúvidas e 1 do nicho'],['Capas dos destaques','no mesmo estilo e cor'],['Capas do feed com padrão','mesma fonte, cor de tarja e @ no rodapé'],['CTA em todo post','direct, link da bio ou palavrinha']];
+let chk=load('sx_perfilchk')||{};
+function renderChk(){$('pfChk').innerHTML=CHK.map(([a,b],i)=>`<label class="${chk[i]?'ok':''}"><input type="checkbox" data-ck="${i}" ${chk[i]?'checked':''}><span><b>${esc(a)}</b><small>${esc(b)}</small></span></label>`).join('')}
+$('pfChk').addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;chk[c.dataset.ck]=c.checked?1:0;save('sx_perfilchk',chk);renderChk()});
+function renderPerfil(){renderTeam();renderRaio();renderBio();renderEx();renderChk()}
+
 /* ---------- geral ---------- */
 const navOpen=o=>{document.body.classList.toggle('nav-open',o);$('hamb').setAttribute('aria-expanded',o)};$('hamb').onclick=()=>navOpen(!document.body.classList.contains('nav-open'));$('scrim').onclick=()=>navOpen(false);
 function show(v){navOpen(false);scrollTo(0,0);document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();show(a.dataset.go)});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;show(b.dataset.v);if(b.dataset.v==='insta')renderInsta();if(b.dataset.v==='plano')renderPlan();if(b.dataset.v==='nativos')renderNatRef()});
 function renderProf(){const k=ym(cur),own=!!months[k];$('prof').innerHTML=prof?`<span class="chip">${esc(mLabel(k))}${own?'':' (sem anamnese)'}</span><span class="chip">${prof.nicho.map(n=>esc(NICHO[n])).join(', ')}</span><span class="chip">${prof.freq} por semana</span><button class="btn" id="redo">${own?'Nova anamnese do mês':'Fazer anamnese do mês'}</button>`:'';const r=$('redo');if(r)r.onclick=()=>openOn(ym(cur));
  if(prof&&prof.nicho.length===1)$('fn').value=prof.nicho[0]}
-function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPlan()}
+function renderAll(){renderProf();renderCal();fillDrawer();renderIdeas(true);renderCont();renderCapas();renderAdapt();renderNat();renderPerfil();renderPlan()}
 syncProf();renderAll();if(!Object.keys(months).length)openOn(ym(today));else if(!months[ym(today)])openOn(ym(today));
 }
 </script>
